@@ -1,0 +1,22 @@
+// Levels, plus progress saved in this browser only. No accounts and nothing sent anywhere.
+export const levels = [
+  { name: "Bronze", needed: 3 }, { name: "Silver", needed: 6 }, { name: "Gold", needed: 9 },
+  { name: "Platinum", needed: 12 }, { name: "Diamond", needed: 15 },
+];
+export const levelFor = (count) => levels.findLast((l) => count >= l.needed) ?? null;
+export const nextLevel = (count) => levels.find((l) => count < l.needed) ?? null;
+
+const KEY = "coding-playground";
+let data = { solved: [], code: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (Array.isArray(saved?.solved)) data = { solved: saved.solved, code: { ...saved.code } };
+} catch { /* storage blocked or damaged: start fresh */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* storage blocked */ } };
+
+export const solvedCount = (challenges) => challenges.filter((c) => isSolved(c.id)).length;
+export const isSolved = (id) => data.solved.includes(id);
+export const markSolved = (id) => { if (!isSolved(id)) { data.solved.push(id); save(); } };
+export const savedCode = (id) => data.code[id];
+export const saveCode = (id, code) => { data.code[id] = code; save(); };
+export const resetProgress = () => { data = { solved: [], code: {} }; save(); };

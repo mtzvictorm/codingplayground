@@ -1,0 +1,20 @@
+{
+  "name": "codingplayground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=docs/main.js",
+    "build:csharp": "dotnet publish csharp-runner -c Release -o build/csharp && node -e \"const f=require('fs');f.rmSync('docs/csharp/runtime',{recursive:true,force:true});f.cpSync('build/csharp/wwwroot/_framework','docs/csharp/runtime',{recursive:true})\"",
+    "start": "node serve.mjs",
+    "challenges": "node scripts/hide-answers.mjs"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "codemirror": "^6.0.2",
+    "esbuild": "^0.28.2"
+  }
+}
