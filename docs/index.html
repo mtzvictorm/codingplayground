@@ -2,12 +2,14 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coding Playground</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="logo/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/icon-180.png">
 <style>
 :root{--ink:#1c2430;--mute:#566173;--line:#d5dbe3;--bg:#f5f7fa;--accent:#1f5fbf;--good:#14713d;--bad:#b3261e}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line)}
-header a{font-weight:700;color:var(--ink);text-decoration:none}#level,.mute{color:var(--mute);font-size:14px}a{color:var(--accent)}
+header img{display:block;width:auto;height:44px}.mission{font-size:20px;line-height:1.45}#level,.mute{color:var(--mute);font-size:14px}a{color:var(--accent)}
 .home{max-width:760px;margin:32px auto;padding:0 24px}.challenge{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:24px;max-width:1200px;margin:24px auto;padding:0 24px}
 h1{margin:0 0 8px;font-size:26px;line-height:1.25}h2{font-size:16px;margin:24px 0 6px}.topic{margin-top:16px}
 progress{width:100%;height:12px;accent-color:var(--accent)}ul{padding-left:20px;margin:4px 0}
@@ -28,14 +30,15 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:2
 .summary{font-weight:700;margin:8px 0}.good{color:var(--good)}.bad{color:var(--bad)}.levelup{font-size:18px;font-weight:600}.next{font-weight:600}
 #results{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mute)}
 .printed{color:var(--mute);font-size:14px;white-space:pre-wrap}summary{cursor:pointer}
-@media(max-width:760px){.challenge{grid-template-columns:minmax(0,1fr)}.levels{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.home,.challenge,header{padding-left:16px;padding-right:16px}}
+@media(max-width:760px){header img{height:36px}header{gap:8px}.challenge{grid-template-columns:minmax(0,1fr)}.levels{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.home,.challenge,header{padding-left:16px;padding-right:16px}}
 </style>
-<header><a href="#/">Coding Playground</a><div id="level"></div></header>
+<header><a href="#/"><img src="logo/logo.svg" alt="Coding Playground" width="162" height="44"></a><div id="level"></div></header>
 <main id="app"></main>
 <footer id="footer"><a href="#/about">For parents and teachers</a><a href="https://ko-fi.com/codingplayground" target="_blank" rel="noopener noreferrer">Support this site</a></footer>
 <template id="about"><div class="home">
 <h1>For parents and teachers</h1>
-<p>Coding Playground is a free place for middle and high school students to practice coding. Students solve short C# challenges and see right away which tests their code passes.</p>
+<p class="mission">Coding Playground gives every middle and high school student a free, welcoming place to learn to code by doing. Through short challenges, instant feedback and levels to climb, we help beginners build real skills and the confidence to keep going.</p>
+<p>The challenges use C# for now, and we plan to add more languages.</p>
 <h2>What students need</h2>
 <p>A web browser and an internet connection. There is nothing to install and no account to create. The first visit downloads about 7 MB.</p>
 <h2>What we save</h2>
