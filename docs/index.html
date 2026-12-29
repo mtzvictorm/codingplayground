@@ -22,6 +22,8 @@ progress{width:100%;height:12px;accent-color:var(--accent)}ul{padding-left:20px;
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
 button{font:inherit;padding:8px 18px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
 #run{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}button:disabled{opacity:.55;cursor:default}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:20px 24px;border-top:1px solid var(--line);font-size:14px}footer[hidden]{display:none}
+.button{display:inline-block;padding:8px 18px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
 .link{padding:0;border:0;background:none;color:var(--accent);text-decoration:underline}
 .summary{font-weight:700;margin:8px 0}.good{color:var(--good)}.bad{color:var(--bad)}.levelup{font-size:18px;font-weight:600}.next{font-weight:600}
 #results{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mute)}
@@ -30,5 +32,21 @@ button{font:inherit;padding:8px 18px;border-radius:6px;border:1px solid var(--li
 </style>
 <header><a href="#/">Coding Playground</a><div id="level"></div></header>
 <main id="app"></main>
+<footer id="footer"><a href="#/about">For parents and teachers</a><a href="https://ko-fi.com/codingplayground" target="_blank" rel="noopener noreferrer">Support this site</a></footer>
+<template id="about"><div class="home">
+<h1>For parents and teachers</h1>
+<p>Coding Playground is a free place for middle and high school students to practice coding. Students solve short C# challenges and see right away which tests their code passes.</p>
+<h2>What students need</h2>
+<p>A web browser and an internet connection. There is nothing to install and no account to create. The first visit downloads about 7 MB.</p>
+<h2>What we save</h2>
+<p>We don't ask for names, email addresses or any other personal information. Solved challenges and code are saved only in the student's own browser, and the code runs on their own device. Clearing the browser's data erases their progress, and it doesn't move to another computer.</p>
+<p>The site is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security.</p>
+<h2>Using it in class</h2>
+<p>The 15 challenges cover variables, strings, conditionals, loops and arrays. Students go from Bronze to Diamond as they solve more. The site is made for practice, not for grades, because the checking happens in the student's browser and could be bypassed.</p>
+<h2>Support this site</h2>
+<p>Donations are optional and don't unlock anything. The button opens Ko-fi, a separate website that handles the payment. Students under 18 should ask a parent or guardian first.</p>
+<p><a class="button" href="https://ko-fi.com/codingplayground" target="_blank" rel="noopener noreferrer">Donate on Ko-fi</a></p>
+<p><a href="#/">← All challenges</a></p>
+</div></template>
 <script type="module" src="main.js"></script>
 </html>

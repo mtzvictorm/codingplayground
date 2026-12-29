@@ -21,13 +21,15 @@ let runtime = { name: "loading" }, busy = false, view = null; // view: the open 
 onStatus((s) => { runtime = s; document.body.dataset.runtime = s.name; view?.refresh(); });
 
 function route() {
+  const about = location.hash === "#/about";
   const id = location.hash.match(/^#\/challenge\/([\w-]+)$/)?.[1];
   const challenge = challenges.find((c) => c.id === id);
   view?.editor.destroy();
   view = null;
-  document.title = challenge ? `${challenge.title} | Coding Playground` : "Coding Playground";
+  document.title = challenge ? `${challenge.title} | Coding Playground` : about ? "About | Coding Playground" : "Coding Playground";
   drawLevel();
-  if (challenge) challengePage(challenge); else homePage();
+  if (challenge) challengePage(challenge); else if (about) aboutPage(); else homePage();
+  document.getElementById("footer").hidden = Boolean(challenge); // no donation link next to the challenges
   scrollTo(0, 0);
 }
 function drawLevel() {
@@ -48,6 +50,9 @@ function homePage() {
         el("li", {}, el("a", { href: `#/challenge/${c.id}` }, el("span", { textContent: c.title }),
           el("span", { className: progress.isSolved(c.id) ? "good" : "mute", textContent: progress.isSolved(c.id) ? "✓ Solved" : "Not solved" }))))))),
     resetArea()));
+}
+function aboutPage() {
+  app.replaceChildren(document.getElementById("about").content.cloneNode(true));
 }
 function resetArea() {
   const area = el("p", { className: "mute" });
