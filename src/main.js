@@ -4,7 +4,7 @@ import { indentWithTab } from "@codemirror/commands";
 import { StreamLanguage, indentUnit } from "@codemirror/language";
 import { csharp } from "@codemirror/legacy-modes/mode/clike";
 import { challenges } from "./challenges.js";
-import { start, onStatus, runChallenge } from "./csharp.js";
+import { loadCsharp, onStatus, runChallenge } from "./csharp.js";
 import * as progress from "./progress.js";
 import { checkForUpdate } from "./update.js";
 
@@ -79,11 +79,13 @@ function resetArea() {
 }
 
 function challengePage(challenge) {
+  loadCsharp(); // only here, so the other pages stay light
   openTopics.add(challenge.topic); // so the student comes back to the same category
   const call = (args) => `${challenge.method}(${args.map(show).join(", ")})`;
   const editorBox = el("div", { id: "editor" }), results = el("div", { id: "results", ariaLive: "polite" });
   const run = el("button", { id: "run" }), status = el("span", { id: "status", className: "mute" });
   status.setAttribute("role", "status");
+  const keyboardTip = el("p", { id: "keyboard-tip", className: "mute", textContent: "Using a keyboard? Press Esc, then Tab, to leave the editor." });
   const reset = el("button", { textContent: "Start over", onclick: () =>
     editor.dispatch({ changes: { from: 0, to: editor.state.doc.length, insert: challenge.starter } }) });
 
@@ -93,12 +95,12 @@ function challengePage(challenge) {
       el("h2", { textContent: "Examples" }),
       el("ul", { className: "code" }, ...challenge.tests.slice(0, 3).map((t) => el("li", { textContent: `${call(t.args)} → ${show(t.expected)}` }))),
       el("details", {}, el("summary", { textContent: "Show a hint" }), el("p", { textContent: challenge.hint }))),
-    el("section", {}, editorBox, el("div", { className: "bar" }, run, reset, status), results)));
+    el("section", {}, editorBox, keyboardTip, el("div", { className: "bar" }, run, reset, status), results)));
 
   const editor = new EditorView({
     doc: progress.savedCode(challenge.id) ?? challenge.starter, parent: editorBox,
     extensions: [basicSetup, keymap.of([indentWithTab]), StreamLanguage.define(csharp), indentUnit.of("    "),
-      EditorView.contentAttributes.of({ "aria-label": "Your C# code" }),
+      EditorView.contentAttributes.of({ "aria-label": "Your C# code", "aria-describedby": "keyboard-tip" }),
       EditorView.updateListener.of((u) => { if (u.docChanged) progress.saveCode(challenge.id, u.state.doc.toString()); })],
   });
   const refresh = () => {
@@ -129,13 +131,20 @@ const problems = {
   memory: "Your code used too much memory. Check for a loop that keeps adding to a list.",
   crash: "Your code stopped unexpectedly. Check for a method that keeps calling itself.",
 };
+function errorText(error) {
+  if (error.line) {
+    return `Line ${error.line}: ${error.message}`;
+  }
+
+  return `${error.message} C# says: ${error.original}`;
+}
 function showResults(out, r, call, challenge, newLevel) {
   out.replaceChildren(); out.dataset.status = r.status;
   const summary = (good, textContent) => out.append(el("p", { className: `summary ${good ? "good" : "bad"}`, textContent }));
   if (problems[r.status]) return summary(false, problems[r.status]);
   if (r.status === "compile-error") {
     summary(false, "C# couldn't understand your code yet.");
-    return out.append(el("ul", {}, ...r.errors.map((e) => el("li", { textContent: `${e.line ? `Line ${e.line}: ` : ""}${e.message}` }))));
+    return out.append(el("ul", {}, ...r.errors.map((e) => el("li", { textContent: errorText(e) }))));
   }
   const passed = r.tests.filter((t) => t.passed).length, won = r.status === "passed";
   summary(won, won ? `All ${passed} tests passed!` : `${passed} of ${r.tests.length} tests passed`);
@@ -172,5 +181,4 @@ const onList = () => !view && location.hash !== "#/about" && !busy && progress.i
 addEventListener("hashchange", () => { route(); checkForUpdate(onList); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) checkForUpdate(onList); });
 route();
-start();
 checkForUpdate(onList);
