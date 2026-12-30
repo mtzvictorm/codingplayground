@@ -5,7 +5,7 @@ import { defineConfig } from "vitest/config";
 const VERSION_LENGTH = 10;
 
 /**
- * Adds a version to the script's address, such as main.js?v=2565d4f0b0.
+ * Adds a version to the script and style addresses, such as main.js?v=2565d4f0b0.
  * The version changes whenever the site changes, and src/update.js uses it to notice updates.
  */
 function addSiteVersion() {
@@ -18,11 +18,14 @@ function addSiteVersion() {
         const siteVersion = createHash("sha256")
           .update(html)
           .update(bundle["main.js"].code)
+          .update(bundle["main.css"].source)
           .update(readFileSync("public/csharp/worker.js"))
           .digest("hex")
           .slice(0, VERSION_LENGTH);
 
-        return html.replace('main.js"', `main.js?v=${siteVersion}"`);
+        return html
+          .replace('main.js"', `main.js?v=${siteVersion}"`)
+          .replace('main.css"', `main.css?v=${siteVersion}"`);
       },
     },
   };
@@ -37,7 +40,7 @@ export default defineConfig({
     modulePreload: false,
     rollupOptions: {
       // Keep the name main.js. Students' open pages look for it to find new versions.
-      output: { entryFileNames: "main.js" },
+      output: { entryFileNames: "main.js", assetFileNames: "main[extname]" },
     },
   },
   server: { port: 8080, strictPort: true },

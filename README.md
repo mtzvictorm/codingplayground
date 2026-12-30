@@ -15,7 +15,9 @@ A practice site with 100 beginner C# challenges. Code compiles, runs and is chec
 - `npm run test:browser` checks every challenge in a real browser. Start `npm run preview` first. This needs Playwright and the `private` folder.
 
 ## Change it
-- Page and editor: `index.html` and `src/main.js`
+- Pages: `src/pages/`, one file per page. `src/router.js` picks the page for each address, and the text for parents and teachers is in `index.html`.
+- Parts of a page, such as the editor and the results table: `src/components/`
+- Colors and layout: `src/styles/main.css`
 - Challenges: add to `private/more.js`, then run `npm run challenges`. The `private` folder holds the readable answers and is never committed, so keep your own copy.
 - Level rules: `src/progress.js`
 - Logo: replace the files in `public/logo/`, keeping the same names.
