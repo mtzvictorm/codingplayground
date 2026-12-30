@@ -156,6 +156,55 @@ async function studentFixes() {
   assert.equal(await page.evaluate(() => document.activeElement.id), "run");
 }
 
+// The night theme is readable, starts with the device's setting, and remembers the student's choice.
+async function nightTheme() {
+  const context = await browser.newContext({ colorScheme: "dark", viewport: { width: 1200, height: 860 } }), page = await context.newPage();
+  page.on("pageerror", (e) => pageErrors.push(e.message));
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  // Lists text whose contrast with its background is below 4.5 to 1, the usual accessibility limit.
+  // The editor's own green for types is 4.27 in the day theme.
+  const hardToRead = (limit) => page.evaluate((limit) => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+    const paint = (colors) => { canvas.fillStyle = "#fff"; canvas.fillRect(0, 0, 1, 1); for (const c of colors) { canvas.fillStyle = c; canvas.fillRect(0, 0, 1, 1); } return canvas.getImageData(0, 0, 1, 1).data; };
+    const light = ([r, g, b]) => [r, g, b].map((v) => v / 255).map((v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), found = new Set();
+    while (walker.nextNode()) {
+      const element = walker.currentNode.parentElement;
+      if (!walker.currentNode.data.trim() || !element.checkVisibility() || element.closest("script, button:disabled")) continue;
+      const backgrounds = []; for (let e = element; e; e = e.parentElement) backgrounds.unshift(getComputedStyle(e).backgroundColor);
+      const a = light(paint(backgrounds)), b = light(paint([...backgrounds, getComputedStyle(element).color]));
+      const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      if (ratio < limit) found.add(`${walker.currentNode.data.trim().slice(0, 30)}: ${ratio.toFixed(2)}`);
+    }
+    return [...found];
+  }, limit);
+  const code = { "dog-years": "public int DogYears(int years)\n{\n    // seven\n    string s = \"a\"; bool b = true; char c = 'x';\n    return years / 0 + 7;\n}\n",
+    "change-back": "public int ChangeBack(int paid, int cost)\n{\n    int zero = 0; Console.WriteLine(\"hi\");\n    return paid > 40 ? 1 / zero : paid - cost;\n}\n" };
+  await page.goto(url);
+  assert.equal(await theme(), "night", "starts with the device's theme");
+  await page.emulateMedia({ colorScheme: "light" }); await page.waitForFunction(() => document.documentElement.dataset.theme === "day");
+  await page.emulateMedia({ colorScheme: "dark" }); await page.waitForFunction(() => document.documentElement.dataset.theme === "night");
+  await page.evaluate((c) => localStorage.setItem("coding-playground", JSON.stringify({ solved: ["greeting", "poster-area", "half-price", "is-even", "star-row"], code: c })), code);
+  await page.reload(); await page.waitForSelector("#level .badge");
+  for (const name of ["night", "day"]) {
+    assert.equal(await theme(), name);
+    for (const address of ["#/", "#/about", "#/challenge/dog-years", "#/challenge/change-back"]) {
+      await page.goto(`${url}/${address}`);
+      if (address.includes("challenge")) {
+        await page.waitForSelector("body[data-runtime=ready]"); await page.click("#run"); await page.waitForSelector("#results .summary"); await page.click(".cm-content");
+      }
+      assert.deepEqual(await hardToRead(name === "night" ? 4.5 : 4.2), [], `${name} ${address}`);
+      if (shots) await page.screenshot({ path: `${shots}/${name}-${address.split("/").pop() || "home"}.png`, fullPage: true });
+    }
+    await page.click("#theme-button"); // on an open challenge, so the editor has to change too
+  }
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".cm-gutters")).color), "rgb(163, 175, 191)", "the open editor changes");
+  await page.click("#theme-button"); assert.equal(await page.innerText("#theme-button"), "Night theme");
+  await page.reload(); assert.equal(await theme(), "day", "the choice is remembered, even on a device in night mode");
+  await page.emulateMedia({ colorScheme: "light" }); await page.emulateMedia({ colorScheme: "dark" }); await page.waitForTimeout(200);
+  assert.equal(await theme(), "day", "the device doesn't override the choice");
+}
+
 // Without the challenge files, students see what to do instead of an empty page.
 async function loadError() {
   const page = await (await browser.newContext()).newPage();
@@ -189,7 +238,7 @@ async function updates() {
   assert.equal(loads, 2, "at most one refresh for each version");
 }
 
-const jobs = [levelUps, pages, updates, studentFixes, loadError, ...categories.map(everyChallenge)];
+const jobs = [levelUps, pages, updates, studentFixes, loadError, nightTheme, ...categories.map(everyChallenge)];
 await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); })); // four tabs at a time
 assert.deepEqual(pageErrors, []);
 await browser.close();

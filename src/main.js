@@ -1,9 +1,11 @@
+import { setUpThemeButton } from "./components/themeButton.js";
 import { createElement } from "./createElement.js";
 import { startRouter } from "./router.js";
 import { loadChallenges } from "./services/challenges.js";
 
 const LOAD_ERROR = "The challenges couldn't load. Check your internet connection, then refresh the page.";
 
+setUpThemeButton();
 startApp();
 
 async function startApp() {

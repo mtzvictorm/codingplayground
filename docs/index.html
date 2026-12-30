@@ -6,11 +6,25 @@
 <link rel="icon" href="./logo/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="./logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./logo/icon-180.png">
-  <script type="module" crossorigin src="./main.js?v=98a690fcad"></script>
-  <link rel="stylesheet" crossorigin href="./main.css?v=98a690fcad">
+<script>
+// Picks the theme before the page appears, so it never flashes bright at night.
+// src/services/theme.js uses the same storage key.
+(function () {
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("coding-playground-theme");
+  } catch (error) {
+    console.warn("The saved theme couldn't be read.", error);
+  }
+  const deviceTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+  document.documentElement.dataset.theme = savedTheme ?? deviceTheme;
+})();
+</script>
+  <script type="module" crossorigin src="./main.js?v=e7b25ef424"></script>
+  <link rel="stylesheet" crossorigin href="./main.css?v=e7b25ef424">
 </head>
 <body>
-<header><a href="#/"><img src="./logo/logo.svg" alt="Coding Playground" width="162" height="44"></a><div id="level"></div></header>
+<header><a class="logo" href="#/"><img src="./logo/logo.svg" alt="Coding Playground" width="162" height="44"></a><div class="header-side"><div id="level"></div><button id="theme-button"></button></div></header>
 <main id="app"><p class="home">Loading challenges…</p></main>
 <footer id="footer"><a href="#/about">For parents and teachers</a><a href="https://ko-fi.com/codingplayground" target="_blank" rel="noopener noreferrer">Support this site</a></footer>
 <template id="about"><div class="home">
@@ -20,7 +34,7 @@
 <h2>What students need</h2>
 <p>A web browser and an internet connection. There is nothing to install and no account to create. The first challenge a student opens downloads about 7 MB.</p>
 <h2>What we save</h2>
-<p>We don't ask for names, email addresses or any other personal information. Solved challenges and code are saved only in the student's own browser, and the code runs on their own device. Clearing the browser's data erases their progress, and it doesn't move to another computer.</p>
+<p>We don't ask for names, email addresses or any other personal information. Solved challenges, code and the choice of a day or night theme are saved only in the student's own browser, and the code runs on their own device. Clearing the browser's data erases their progress, and it doesn't move to another computer.</p>
 <p>The site is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security.</p>
 <h2>Using it in class</h2>
 <p>There are 100 challenges: 20 each on variables, strings, conditionals, loops and arrays. Each category goes from easier to harder. Students go from Bronze to Diamond as they solve more. The site is made for practice, not for grades, because the checking happens in the student's browser and could be bypassed.</p>
