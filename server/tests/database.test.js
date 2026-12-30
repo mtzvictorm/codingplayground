@@ -30,11 +30,37 @@ test("starting again keeps the data and runs no migration twice", async () => {
   expect(await runSql("SELECT version FROM schema_migrations")).toBe("1");
 }, START_LIMIT_MS);
 
+test("the database lists all 100 challenges, 20 in each category", async () => {
+  const categories = await runSql("SELECT category, count(*) FROM challenges WHERE is_active GROUP BY category ORDER BY category");
+
+  expect(categories.split("\n")).toEqual([
+    "arrays|20", "conditionals|20", "loops|20", "strings|20", "variables|20",
+  ]);
+});
+
+test("a challenge that left the site is marked as removed, and its progress stays", async () => {
+  await runSql("INSERT INTO challenges (challenge_id, category) VALUES ('old-challenge', 'loops')");
+  await runSql("INSERT INTO progress SELECT min(seat_id), 'old-challenge', 3, NULL FROM seats");
+
+  await startAndStopServer();
+
+  expect(await runSql("SELECT challenge_id FROM challenges WHERE NOT is_active")).toBe("old-challenge");
+  expect(await runSql("SELECT tries FROM progress WHERE challenge_id = 'old-challenge'")).toBe("3");
+}, START_LIMIT_MS);
+
+test("a challenge that comes back to the site is active again", async () => {
+  await runSql("UPDATE challenges SET is_active = false WHERE challenge_id = 'dog-years'");
+
+  await startAndStopServer();
+
+  expect(await runSql("SELECT is_active FROM challenges WHERE challenge_id = 'dog-years'")).toBe("t");
+}, START_LIMIT_MS);
+
 test("adding the made-up classes twice doesn't make duplicates", async () => {
   const exitCode = await runServerCommand(ADD_MADE_UP_CLASSES, testDatabaseArguments);
 
   expect(exitCode).toBe(0);
-  expect(await runSql(COUNT_ROWS)).toBe("2|60|290"); // 58 seats have tried 5 challenges, and 2 have tried none
+  expect(await runSql(COUNT_ROWS)).toBe("2|60|5800"); // 58 seats have tried all 100 challenges, and 2 have tried none
 }, START_LIMIT_MS);
 
 test("made-up classes are refused outside development", async () => {

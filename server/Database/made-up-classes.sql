@@ -3,14 +3,6 @@
 
 DELETE FROM teachers WHERE google_subject = 'made-up-teacher';
 
-INSERT INTO challenges (challenge_id, category) VALUES
-  ('dog-years', 'variables'),
-  ('name-length', 'strings'),
-  ('can-vote', 'conditionals'),
-  ('star-row', 'loops'),
-  ('how-many-players', 'arrays')
-ON CONFLICT (challenge_id) DO NOTHING;
-
 INSERT INTO teachers (google_subject) VALUES ('made-up-teacher');
 
 INSERT INTO classes (teacher_id, name, delete_on)
@@ -42,4 +34,4 @@ JOIN teachers USING (teacher_id)
 CROSS JOIN challenges
 WHERE google_subject = 'made-up-teacher'
   AND seat_number > 1
-  AND challenge_id IN ('dog-years', 'name-length', 'can-vote', 'star-row', 'how-many-players');
+  AND is_active;
