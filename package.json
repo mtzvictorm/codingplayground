@@ -10,7 +10,8 @@
     "test:browser": "node test/browser-check.js",
     "challenges": "node scripts/publishChallenges.mjs",
     "build:csharp": "node scripts/buildRunner.mjs",
-    "server": "dotnet run --project server",
+    "server": "dotnet run --project server -- --environment Development",
+    "server:made-up": "dotnet run --project server -- add-made-up-classes --environment Development",
     "test:server": "dotnet build server && vitest run --config server/tests/vitest.config.js"
   },
   "devDependencies": {
