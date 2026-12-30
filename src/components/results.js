@@ -42,17 +42,28 @@ function createPassedResults({ tests }, challenge, newLevel) {
 }
 
 function createFailedResults({ tests }, challenge) {
-  const passedCount = tests.filter((test) => test.passed).length;
-  const parts = [
-    createSummary(`${passedCount} of ${tests.length} tests passed`, false),
-    createResultsTable(tests, challenge),
-  ];
+  const parts = [...createFailedSummary(tests), createResultsTable(tests, challenge)];
 
   const onlyHiddenTestsFailed = tests.every((test) => test.passed || test.hidden);
   if (onlyHiddenTestsFailed) {
     parts.push(createElement("p", { textContent: HIDDEN_TEST_ADVICE }));
   }
   return parts;
+}
+
+function createFailedSummary(tests) {
+  const passedCount = tests.filter((test) => test.passed).length;
+  const errorCount = tests.filter((test) => test.error).length;
+  const passedText = `${passedCount} of ${tests.length} tests passed`;
+  if (errorCount === 0) {
+    return [createSummary(passedText, false)];
+  }
+
+  const noun = errorCount === 1 ? "test" : "tests";
+  return [
+    createSummary(`Your code stopped with an error in ${errorCount} ${noun}`, false),
+    createElement("p", { textContent: `${passedText}. The table shows what went wrong.` }),
+  ];
 }
 
 function createSummary(textContent, isGood) {
@@ -64,11 +75,10 @@ function createErrorList(errors) {
   return createElement("ul", {}, ...items);
 }
 
-function describeError(error) {
-  if (error.line) {
-    return `Line ${error.line}: ${error.message}`;
-  }
-  return `${error.message} C# says: ${error.original}`;
+function describeError({ line, explanation, original }) {
+  const lineLabel = line ? `Line ${line}: ` : "";
+  const message = explanation ? `${explanation} C# says: ${original}` : original;
+  return lineLabel + message;
 }
 
 function createNextLink(challenge) {

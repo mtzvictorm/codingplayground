@@ -8,10 +8,7 @@ using Microsoft.CodeAnalysis.CSharp;
 // Compiles and runs one C# program at a time inside the browser. Called from src/workers/csharpWorker.js.
 internal static partial class Runner
 {
-    static readonly MetadataReference[] References = typeof(Runner).Assembly.GetManifestResourceNames()
-        .Where(n => n.StartsWith("ref/"))
-        .Select(n => (MetadataReference)MetadataReference.CreateFromStream(typeof(Runner).Assembly.GetManifestResourceStream(n)!))
-        .ToArray();
+    static readonly List<MetadataReference> References = [];
 
     static readonly CSharpCompilationOptions Options =
         new(OutputKind.ConsoleApplication, optimizationLevel: OptimizationLevel.Release, concurrentBuild: false);
@@ -19,6 +16,11 @@ internal static partial class Runner
     static byte[]? compiled;
 
     static void Main() { }
+
+    /// Adds a reference file, which tells the compiler what is in one part of the C# library.
+    [JSExport]
+    internal static void AddReference(byte[] referenceFile) =>
+        References.Add(MetadataReference.CreateFromImage(referenceFile));
 
     /// Returns the compile errors as JSON. An empty list means Run can be called.
     [JSExport]
