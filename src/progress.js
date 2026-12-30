@@ -12,7 +12,9 @@ try {
   const saved = JSON.parse(localStorage.getItem(KEY));
   if (Array.isArray(saved?.solved)) data = { solved: saved.solved, code: { ...saved.code } };
 } catch { /* storage blocked or damaged: start fresh */ }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* storage blocked */ } };
+let saved = true; // false when the browser blocks storage, so progress exists only in this open page
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); saved = true; } catch { saved = false; } };
+export const isSaved = () => saved;
 
 export const solvedCount = (challenges) => challenges.filter((c) => isSolved(c.id)).length;
 export const isSolved = (id) => data.solved.includes(id);

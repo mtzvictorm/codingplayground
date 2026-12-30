@@ -1,3 +1,4 @@
+import { version } from "./update.js";
 import { fingerprint, unscramble } from "./hidden.js";
 
 // C# runner: wraps the student's method, runs every test, and returns plain results.
@@ -9,7 +10,7 @@ function setState(s) { state = s; listener(s); }
 
 export function start() {
   setState({ name: "loading", loaded: 0, total: 0 });
-  worker = new Worker(new URL("./csharp/worker.js", document.baseURI), { type: "module" });
+  worker = new Worker(new URL(`./csharp/worker.js?v=${version}`, document.baseURI), { type: "module" });
   worker.onerror = (e) => fail("crash", e.message);
   worker.onmessage = ({ data }) => {
     if (data.type === "progress") setState({ name: "loading", loaded: data.loaded, total: data.total });

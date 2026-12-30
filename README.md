@@ -17,4 +17,4 @@ Opening `docs/index.html` directly won't work, because browsers block the C# fil
 - Tests: start the site, then run `node test/site.test.js` (needs Playwright and the `private` folder)
 - C# compiler: `csharp-runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`.
 
-To put it online, push to `main`. GitHub Pages serves the `docs` folder, so run `npm run build` and commit `docs/main.js` with your change.
+To put it online, push to `main`. GitHub Pages serves the `docs` folder, so run `npm run build` and commit the changed files in `docs`.

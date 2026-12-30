@@ -105,7 +105,32 @@ async function pages() {
   }
 }
 
-const jobs = [levelUps, pages, ...topics.map(everyChallenge)];
+// A new version refreshes the challenge list once, never a challenge page, and keeps the student's work.
+async function updates() {
+  const s = await open(challenges.slice(0, 7).map((c) => c.id)), { page } = s;
+  let loads = 0; page.on("load", () => loads++);
+  const settle = () => page.waitForTimeout(700);
+  await page.click("text=For parents and teachers"); await page.click("text=← All challenges"); await settle();
+  assert.equal(loads, 0, "no refresh when the version is the same");
+  await s.visit(challenges[8]); await s.type("// my work"); 
+  const newVersion = async (v, onlyChecks) => page.route((u) => u.pathname === new URL(url + "/").pathname, async (r) => {
+    if (onlyChecks && r.request().isNavigationRequest()) return r.continue();
+    const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace(/\?v=\w+/, "?v=" + v) });
+  });
+  await newVersion("aaaa1111");
+  await s.visit(challenges[9]); await settle();
+  assert.equal(loads, 0, "no refresh on a challenge page");
+  await page.click("text=← All challenges"); await settle(); await s.ready();
+  assert.equal(loads, 1, "the list refreshes for a new version");
+  assert.ok(await page.evaluate(() => document.querySelector("script[src*=aaaa1111]")), "the new version is loaded");
+  assert.match(await s.level(), /Bronze 7 of 100/);
+  await s.visit(challenges[8]); assert.ok((await page.innerText(".cm-content")).includes("// my work"));
+  await page.unrouteAll(); await newVersion("bbbb2222", true); // a server that keeps sending the old page
+  for (let i = 0; i < 3; i++) { await page.click("text=← All challenges"); await settle(); await s.visit(challenges[8]); }
+  assert.equal(loads, 2, "at most one refresh for each version");
+}
+
+const jobs = [levelUps, pages, updates, ...topics.map(everyChallenge)];
 await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); })); // four tabs at a time
 assert.deepEqual(problems, []);
 await browser.close();
