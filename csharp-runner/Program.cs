@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-// Compiles and runs one C# program at a time inside the browser. Called from docs/csharp/worker.js.
+// Compiles and runs one C# program at a time inside the browser. Called from public/csharp/worker.js.
 internal static partial class Runner
 {
     static readonly MetadataReference[] References = typeof(Runner).Assembly.GetManifestResourceNames()

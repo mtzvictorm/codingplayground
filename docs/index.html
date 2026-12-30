@@ -1,39 +1,16 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coding Playground</title>
-<link rel="icon" href="logo/icon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo/icon-180.png">
-<style>
-:root{--ink:#1c2430;--mute:#566173;--line:#d5dbe3;--bg:#f5f7fa;--accent:#1f5fbf;--good:#14713d;--bad:#b3261e}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line)}
-header img{display:block;width:auto;height:44px}.mission{font-size:20px;line-height:1.45}#level,.mute{color:var(--mute);font-size:14px}a{color:var(--accent)}
-.home{max-width:760px;margin:32px auto;padding:0 24px}.challenge{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:24px;max-width:1200px;margin:24px auto;padding:0 24px}
-h1{margin:0 0 8px;font-size:26px;line-height:1.25}h2{font-size:16px;margin:24px 0 6px}.topic{margin-top:16px}
-progress{width:100%;height:12px;accent-color:var(--accent)}ul{padding-left:20px;margin:4px 0}
-.levels{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0;margin:12px 0;font-size:14px;color:var(--mute)}.levels li{display:grid;gap:4px;justify-items:start}
-.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:14px;font-weight:600;color:var(--ink);border:1px solid transparent}
-.none{background:#fff;border-color:var(--line);font-weight:400}.bronze{background:#e3b48c}.silver{background:#cfd6de}.gold{background:#f3cf57}.platinum{background:#a9dcd3}.diamond{background:#a8d1fa}
-.levels li:not(.reached) .badge{background:#fff;border-color:#9aa6b5;border-style:dashed}
-.topic-box{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:6px}.topic-box summary{padding:12px 14px}.topic-box summary h2{display:inline;margin:0 10px 0 4px}.topic-box summary span{font-size:14px}.topic-box .list{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 6px 6px}
-.list{list-style:none;padding:0;background:#fff;border:1px solid var(--line);border-radius:6px}.list li+li{border-top:1px solid var(--line)}
-.list a{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;color:var(--ink);text-decoration:none}.list a:hover{background:#eef3fa}.list span+span{font-size:14px;white-space:nowrap}
-.code,.code li{font-family:ui-monospace,Consolas,monospace;font-size:14px}
-#editor{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}.cm-editor{min-height:240px;font-size:15px}
-#keyboard-tip{margin:6px 0 0}.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
-button{font:inherit;padding:8px 18px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
-#run{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}button:disabled{opacity:.55;cursor:default}
-footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:20px 24px;border-top:1px solid var(--line);font-size:14px}footer[hidden]{display:none}
-.button{display:inline-block;padding:8px 18px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
-.link{padding:0;border:0;background:none;color:var(--accent);text-decoration:underline}
-.summary{font-weight:700;margin:8px 0}.good{color:var(--good)}.bad{color:var(--bad)}.levelup{font-size:18px;font-weight:600}.next{font-weight:600}
-#results{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mute)}th,td:last-child:not([colspan]){white-space:nowrap}
-.printed{color:var(--mute);font-size:14px;white-space:pre-wrap}summary{cursor:pointer}
-@media(max-width:760px){header img{height:36px}header{gap:8px}.challenge{grid-template-columns:minmax(0,1fr)}.levels{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.home,.challenge,header{padding-left:16px;padding-right:16px}}
-</style>
-<header><a href="#/"><img src="logo/logo.svg" alt="Coding Playground" width="162" height="44"></a><div id="level"></div></header>
+<link rel="icon" href="./logo/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="./logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./logo/icon-180.png">
+<style>:root{--ink:#1c2430;--mute:#566173;--line:#d5dbe3;--bg:#f5f7fa;--accent:#1f5fbf;--good:#14713d;--bad:#b3261e}*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);margin:0;font:16px/1.5 system-ui,sans-serif}header{border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;display:flex}header img{width:auto;height:44px;display:block}.mission{font-size:20px;line-height:1.45}#level,.mute{color:var(--mute);font-size:14px}a{color:var(--accent)}.home{max-width:760px;margin:32px auto;padding:0 24px}.challenge{grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:24px;max-width:1200px;margin:24px auto;padding:0 24px;display:grid}h1{margin:0 0 8px;font-size:26px;line-height:1.25}h2{margin:24px 0 6px;font-size:16px}.topic{margin-top:16px}progress{width:100%;height:12px;accent-color:var(--accent)}ul{margin:4px 0;padding-left:20px}.levels{color:var(--mute);grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0;padding:0;font-size:14px;list-style:none;display:grid}.levels li{justify-items:start;gap:4px;display:grid}.badge{color:var(--ink);border:1px solid #0000;border-radius:12px;padding:2px 10px;font-size:14px;font-weight:600;display:inline-block}.none{border-color:var(--line);background:#fff;font-weight:400}.bronze{background:#e3b48c}.silver{background:#cfd6de}.gold{background:#f3cf57}.platinum{background:#a9dcd3}.diamond{background:#a8d1fa}.levels li:not(.reached) .badge{background:#fff;border-style:dashed;border-color:#9aa6b5}.topic-box{border:1px solid var(--line);background:#fff;border-radius:6px;margin:12px 0}.topic-box summary{padding:12px 14px}.topic-box summary h2{margin:0 10px 0 4px;display:inline}.topic-box summary span{font-size:14px}.topic-box .list{border:0;border-top:1px solid var(--line);border-radius:0 0 6px 6px;margin:0}.list{border:1px solid var(--line);background:#fff;border-radius:6px;padding:0;list-style:none}.list li+li{border-top:1px solid var(--line)}.list a{color:var(--ink);justify-content:space-between;gap:12px;padding:10px 14px;text-decoration:none;display:flex}.list a:hover{background:#eef3fa}.list span+span{white-space:nowrap;font-size:14px}.code,.code li{font-family:ui-monospace,Consolas,monospace;font-size:14px}#editor{border:1px solid var(--line);background:#fff;border-radius:6px;overflow:hidden}.cm-editor{min-height:240px;font-size:15px}#keyboard-tip{margin:6px 0 0}.bar{flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0;display:flex}button{font:inherit;border:1px solid var(--line);cursor:pointer;background:#fff;border-radius:6px;padding:8px 18px}#run{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}button:disabled{opacity:.55;cursor:default}footer{border-top:1px solid var(--line);flex-wrap:wrap;justify-content:center;gap:8px 24px;padding:20px 24px;font-size:14px;display:flex}footer[hidden]{display:none}.button{background:var(--accent);color:#fff;border-radius:6px;padding:8px 18px;font-weight:600;text-decoration:none;display:inline-block}.link{color:var(--accent);background:0 0;border:0;padding:0;text-decoration:underline}.summary{margin:8px 0;font-weight:700}.good{color:var(--good)}.bad{color:var(--bad)}.levelup{font-size:18px;font-weight:600}.next{font-weight:600}#results{overflow-wrap:anywhere}table{border-collapse:collapse;background:#fff;width:100%}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 10px}th{color:var(--mute);font-size:14px}th,td:last-child:not([colspan]){white-space:nowrap}.printed{color:var(--mute);white-space:pre-wrap;font-size:14px}summary{cursor:pointer}@media (width<=760px){header img{height:36px}header{gap:8px}.challenge{grid-template-columns:minmax(0,1fr)}.levels{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.home,.challenge,header{padding-left:16px;padding-right:16px}}</style>
+  <script type="module" crossorigin src="./main.js?v=6462b56fa1"></script>
+</head>
+<body>
+<header><a href="#/"><img src="./logo/logo.svg" alt="Coding Playground" width="162" height="44"></a><div id="level"></div></header>
 <main id="app"></main>
 <footer id="footer"><a href="#/about">For parents and teachers</a><a href="https://ko-fi.com/codingplayground" target="_blank" rel="noopener noreferrer">Support this site</a></footer>
 <template id="about"><div class="home">
@@ -52,5 +29,5 @@ footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:2
 <p><a class="button" href="https://ko-fi.com/codingplayground" target="_blank" rel="noopener noreferrer">Donate on Ko-fi</a></p>
 <p><a href="#/">← All challenges</a></p>
 </div></template>
-<script type="module" src="main.js?v=0fdd94b799"></script>
+</body>
 </html>
