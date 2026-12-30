@@ -86,7 +86,7 @@ async function pages() {
   await s.type(almost.code); // passes the examples but not a hidden test
   assert.equal(await s.run(), "failed", "a wrong hidden answer fails");
   const text = await page.innerText("#results");
-  assert.match(text, /4 of 5/); assert.match(text, /hidden test doesn't/); assert.ok(!text.includes(almost.hiddenInput), "hidden inputs are not shown");
+  assert.match(text, /5 of 6/); assert.match(text, /hidden test doesn't/); assert.ok(!text.includes(almost.hiddenInput), "hidden inputs are not shown");
 
   await page.goto(url + "/#/"); await page.waitForSelector(".home");
   await page.click("text=Erase my progress"); await page.click("text=Keep it"); assert.match(await s.level(), /23 of/);

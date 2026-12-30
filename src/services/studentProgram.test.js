@@ -12,8 +12,8 @@ test("the program calls the student's method with every test's input", () => {
   const { source } = buildProgram(challenge, "", markers);
 
   expect(source).toContain('Solution.Repeat("say \\"hi\\"", 2)');
-  expect(source).toContain("Solution.Repeat(new int[] { 1, 2 }, true)");
-  expect(source).toContain('Solution.Repeat(new string[] { "a" }, -1.5)');
+  expect(source).toContain("Solution.Repeat([1, 2], true)");
+  expect(source).toContain('Solution.Repeat(["a"], -1.5)');
 });
 
 test("the start position points to the student's code", () => {
