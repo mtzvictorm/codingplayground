@@ -17,6 +17,10 @@ const app = document.getElementById("app");
 const count = () => progress.solvedCount(challenges);
 const badge = (level) => el("span", { className: `badge ${level ? level.name.toLowerCase() : "none"}`, textContent: level?.name ?? "No level yet" });
 
+const topics = [...new Set(challenges.map((c) => c.topic))];
+// Which categories are open on the home page. It starts with the first one that isn't finished.
+const openTopics = new Set([topics.find((t) => challenges.some((c) => c.topic === t && !progress.isSolved(c.id))) ?? topics[0]]);
+
 let runtime = { name: "loading" }, busy = false, view = null; // view: the open challenge page
 onStatus((s) => { runtime = s; document.body.dataset.runtime = s.name; view?.refresh(); });
 
@@ -45,11 +49,19 @@ function homePage() {
     el("h1", { textContent: "Practice C#, one small challenge at a time" }),
     el("p", { textContent: next ? `Solve ${left} more ${left === 1 ? "challenge" : "challenges"} to reach ${next.name}.` : "You reached Diamond. You solved every challenge!" }),
     el("progress", { max: challenges.length, value: done, ariaLabel: "Challenges solved" }), steps,
-    ...[...new Set(challenges.map((c) => c.topic))].map((topic) => el("section", {}, el("h2", { textContent: topic }),
-      el("ul", { className: "list" }, ...challenges.filter((c) => c.topic === topic).map((c) =>
-        el("li", {}, el("a", { href: `#/challenge/${c.id}` }, el("span", { textContent: c.title }),
-          el("span", { className: progress.isSolved(c.id) ? "good" : "mute", textContent: progress.isSolved(c.id) ? "✓ Solved" : "Not solved" }))))))),
+    ...topics.map(topicSection),
     resetArea()));
+}
+function topicSection(topic) {
+  const list = challenges.filter((c) => c.topic === topic), solved = progress.solvedCount(list);
+  const box = el("details", { className: "topic-box", open: openTopics.has(topic) },
+    el("summary", {}, el("h2", { textContent: topic }),
+      el("span", { className: solved === list.length ? "good" : "mute", textContent: solved === list.length ? `✓ All ${solved} solved` : `${solved} of ${list.length} solved` })),
+    el("ul", { className: "list" }, ...list.map((c) =>
+      el("li", {}, el("a", { href: `#/challenge/${c.id}` }, el("span", { textContent: c.title }),
+        el("span", { className: progress.isSolved(c.id) ? "good" : "mute", textContent: progress.isSolved(c.id) ? "✓ Solved" : "Not solved" }))))));
+  box.addEventListener("toggle", () => box.open ? openTopics.add(topic) : openTopics.delete(topic));
+  return box;
 }
 function aboutPage() {
   app.replaceChildren(document.getElementById("about").content.cloneNode(true));
@@ -66,6 +78,7 @@ function resetArea() {
 }
 
 function challengePage(challenge) {
+  openTopics.add(challenge.topic); // so the student comes back to the same category
   const call = (args) => `${challenge.method}(${args.map(show).join(", ")})`;
   const editorBox = el("div", { id: "editor" }), results = el("div", { id: "results", ariaLive: "polite" });
   const run = el("button", { id: "run" }), status = el("span", { id: "status", className: "mute" });

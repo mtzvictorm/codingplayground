@@ -1,70 +1,112 @@
-// Needs the private/ folder, which holds the solutions.
-// Plays through the whole site in Chrome. Needs `npm start` running and Playwright installed.
+// Checks the site in Chrome. Needs `npm start` running, Playwright, and the private/ folder with the answers.
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
-import { challenges } from "../src/challenges.js";
-import { solutions, almost } from "../private/solutions.js";
+import { challenges, solutions } from "../private/challenges.js";
+import { almost } from "../private/solutions.js";
+import { challenges as published } from "../src/challenges.js";
+import { levels } from "../src/progress.js";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "playwright");
 const url = process.env.URL ?? "http://localhost:8080", shots = process.env.SHOTS;
-const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1200, height: 860 } });
-const problems = []; page.on("pageerror", (e) => problems.push(e.message));
-const ready = () => page.waitForSelector("body[data-runtime=ready]");
-const type = async (code) => {
-  await page.click(".cm-content"); await page.keyboard.press("Control+A");
-  await page.evaluate((c) => { const d = new DataTransfer(); d.setData("text/plain", c);
-    document.querySelector(".cm-content").dispatchEvent(new ClipboardEvent("paste", { clipboardData: d, bubbles: true, cancelable: true })); }, code);
-};
-const run = async () => {
-  await page.evaluate(() => document.querySelector("#results").replaceChildren());
-  await page.click("#run"); await page.waitForSelector("#results .summary");
-  return page.getAttribute("#results", "data-status");
-};
-await page.goto(url); await ready();
-assert.match(await page.innerText("#level"), /No level yet 0 of 15/);
-assert.ok(await page.evaluate(() => document.querySelector("header img").naturalWidth > 0), "logo loads");
-for (const href of await page.$$eval("link[rel*=icon]", (l) => l.map((x) => x.href))) assert.ok((await page.request.get(href)).ok(), href);
-const levels = { 3: "Bronze", 6: "Silver", 9: "Gold", 12: "Platinum", 15: "Diamond" };
-for (const [i, c] of challenges.entries()) {
-  await page.goto(`${url}/#/challenge/${c.id}`); await page.waitForSelector(`h1:text-is("${c.title}")`);
-  assert.equal(await run(), "failed", `${c.id}: starter should not pass`);
-  await type(c.starter.replace(/    \/\/[\s\S]*;\n/, `    ${solutions[c.id]}\n`));
-  assert.equal(await run(), "passed", `${c.id}: solution should pass: ${await page.innerText("#results")}`);
-  const up = page.locator(".levelup");
-  assert.equal(await up.count() ? (await up.innerText()).replace("You reached ", "") : undefined, levels[i + 1], `level after ${i + 1}`);
-  if (shots && i === 8) await page.screenshot({ path: `${shots}/level-up.png` });
-  if (shots && i === 9) { await page.goto(url + "/#/"); await page.waitForSelector(".home"); await page.screenshot({ path: `${shots}/home.png` }); }
+const browser = await chromium.launch(), problems = [];
+
+async function open(solved = []) {
+  const page = await (await browser.newContext({ viewport: { width: 1200, height: 860 } })).newPage();
+  page.on("pageerror", (e) => problems.push(e.message));
+  await page.goto(url);
+  if (solved.length) {
+    await page.evaluate((s) => localStorage.setItem("coding-playground", JSON.stringify({ solved: s, code: {} })), solved);
+    await page.reload();
+  }
+  const ready = () => page.waitForSelector("body[data-runtime=ready]");
+  await ready();
+  const visit = async (c) => { await page.goto(`${url}/#/challenge/${c.id}`); await page.waitForSelector(`h1:text-is("${c.title}")`); };
+  const type = async (code) => {
+    await page.click(".cm-content"); await page.keyboard.press("Control+A");
+    await page.evaluate((c) => { const d = new DataTransfer(); d.setData("text/plain", c);
+      document.querySelector(".cm-content").dispatchEvent(new ClipboardEvent("paste", { clipboardData: d, bubbles: true, cancelable: true })); }, code);
+  };
+  const run = async () => {
+    await page.evaluate(() => document.querySelector("#results").replaceChildren());
+    await page.click("#run"); await page.waitForSelector("#results .summary");
+    return page.getAttribute("#results", "data-status");
+  };
+  const solve = async (c) => { await visit(c); await type(c.starter.replace(/    \/\/[\s\S]*;\n/, () => `    ${solutions[c.id]}\n`)); return run(); };
+  return { page, ready, visit, type, run, solve, level: () => page.innerText("#level"), shot: (n, o) => shots && page.screenshot({ path: `${shots}/${n}.png`, ...o }) };
 }
-await page.goto(`${url}/#/challenge/last-digit`); await page.waitForSelector('h1:text-is("Last digit")');
-await type(almost.code); // passes the examples but not a hidden test
-assert.equal(await run(), "failed", "a wrong hidden answer fails");
-const text = await page.innerText("#results");
-assert.match(text, /4 of 5/); assert.match(text, /hidden test doesn't/); assert.ok(!text.includes(almost.hiddenInput), "hidden inputs are not shown");
-await page.goto(`${url}/#/challenge/reverse-line`); await page.waitForSelector('h1:text-is("Reverse the line")');
-await page.reload(); await ready();
-assert.match(await page.innerText("#level"), /Diamond 15 of 15/, "progress survives a reload");
-assert.ok((await page.innerText(".cm-content")).includes(solutions["reverse-line"].slice(0, 20)), "code survives a reload");
-await run(); assert.equal(await page.locator(".levelup").count(), 0, "solving again does not repeat the level-up");
-await page.goto(url + "/#/"); await page.waitForSelector(".home");
-await page.click("text=Erase my progress"); await page.click("text=Keep it"); assert.match(await page.innerText("#level"), /15 of/);
-await page.click("text=Erase my progress"); await page.click("text=Yes, erase it"); assert.match(await page.innerText("#level"), /No level yet 0 of/);
-await page.evaluate(() => localStorage.setItem("coding-playground", "{broken")); await page.reload();
-assert.match(await page.innerText("#level"), /0 of/, "damaged save starts fresh");
-await page.goto(url + "/#/"); await page.waitForSelector(".home");
-await page.click("text=For parents and teachers"); await page.waitForSelector("text=What we save");
-assert.equal(await page.title(), "About | Coding Playground");
-assert.equal(await page.getAttribute("text=Donate on Ko-fi", "href"), "https://ko-fi.com/codingplayground");
-assert.ok(await page.isVisible("#footer"));
-if (shots) await page.screenshot({ path: `${shots}/about.png`, fullPage: true });
-await page.goto(`${url}/#/challenge/greeting`); await page.waitForSelector(".challenge");
-assert.ok(!await page.isVisible("#footer"), "no donation link on challenge pages");
-await page.setViewportSize({ width: 390, height: 800 });
-for (const hash of ["#/", "#/about", "#/challenge/letter-grade", "#/challenge/warm-days"]) {
-  await page.goto(`${url}/${hash}`); await page.waitForTimeout(100);
-  if (hash.includes("challenge")) { await ready(); await run(); }
-  if (shots) await page.screenshot({ path: `${shots}/phone${hash.replace(/\W+/g, "-")}.png` });
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${hash} fits a phone`);
+
+// The published file matches the private one, and hides every test after the third.
+assert.deepEqual(published.map((c) => c.id), challenges.map((c) => c.id));
+for (const c of published) assert.ok(c.tests.every((t, i) => i < 3 ? "expected" in t : t.hidden && !("expected" in t)), c.id);
+const topics = [...new Set(challenges.map((c) => c.topic))];
+for (const t of topics) assert.equal(challenges.filter((c) => c.topic === t).length, 20, t);
+
+// Every challenge: the starter code fails and a correct answer passes. One browser tab per category.
+const everyChallenge = (topic) => async () => {
+  const s = await open(), list = challenges.filter((c) => c.topic === topic);
+  for (const c of list) {
+    await s.visit(c);
+    assert.equal(await s.run(), "failed", `${c.id}: starter should not pass`);
+    assert.equal(await s.solve(c), "passed", `${c.id}: solution should pass: ${await s.page.innerText("#results")}`);
+  }
+  assert.match(await s.level(), /20 of 100/);
+};
+
+async function levelUps() {
+  for (const [i, l] of levels.entries()) {
+    const s = await open(challenges.slice(0, l.needed - 1).map((c) => c.id));
+    assert.match(await s.level(), new RegExp(`${levels[i - 1]?.name ?? "No level yet"} ${l.needed - 1} of`));
+    assert.equal(await s.solve(challenges[l.needed - 1]), "passed");
+    assert.equal(await s.page.innerText(".levelup"), `You reached ${l.name}`);
+    if (l.name === "Diamond") {
+      await s.run(); assert.equal(await s.page.locator(".levelup").count(), 0, "solving again does not repeat the level-up");
+      await s.page.reload(); await s.ready();
+      assert.match(await s.level(), /Diamond 100 of 100/, "progress survives a reload");
+      assert.ok((await s.page.innerText(".cm-content")).includes(solutions[challenges[99].id].slice(0, 12)), "code survives a reload");
+    }
+    await s.page.context().close();
+  }
 }
+
+async function pages() {
+  const s = await open(challenges.slice(0, 23).map((c) => c.id)), { page } = s;
+  assert.ok(await page.evaluate(() => document.querySelector("header img").naturalWidth > 0), "logo loads");
+  for (const href of await page.$$eval("link[rel*=icon]", (l) => l.map((x) => x.href))) assert.ok((await page.request.get(href)).ok(), href);
+  const opened = () => page.$$eval(".topic-box[open] h2", (h) => h.map((x) => x.textContent).join());
+  assert.equal(await opened(), "Strings", "the first unfinished category starts open");
+  await s.shot("home", { fullPage: true });
+  await page.click(".topic-box summary:has-text('Strings')"); await page.click(".topic-box summary:has-text('Loops')");
+  assert.equal(await opened(), "Loops");
+  await s.visit(challenges.find((c) => c.id === "warm-days")); await page.click("text=← All challenges"); await page.waitForSelector(".home");
+  assert.equal(await opened(), "Loops,Arrays", "coming back opens the category you were in");
+
+  await s.visit(challenges.find((c) => c.id === "last-digit"));
+  await s.type(almost.code); // passes the examples but not a hidden test
+  assert.equal(await s.run(), "failed", "a wrong hidden answer fails");
+  const text = await page.innerText("#results");
+  assert.match(text, /4 of 5/); assert.match(text, /hidden test doesn't/); assert.ok(!text.includes(almost.hiddenInput), "hidden inputs are not shown");
+
+  await page.goto(url + "/#/"); await page.waitForSelector(".home");
+  await page.click("text=Erase my progress"); await page.click("text=Keep it"); assert.match(await s.level(), /23 of/);
+  await page.click("text=Erase my progress"); await page.click("text=Yes, erase it"); assert.match(await s.level(), /No level yet 0 of/);
+  await page.evaluate(() => localStorage.setItem("coding-playground", "{broken")); await page.reload();
+  assert.match(await s.level(), /0 of/, "damaged save starts fresh");
+  await page.click("text=For parents and teachers"); await page.waitForSelector("text=What we save");
+  assert.equal(await page.title(), "About | Coding Playground");
+  assert.equal(await page.getAttribute("text=Donate on Ko-fi", "href"), "https://ko-fi.com/codingplayground");
+  assert.ok(await page.isVisible("#footer"));
+  await s.visit(challenges.find((c) => c.id === "greeting"));
+  assert.ok(!await page.isVisible("#footer"), "no donation link on challenge pages");
+  await page.setViewportSize({ width: 390, height: 800 });
+  for (const id of ["", "about", "letter-grade", "warm-days", "rock-paper-scissors", "swap-word", "longest-word"]) {
+    const c = challenges.find((x) => x.id === id);
+    if (c) { await s.visit(c); await s.ready(); await s.run(); } else { await page.goto(`${url}/#/${id}`); await page.waitForSelector(".home"); }
+    await s.shot(`phone-${id}`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${id || "home"} fits a phone`);
+  }
+}
+
+const jobs = [levelUps, pages, ...topics.map(everyChallenge)];
+await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); })); // four tabs at a time
 assert.deepEqual(problems, []);
 await browser.close();
 console.log("All checks passed:", challenges.length, "challenges");

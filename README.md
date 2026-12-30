@@ -1,6 +1,6 @@
 # Coding Playground
 
-A practice site with 15 beginner C# challenges. Code compiles, runs and is checked in the browser, and progress is saved there too.
+A practice site with 100 beginner C# challenges. Code compiles, runs and is checked in the browser, and progress is saved there too.
 
 ## Try it
 1. Install [Node.js](https://nodejs.org) if you don't have it.
@@ -11,7 +11,7 @@ Opening `docs/index.html` directly won't work, because browsers block the C# fil
 
 ## Change it
 - Page and editor: `src/main.js`, `docs/index.html`. Run `npm install` once, then `npm run build`.
-- Challenges: edit `private/challenges.js`, then run `npm run challenges` and `npm run build`. The `private` folder holds the readable answers and is never committed, so keep your own copy.
+- Challenges: add to `private/more.js`, then run `npm run challenges` and `npm run build`. The `private` folder holds the readable answers and is never committed, so keep your own copy.
 - Level rules: `src/progress.js`
 - Logo: replace the files in `docs/logo/`, keeping the same names.
 - Tests: start the site, then run `node test/site.test.js` (needs Playwright and the `private` folder)
