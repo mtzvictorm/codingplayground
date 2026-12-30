@@ -1,0 +1,339 @@
+[
+  {
+    "id": "how-many-players",
+    "title": "How many players?",
+    "category": "arrays",
+    "difficulty": 1,
+    "description": "Return how many names are in the array.",
+    "hint": "Every array has a Length.",
+    "methodName": "HowManyPlayers",
+    "starterCode": "public static int HowManyPlayers(string[] players)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[["Ana","Leo"]],"expected":2},
+      {"args":[["Sam"]],"expected":1},
+      {"args":[["A","B","C","D"]],"expected":4},
+      {"hidden":"d1lIl9mWiwiIhlWTiwiIpF2Sis1W","check":"7545de52907360d588e76b89c681125ddbaae2387e2b89d67001f00b07d45b8e"}
+    ]
+  },
+  {
+    "id": "first-in-line",
+    "title": "First in line",
+    "category": "arrays",
+    "difficulty": 1,
+    "description": "Return the first number in the array. There is always at least one.",
+    "hint": "The first position is 0. Use square brackets to get an item.",
+    "methodName": "FirstInLine",
+    "starterCode": "public static int FirstInLine(int[] numbers)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[[5,8,2]],"expected":5},
+      {"args":[[9]],"expected":9},
+      {"args":[[-1,4]],"expected":-1},
+      {"hidden":"d1FMxwCMywCMzs1W","check":"cbd5db0cebd7e89f162dc13bb6ff7329c3419b27755ea04ea8caccc44ad285b0"}
+    ]
+  },
+  {
+    "id": "last-in-line",
+    "title": "Last in line",
+    "category": "arrays",
+    "difficulty": 1,
+    "description": "Return the last number in the array. There is always at least one.",
+    "hint": "Positions start at 0, so the last one is numbers.Length - 1.",
+    "methodName": "LastInLine",
+    "starterCode": "public static int LastInLine(int[] numbers)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[[5,8,2]],"expected":2},
+      {"args":[[9]],"expected":9},
+      {"args":[[-1,4]],"expected":4},
+      {"hidden":"d1FM0wCMxwCMywCMzs1W","check":"40ab7b88f12e0ec53f7df98dc5b943a31bf77786376b2221e6e0beef5429e8eb"}
+    ]
+  },
+  {
+    "id": "total-points",
+    "title": "Total points",
+    "category": "arrays",
+    "difficulty": 2,
+    "description": "An array holds the points from each round of a game. Return the total. If there were no rounds, return 0.",
+    "hint": "Use foreach (int p in points) and add each one to a total.",
+    "methodName": "TotalPoints",
+    "starterCode": "public static int TotalPoints(int[] points)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[[4,6,10]],"expected":20},
+      {"args":[[7]],"expected":7},
+      {"args":[[]],"expected":0},
+      {"hidden":"==QXdNDLy0CL1s1W","check":"b4da73bd8128d57805a818ba2a3623a4122f384989a3fae651c425da68a88616"},
+      {"hidden":"=0VXxwSMsEDLxs1W","check":"ba50df59506055adc980ca5762e857e21e17216af978b17493d8a7d85d6f07fb"}
+    ]
+  },
+  {
+    "id": "highest-score",
+    "title": "Highest score",
+    "category": "arrays",
+    "difficulty": 2,
+    "description": "Return the highest score in the array. There is always at least one, and scores can be negative.",
+    "hint": "Start with the first score as the best. Change it whenever you find a higher one.",
+    "methodName": "HighestScore",
+    "starterCode": "public static int HighestScore(int[] scores)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[[4,9,2]],"expected":9},
+      {"args":[[7]],"expected":7},
+      {"args":[[-5,-2,-8]],"expected":-2},
+      {"hidden":"d1FMxwyMsIDLxs1W","check":"425cbc419965f20f4e4138f3024daaccd1d6711fa8d0bfd63e75cfcb89288c58"},
+      {"hidden":"==QXdZDL2s1W","check":"a2e1f24941ed9eb0020babca62014752f1f114359f38688bfa8c98077917a6d2"}
+    ]
+  },
+  {
+    "id": "coldest-day",
+    "title": "Coldest day",
+    "category": "arrays",
+    "difficulty": 2,
+    "description": "Return the lowest temperature in the array. There is always at least one.",
+    "hint": "This works like finding the highest number, but with < instead of >.",
+    "methodName": "ColdestDay",
+    "starterCode": "public static int ColdestDay(int[] temperatures)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[[12,5,9]],"expected":5},
+      {"args":[[20]],"expected":20},
+      {"args":[[3,-4,0]],"expected":-4},
+      {"hidden":"=0VX1wiNscDL4s1W","check":"1d81ab1981a97a30c96d3e814dfc2200e6c419d6d79b1fe3661afb280417920d"},
+      {"hidden":"=0VXxATMsADMxs1W","check":"d334403bd99a92602047847c09a3aaa77fb47ca0a773e33d8f6da267410c4d35"}
+    ]
+  },
+  {
+    "id": "warm-days",
+    "title": "Warm days",
+    "category": "arrays",
+    "difficulty": 2,
+    "description": "Return how many days had a temperature higher than the limit. A day that exactly matches the limit doesn't count.",
+    "hint": "Put an if statement inside a loop, and add 1 to a counter each time it is true.",
+    "methodName": "WarmDays",
+    "starterCode": "public static int WarmDays(int[] temperatures, int limit)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[[18,25,30],20],"expected":2},
+      {"args":[[20,20],20],"expected":0},
+      {"args":[[31,28,35,29],29],"expected":2},
+      {"hidden":"==QXwEDLdt1W","check":"636d5d2744c05f4954be29a71ec299edba02ebc7fca81082f92eba014fd8b936"},
+      {"hidden":"dBDLdRDLxwyMts1W","check":"7673dd042475dda3ffb2a154bfb2762ee3b24fcf2d567da1dae53e43023ce7ce"}
+    ]
+  },
+  {
+    "id": "count-the-evens",
+    "title": "Count the evens",
+    "category": "arrays",
+    "difficulty": 2,
+    "description": "Return how many numbers in the array are even.",
+    "hint": "Use % 2 inside a loop, and add 1 to a counter when the remainder is 0.",
+    "methodName": "CountTheEvens",
+    "starterCode": "public static int CountTheEvens(int[] numbers)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[[1,2,3,4]],"expected":2},
+      {"args":[[7,9]],"expected":0},
+      {"args":[[0,-2,5]],"expected":2},
+      {"hidden":"==QXdt1W","check":"7b5c1b7f6dbfbd111f33a7b97eb84dfa2c13576e6cf4f052a5f0c99c19422474"},
+      {"hidden":"d1FMzwCMywCMxs1W","check":"c315906da4517f40e7e39554d17f6efcc5db44b72356fd70effdcccc90757543"}
+    ]
+  },
+  {
+    "id": "on-the-list",
+    "title": "On the list",
+    "category": "arrays",
+    "difficulty": 2,
+    "description": "Return true if the target number is anywhere in the array.",
+    "hint": "Return true as soon as you find it. Return false only after the loop ends.",
+    "methodName": "IsOnTheList",
+    "starterCode": "public static bool IsOnTheList(int[] numbers, int target)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[[3,7,9],7],"expected":true},
+      {"args":[[3,7,9],4],"expected":false},
+      {"args":[[],1],"expected":false},
+      {"hidden":"==QX1wSX1s1W","check":"e0702f26554fe58ad9906aa82c691574759fd98afc07db788053d8795d958cb0"},
+      {"hidden":"==QX4wSX4wiNsQDLys1W","check":"ae95530d15673861bc4abf4232be2dff50d30f2ab1c44a4be0f42106407070cd"}
+    ]
+  },
+  {
+    "id": "average-score",
+    "title": "Average score",
+    "category": "arrays",
+    "difficulty": 2,
+    "description": "Return the average of the scores, including the decimal part. There is always at least one score.",
+    "hint": "Add them up in a double, then divide by scores.Length.",
+    "methodName": "AverageScore",
+    "starterCode": "public static double AverageScore(int[] scores)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[[80,90]],"expected":85},
+      {"args":[[7,8,9,10]],"expected":8.5},
+      {"args":[[5]],"expected":5},
+      {"hidden":"==QXdJDLxs1W","check":"772728f55f4d41139158af006100129ca0940d69dff1a980dbc221fcc2df525f"},
+      {"hidden":"d1VNywCM1wCMsADMxs1W","check":"102685a9bc1250c27295abaf0b123c17bfc82d8b0b386ede48e200c10fec8030"}
+    ]
+  },
+  {
+    "id": "find-the-spot",
+    "title": "Find the spot",
+    "category": "arrays",
+    "difficulty": 2,
+    "description": "Return the position of the target number in the array. Positions start at 0. If it appears more than once, return the first position. If it isn't there, return -1.",
+    "hint": "Use a for loop, because you need the position i as well as the number.",
+    "methodName": "FindTheSpot",
+    "starterCode": "public static int FindTheSpot(int[] numbers, int target)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[[5,8,2],8],"expected":1},
+      {"args":[[5,8,2],3],"expected":-1},
+      {"args":[[4,1,4],4],"expected":0},
+      {"hidden":"dlDLdt1W","check":"aef5639686489406c2b91dab285d8e30bd67ee92e90748528aecc12f36759b97"},
+      {"hidden":"==QXzwSXzwyMsIDLxs1W","check":"135d0463742a29f382de92b1c844157dd6c55c849da00e771a1f3b58fdda7115"}
+    ]
+  },
+  {
+    "id": "score-range",
+    "title": "Score range",
+    "category": "arrays",
+    "difficulty": 2,
+    "description": "Return the difference between the highest and lowest scores. There is always at least one score.",
+    "hint": "Find the highest and the lowest in the same loop, then subtract.",
+    "methodName": "ScoreRange",
+    "starterCode": "public static int ScoreRange(int[] scores)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[[4,9,2]],"expected":7},
+      {"args":[[7]],"expected":0},
+      {"args":[[-3,3]],"expected":6},
+      {"hidden":"d1FMxwCMxwCMxs1W","check":"8f4cace05321432b766d6039baf0ae6afc0e4d230e38a4a418c767a53d8c5483"},
+      {"hidden":"d1VO5wSM2wSN4wCM1s1W","check":"cbf0206d9c9b52c9ed7ee0f13c10dd513362009757b03d2b6588f7950c31e0ec"}
+    ]
+  },
+  {
+    "id": "bonus-points",
+    "title": "Bonus points",
+    "category": "arrays",
+    "difficulty": 3,
+    "description": "Everyone gets the same bonus. Return an array with the bonus added to every score.",
+    "hint": "Use a for loop to make a new array where each spot is scores[i] + bonus.",
+    "methodName": "AddBonus",
+    "starterCode": "public static int[] AddBonus(int[] scores, int bonus)\n{\n    // Write your code here\n    return scores;\n}\n",
+    "tests": [
+      {"args":[[10,20],5],"expected":[15,25]},
+      {"args":[[7],1],"expected":[8]},
+      {"args":[[0,3,6],10],"expected":[10,13,16]},
+      {"hidden":"dVDLdt1W","check":"fc885ba2ccfc051d778d96bb0992a4f3da04c0017f27e1d55bb185b1568c45e1"},
+      {"hidden":"==QXy0CLdRDL0s1W","check":"76e874aef6179a147e4d978cd459e2197bceab681d983cd588e6d8242c98026c"}
+    ]
+  },
+  {
+    "id": "reverse-line",
+    "title": "Reverse the line",
+    "category": "arrays",
+    "difficulty": 3,
+    "description": "Students are standing in a line, and each one has a number. Return an array with the numbers in the opposite order.",
+    "hint": "Make a new array with new int[line.Length]. The first spot in the new array gets the last number from the old one.",
+    "methodName": "ReverseLine",
+    "starterCode": "public static int[] ReverseLine(int[] line)\n{\n    // Write your code here\n    return line;\n}\n",
+    "tests": [
+      {"args":[[1,2,3]],"expected":[3,2,1]},
+      {"args":[[8,5]],"expected":[5,8]},
+      {"args":[[4]],"expected":[4]},
+      {"hidden":"==QXdt1W","check":"d9ddaf973bb7b1f94316b8481ea88e2adb9031ac93d498ae4453171565dbf60f"},
+      {"hidden":"=0VXxwyNscDL5s1W","check":"7df130d5fc511ef18f885be85895d52f254ccd3b4138f6af0203d38aeb9dd3c3"}
+    ]
+  },
+  {
+    "id": "name-list",
+    "title": "Name list",
+    "category": "arrays",
+    "difficulty": 3,
+    "description": "Return all the names in one string, with a comma and a space between them. There is always at least one name.",
+    "hint": "string.Join(\", \", names) does this in one step. You can also use a loop.",
+    "methodName": "NameList",
+    "starterCode": "public static string NameList(string[] names)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[["Ana","Leo"]],"expected":"Ana, Leo"},
+      {"args":[["Sam"]],"expected":"Sam"},
+      {"args":[["Kai","Mia","Zoe"]],"expected":"Kai, Mia, Zoe"},
+      {"hidden":"==QXdJCRiwiIDJCLiIkIsISQis1W","check":"073711c07aa9ea388b9e046608917e96fbb27452e783209db95cf9e222bf8a8b"}
+    ]
+  },
+  {
+    "id": "longest-word",
+    "title": "Longest word",
+    "category": "arrays",
+    "difficulty": 3,
+    "description": "Return the longest word in the array. If there is a tie, return the one that comes first. There is always at least one word.",
+    "hint": "Compare word.Length with best.Length. Use > so that the first one wins a tie.",
+    "methodName": "LongestWord",
+    "starterCode": "public static string LongestWord(string[] words)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[["cat","horse","dog"]],"expected":"horse"},
+      {"args":[["red","tan"]],"expected":"red"},
+      {"args":[["hi"]],"expected":"hi"},
+      {"hidden":"=0VXiQGZiwiIjN2YiwiIiJmIsISYis1W","check":"14688855e46172d70ff768ede5fa0bed40b19d92115dc996f770cdc0ae192d14"},
+      {"hidden":"d1lIoRnchVmIsICdl12bjJCLiIXY0NnIsIibv9Wbis1W","check":"94451402b111a37003505ede0da26b86572a04e0550fca1be96f176a0944f637"}
+    ]
+  },
+  {
+    "id": "is-in-order",
+    "title": "In order",
+    "category": "arrays",
+    "difficulty": 3,
+    "description": "Return true if the numbers go from lowest to highest. Equal numbers next to each other are fine. An array with one number or none is in order.",
+    "hint": "Compare each number with the one before it. If any number is smaller, return false.",
+    "methodName": "IsInOrder",
+    "starterCode": "public static bool IsInOrder(int[] numbers)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[[1,3,5]],"expected":true},
+      {"args":[[4,2]],"expected":false},
+      {"args":[[2,2,9]],"expected":true},
+      {"hidden":"==QXdt1W","check":"27048cdd45792d32b7f517684a0a5816f154572e4f501f7d962a3713e7b4a632"},
+      {"hidden":"=0VX3s1W","check":"3b0ee956098337176768ec2a74c4a6c988a4593b47dfc33a577d3311220dcd2d"},
+      {"hidden":"=0VXxwyMsIDLxs1W","check":"340c67223addd0766917b8f3a06c7be35f28922ee3ef73eeb360b1b63c38e5a2"}
+    ]
+  },
+  {
+    "id": "only-positive",
+    "title": "Only the positives",
+    "category": "arrays",
+    "difficulty": 3,
+    "description": "Return an array with only the numbers greater than 0, in the same order.",
+    "hint": "You don't know the final size yet, so add them to a List<int>. Then return list.ToArray().",
+    "methodName": "OnlyPositive",
+    "starterCode": "public static int[] OnlyPositive(int[] numbers)\n{\n    // Write your code here\n    return numbers;\n}\n",
+    "tests": [
+      {"args":[[3,-1,4]],"expected":[3,4]},
+      {"args":[[-2,-5]],"expected":[]},
+      {"args":[[0,7]],"expected":[7]},
+      {"hidden":"==QXdt1W","check":"0c538767db109ab6a8123f1c921663ddb89215db0a961bbf06cc167ef3350bef"},
+      {"hidden":"d11MsITLsIDLx0CLxs1W","check":"97da53ce1dd747d6e4c8eb8ec92ca70ec389ddd74f23d1a419fd8e01f72102e0"}
+    ]
+  },
+  {
+    "id": "running-total",
+    "title": "Running total",
+    "category": "arrays",
+    "difficulty": 3,
+    "description": "Return an array where each spot holds the total of all the points so far.",
+    "hint": "Keep one total. Each time the loop runs, add the next number and save the total.",
+    "methodName": "RunningTotal",
+    "starterCode": "public static int[] RunningTotal(int[] points)\n{\n    // Write your code here\n    return points;\n}\n",
+    "tests": [
+      {"args":[[1,2,3]],"expected":[1,3,6]},
+      {"args":[[5]],"expected":[5]},
+      {"args":[[10,-4,6]],"expected":[10,6,12]},
+      {"hidden":"==QXdt1W","check":"e58c972b18ebac6dc35fd269875dd243fe7cc75057d7bb3a0baa2d2a09f40668"},
+      {"hidden":"=0VXywiMsIDLys1W","check":"ed2e96a8c030f13c30c4c2694226392f4fcc77e5a8f881fc1eec5670a8f333e5"}
+    ]
+  },
+  {
+    "id": "has-repeat",
+    "title": "Any repeats?",
+    "category": "arrays",
+    "difficulty": 3,
+    "description": "Return true if any number appears more than once in the array.",
+    "hint": "Use a loop inside a loop to compare every pair. Start the inner loop at i + 1.",
+    "methodName": "HasRepeat",
+    "starterCode": "public static bool HasRepeat(int[] numbers)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[[1,2,1]],"expected":true},
+      {"args":[[4,5,6]],"expected":false},
+      {"args":[[8,8]],"expected":true},
+      {"hidden":"==QXdt1W","check":"307c86eb7642bc101b568a4d74344f60ec7bdab3e88fa84efe283189b0e61909"},
+      {"hidden":"==QXdJDL0wyMsIDLxs1W","check":"82af63fdff593f6bee319b65a189f33d6d498fd614397d13997da313fabc1e38"}
+    ]
+  }
+]

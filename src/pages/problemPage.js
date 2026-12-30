@@ -1,11 +1,11 @@
-import { challenges } from "../challenges.js";
+import { openCategory } from "../components/categorySection.js";
 import { createCodeEditor } from "../components/codeEditor.js";
 import { formatCall, formatValue } from "../components/formatCall.js";
 import { updateHeaderLevel } from "../components/headerLevel.js";
 import { showResults } from "../components/results.js";
-import { openTopic } from "../components/topicSection.js";
 import { createElement } from "../createElement.js";
 import { loadCsharp, watchCsharpStatus } from "../services/csharpRunner.js";
+import { getCategoryName, getProblems } from "../services/problems.js";
 import { countSolved, getLevel, getSavedCode, markSolved, saveCode } from "../services/progress.js";
 import { runTests } from "../services/runTests.js";
 
@@ -27,14 +27,14 @@ export function isCodeRunning() {
 }
 
 /** Shows one challenge with its editor. Returns a function that closes the page. */
-export function showChallengePage(container, challenge) {
-  openTopic(challenge.topic); // so the student comes back to the same category
+export function showProblemPage(container, problem) {
+  openCategory(problem.category); // so the student comes back to the same category
   loadCsharp(); // only here, so the other pages stay light
 
   const editorBox = createElement("div", { id: "editor" });
   const editor = createCodeEditor(editorBox, {
-    code: getSavedCode(challenge.id) ?? challenge.starter,
-    onChange: (code) => saveCode(challenge.id, code),
+    code: getSavedCode(problem.id) ?? problem.starterCode,
+    onChange: (code) => saveCode(problem.id, code),
   });
 
   const runButton = createElement("button", { id: "run" });
@@ -49,17 +49,17 @@ export function showChallengePage(container, challenge) {
   }
 
   runButton.addEventListener("click", async () => {
-    const { result, newLevel } = await runAndSaveProgress(challenge, editor.getCode());
+    const { result, newLevel } = await runAndSaveProgress(problem, editor.getCode());
     const isStillOpen = refreshOpenPage === refresh;
     if (isStillOpen) {
-      showResults(results, { result, challenge, newLevel });
+      showResults(results, { result, problem, newLevel });
     }
   });
-  resetButton.addEventListener("click", () => editor.setCode(challenge.starter));
+  resetButton.addEventListener("click", () => editor.setCode(problem.starterCode));
 
   container.replaceChildren(
     createElement("div", { className: "challenge" },
-      createInstructions(challenge),
+      createInstructions(problem),
       createElement("section", {},
         editorBox,
         createKeyboardTip(),
@@ -77,38 +77,38 @@ export function showChallengePage(container, challenge) {
   };
 }
 
-async function runAndSaveProgress(challenge, code) {
+async function runAndSaveProgress(problem, code) {
   isRunning = true;
   refreshOpenPage?.();
-  const result = await runTests(challenge, code);
+  const result = await runTests(problem, code);
   isRunning = false;
 
-  const levelBefore = getLevel(countSolved(challenges));
+  const levelBefore = getLevel(countSolved(getProblems()));
   if (result.status === "passed") {
-    markSolved(challenge.id);
+    markSolved(problem.id);
   }
-  const levelAfter = getLevel(countSolved(challenges));
+  const levelAfter = getLevel(countSolved(getProblems()));
 
   updateHeaderLevel();
   refreshOpenPage?.();
   return { result, newLevel: levelAfter === levelBefore ? null : levelAfter };
 }
 
-function createInstructions(challenge) {
-  const examples = challenge.tests.slice(0, EXAMPLE_COUNT).map(({ args, expected }) =>
-    createElement("li", { textContent: `${formatCall(challenge, args)} → ${formatValue(expected)}` }),
+function createInstructions(problem) {
+  const examples = problem.tests.slice(0, EXAMPLE_COUNT).map(({ args, expected }) =>
+    createElement("li", { textContent: `${formatCall(problem, args)} → ${formatValue(expected)}` }),
   );
 
   return createElement("section", {},
     createElement("a", { href: "#/", textContent: "← All challenges" }),
-    createElement("div", { className: "mute topic", textContent: challenge.topic }),
-    createElement("h1", { textContent: challenge.title }),
-    createElement("p", { textContent: challenge.description }),
+    createElement("div", { className: "mute category", textContent: getCategoryName(problem.category) }),
+    createElement("h1", { textContent: problem.title }),
+    createElement("p", { textContent: problem.description }),
     createElement("h2", { textContent: "Examples" }),
     createElement("ul", { className: "code" }, ...examples),
     createElement("details", {},
       createElement("summary", { textContent: "Show a hint" }),
-      createElement("p", { textContent: challenge.hint }),
+      createElement("p", { textContent: problem.hint }),
     ),
   );
 }

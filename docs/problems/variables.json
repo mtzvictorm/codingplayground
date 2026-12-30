@@ -1,0 +1,342 @@
+[
+  {
+    "id": "dog-years",
+    "title": "Dog years",
+    "category": "variables",
+    "difficulty": 1,
+    "description": "People often say one human year equals seven dog years. Turn human years into dog years.",
+    "hint": "Multiply by 7.",
+    "methodName": "DogYears",
+    "starterCode": "public static int DogYears(int years)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[1],"expected":7},
+      {"args":[3],"expected":21},
+      {"args":[10],"expected":70},
+      {"hidden":"dBzW","check":"d28a00d3d1752229c203ac6a16425323ad10635b7071daa37ee213c7846719e7"},
+      {"hidden":"==QX0EzW","check":"854311e2610d6f16560559c5bb323e06eb1a8af0adf29642191cf5717277619b"}
+    ]
+  },
+  {
+    "id": "minutes-to-seconds",
+    "title": "Minutes to seconds",
+    "category": "variables",
+    "difficulty": 1,
+    "description": "A timer app stores time in seconds. Turn a number of minutes into seconds and return it.",
+    "hint": "There are 60 seconds in a minute. Use * to multiply.",
+    "methodName": "MinutesToSeconds",
+    "starterCode": "public static int MinutesToSeconds(int minutes)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[1],"expected":60},
+      {"args":[5],"expected":300},
+      {"args":[0],"expected":0},
+      {"hidden":"==QXyEzW","check":"6c1672a0958c6b5cdacc8b3586f6fa50d2c717a4ba184fefe67e3b051522e9c5"},
+      {"hidden":"==QXwkzW","check":"07504de598f14a4d9a741d4dfddc707511fba73a845b780f086fd6589b2f921f"}
+    ]
+  },
+  {
+    "id": "change-back",
+    "title": "Change back",
+    "category": "variables",
+    "difficulty": 1,
+    "description": "You pay for something and get change. Return how much you get back.",
+    "hint": "Subtract the cost from what was paid.",
+    "methodName": "ChangeBack",
+    "starterCode": "public static int ChangeBack(int paid, int cost)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[20,15],"expected":5},
+      {"args":[10,10],"expected":0},
+      {"args":[50,12],"expected":38},
+      {"hidden":"==QXxwCMwEzW","check":"bd3749a9a6707dcae5269038fc4c8451607df8b5ab5b0c7ad729b9e007c57b55"},
+      {"hidden":"=01MsUzW","check":"5254a049362e65761dbd3a76f2f295dd9d052be5c5602effd0e5d57a4559e526"}
+    ]
+  },
+  {
+    "id": "poster-area",
+    "title": "Poster area",
+    "category": "variables",
+    "difficulty": 1,
+    "description": "Return the area of a rectangular poster.",
+    "hint": "Area is width times height.",
+    "methodName": "PosterArea",
+    "starterCode": "public static int PosterArea(int width, int height)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[3,4],"expected":12},
+      {"args":[10,2],"expected":20},
+      {"args":[7,7],"expected":49},
+      {"hidden":"=0VOsEzW","check":"5bd49aa7e9b22cae9988858e3f993ce4e46b295c8024248921c4eb1ae37d8b29"},
+      {"hidden":"==QXwMDLyEzW","check":"753e95661990b06cdeaa81b94979659645cda443cb7e0f4812537b68e395911b"}
+    ]
+  },
+  {
+    "id": "fence-length",
+    "title": "Fence length",
+    "category": "variables",
+    "difficulty": 1,
+    "description": "A rectangular garden needs a fence all the way around it. Return how long the fence must be.",
+    "hint": "Add all four sides. Use parentheses if you add first and multiply second.",
+    "methodName": "FenceLength",
+    "starterCode": "public static int FenceLength(int width, int height)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[3,4],"expected":14},
+      {"args":[10,2],"expected":24},
+      {"args":[5,5],"expected":20},
+      {"hidden":"=0VMsEzW","check":"52c1fb3dd69e374d08746fa313fe40a4fcd932de4c38423f87484acbe2bd5144"},
+      {"hidden":"==QX1MDLwIzW","check":"441d6a14fda7ef95feb6a9fc3dbb0be1afb52ffd349820a9a2bd7a40d2bd0bf3"}
+    ]
+  },
+  {
+    "id": "birth-year",
+    "title": "Birth year",
+    "category": "variables",
+    "difficulty": 1,
+    "description": "Someone has already had their birthday this year. Use the current year and their age to return the year they were born.",
+    "hint": "Subtract the age from the current year.",
+    "methodName": "BirthYear",
+    "starterCode": "public static int BirthYear(int currentYear, int age)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[2026,12],"expected":2014},
+      {"args":[2026,17],"expected":2009},
+      {"args":[2030,0],"expected":2030},
+      {"hidden":"dBDNskTO5EzW","check":"16f94e30723b8384a654bdc314eb089980be11e552951fb4d23ae35015b60212"},
+      {"hidden":"==QXxATMscjMwIzW","check":"3b91b2f5a7226e995b22307d8f6e2535db9c0b5703e1ba13b556b436c7dae5b2"}
+    ]
+  },
+  {
+    "id": "movie-minutes",
+    "title": "Movie minutes",
+    "category": "variables",
+    "difficulty": 2,
+    "description": "A movie's length is given in hours and minutes. Return the length in minutes.",
+    "hint": "Turn the hours into minutes first, then add the rest.",
+    "methodName": "MovieMinutes",
+    "starterCode": "public static int MovieMinutes(int hours, int minutes)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[2,5],"expected":125},
+      {"args":[1,30],"expected":90},
+      {"args":[0,45],"expected":45},
+      {"hidden":"=0FMsMzW","check":"cd1a9734218e5e15c1f83078683495737f295c4ef3c5c5bd0654f6c4089aa935"},
+      {"hidden":"dlTNsIzW","check":"605a553ffca8bb344fc3c3c2ecf4ba09b5bd4f1be090f5fc285324af25c1cb02"}
+    ]
+  },
+  {
+    "id": "snack-total",
+    "title": "Snack total",
+    "category": "variables",
+    "difficulty": 2,
+    "description": "You buy some snacks that all cost the same, then use a coupon that takes money off the total. Return what you pay.",
+    "hint": "Work out price times count first, then subtract the coupon.",
+    "methodName": "SnackTotal",
+    "starterCode": "public static int SnackTotal(int price, int count, int coupon)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[3,4,2],"expected":10},
+      {"args":[5,1,0],"expected":5},
+      {"args":[2,10,5],"expected":15},
+      {"hidden":"==QXxwyMsczW","check":"48253433831360b3a15883a8fef64cb3003c5262040ea1d4a4ab3d9958194a5a"},
+      {"hidden":"==QX4wiMsQzW","check":"c9bdcbded25c30d1d42111e70aa95971135965e2ba223cb3607ecebf9af7156c"}
+    ]
+  },
+  {
+    "id": "slices-left",
+    "title": "Slices left",
+    "category": "variables",
+    "difficulty": 2,
+    "description": "Every pizza is cut into 8 slices. Return how many slices are left after some are eaten.",
+    "hint": "Work out the total number of slices first.",
+    "methodName": "SlicesLeft",
+    "starterCode": "public static int SlicesLeft(int pizzas, int eaten)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[2,5],"expected":11},
+      {"args":[1,8],"expected":0},
+      {"args":[3,0],"expected":24},
+      {"hidden":"dFzMsQzW","check":"6f62e283e2fec8c6a61505d7a34f8054c93d441898db9b084e5c8a76b90b9eb8"},
+      {"hidden":"==QXyEDLwEzW","check":"6e58776d82359cdfb4c8df853c2357001ab22c1463da748535e78f5499366fa5"}
+    ]
+  },
+  {
+    "id": "coin-value",
+    "title": "Coin value",
+    "category": "variables",
+    "difficulty": 2,
+    "description": "Return the value in cents of a handful of coins. A quarter is 25 cents, a dime is 10, a nickel is 5 and a penny is 1.",
+    "hint": "Multiply each kind of coin by its value, then add them all up.",
+    "methodName": "CoinValue",
+    "starterCode": "public static int CoinValue(int quarters, int dimes, int nickels, int pennies)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[1,1,1,1],"expected":41},
+      {"args":[4,0,0,0],"expected":100},
+      {"args":[0,3,1,2],"expected":37},
+      {"hidden":"dJDLywiMsIzW","check":"0a9d32ff75c2655f7da4e01377b8a917f7a5b4d8678cd4b7a177ea09ee9e76f9"},
+      {"hidden":"dBDLwwCMsAzW","check":"2b81fd7c548af553945942eeb4cd6e98e6896aaaaa4511a2515485d715891c6b"}
+    ]
+  },
+  {
+    "id": "half-price",
+    "title": "Half price",
+    "category": "variables",
+    "difficulty": 2,
+    "description": "Everything in the shop is half price today. Return the new price, including any part of a dollar.",
+    "hint": "Dividing by 2 drops the decimal part. Dividing by 2.0 keeps it.",
+    "methodName": "HalfPrice",
+    "starterCode": "public static double HalfPrice(int price)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[10],"expected":5},
+      {"args":[15],"expected":7.5},
+      {"args":[1],"expected":0.5},
+      {"hidden":"dBzW","check":"840e335f178d01384498fbf42a3022c82f60c0b1325fd5199052071ed6b593b1"},
+      {"hidden":"==QX5kzW","check":"5cce3e7b40d3b1900b94c18b9f6dc7291b801fcd547fd7511ad050e90e7fd1ff"}
+    ]
+  },
+  {
+    "id": "average-of-two",
+    "title": "Average of two",
+    "category": "variables",
+    "difficulty": 2,
+    "description": "Return the average of two test scores. Keep the decimal part.",
+    "hint": "Add the scores inside parentheses, then divide by 2.0.",
+    "methodName": "AverageOfTwo",
+    "starterCode": "public static double AverageOfTwo(int a, int b)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[80,90],"expected":85},
+      {"args":[7,8],"expected":7.5},
+      {"args":[100,100],"expected":100},
+      {"hidden":"=0VNsAzW","check":"b3c48e4ddd9303c65c46d62bf73bc626d9343a74b08792e10c28e09beb72efd9"},
+      {"hidden":"==QX4gDLzYzW","check":"0eb5b9551cacd867e1321ea981c03dd1717466c54e612fc0e72a5fbff65f6b95"}
+    ]
+  },
+  {
+    "id": "to-fahrenheit",
+    "title": "To Fahrenheit",
+    "category": "variables",
+    "difficulty": 2,
+    "description": "Change a temperature from Celsius to Fahrenheit. Multiply by 9, divide by 5, then add 32.",
+    "hint": "Follow the steps in order: celsius * 9 / 5 + 32.",
+    "methodName": "ToFahrenheit",
+    "starterCode": "public static double ToFahrenheit(double celsius)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[0],"expected":32},
+      {"args":[100],"expected":212},
+      {"args":[21.5],"expected":70.7},
+      {"hidden":"=0FM00yW","check":"0899f177ef5174f2b0d78eea9e146a711069802b7014714186332d60fac0c3e5"},
+      {"hidden":"==QX3MzW","check":"799f9b69c0ecd551824b0e58e61770528422d1f38168590badeac1db9f6824a0"}
+    ]
+  },
+  {
+    "id": "candy-each",
+    "title": "Candy for each",
+    "category": "variables",
+    "difficulty": 2,
+    "description": "Friends share some candy equally, and nobody gets a broken piece. Return how many whole pieces each friend gets.",
+    "hint": "When you divide two int values, C# drops the decimal part.",
+    "methodName": "CandyEach",
+    "starterCode": "public static int CandyEach(int candy, int friends)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[12,4],"expected":3},
+      {"args":[13,4],"expected":3},
+      {"args":[3,5],"expected":0},
+      {"hidden":"==QX3wCMwEzW","check":"ad86a2ba924f510da10a71bede6a7149bf171d3602a693c5f17a6e81ba525ec3"},
+      {"hidden":"=0VMskzW","check":"00f79cfd915009b720b0ad7015d939f802d1d424e4e241fe3476f1fec823be87"}
+    ]
+  },
+  {
+    "id": "candy-left",
+    "title": "Leftover candy",
+    "category": "variables",
+    "difficulty": 2,
+    "description": "Friends share some candy equally. Return how many pieces are left over.",
+    "hint": "The % operator gives the remainder after dividing.",
+    "methodName": "CandyLeft",
+    "starterCode": "public static int CandyLeft(int candy, int friends)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[13,4],"expected":1},
+      {"args":[12,4],"expected":0},
+      {"args":[3,5],"expected":3},
+      {"hidden":"==QX3wCMwEzW","check":"f2f367daa19c0d60a3a88b37708150233d9826fa591b66d2a34d08ad28b71619"},
+      {"hidden":"=0VMskzW","check":"b010929b29a2238331f4117595208cf2c5e971c6986e832609f78c460b9fd68e"}
+    ]
+  },
+  {
+    "id": "last-digit",
+    "title": "Last digit",
+    "category": "variables",
+    "difficulty": 2,
+    "description": "Return the last digit of a number. The number is never negative.",
+    "hint": "The % operator gives the remainder after dividing. What is the remainder when you divide by 10?",
+    "methodName": "LastDigit",
+    "starterCode": "public static int LastDigit(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[27],"expected":7},
+      {"args":[140],"expected":0},
+      {"args":[5],"expected":5},
+      {"hidden":"dlTO5kzW","check":"53b5956d63d194999b4117052fdfb90577960bb11204885281f9f94dad70bd4e"},
+      {"hidden":"dNDMwEzW","check":"a24abf8ec391430deefa9eb96736c8fc4c18a6d781b4f583039f710d7c34558c"}
+    ]
+  },
+  {
+    "id": "tens-digit",
+    "title": "Tens digit",
+    "category": "variables",
+    "difficulty": 3,
+    "description": "Return the tens digit of a number. For 472 that is 7. The number is never negative, and if it is less than 10 the answer is 0.",
+    "hint": "Divide by 10 to drop the last digit, then find the last digit of what is left.",
+    "methodName": "TensDigit",
+    "starterCode": "public static int TensDigit(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[472],"expected":7},
+      {"args":[35],"expected":3},
+      {"args":[8],"expected":0},
+      {"hidden":"dBDMwEzW","check":"724d38c4f90e7dba51fe71b74abded114f0db12e6475deaf3568c03ce05855a3"},
+      {"hidden":"dFjN4kzW","check":"e63b39225c114629b05ed9985c07c42ea1ad4554d282197b38b7a6b39c74d041"}
+    ]
+  },
+  {
+    "id": "add-the-digits",
+    "title": "Add the digits",
+    "category": "variables",
+    "difficulty": 3,
+    "description": "You are given a number from 10 to 99. Add its two digits together.",
+    "hint": "Use / 10 to get the first digit and % 10 to get the second.",
+    "methodName": "AddTheDigits",
+    "starterCode": "public static int AddTheDigits(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[25],"expected":7},
+      {"args":[40],"expected":4},
+      {"args":[99],"expected":18},
+      {"hidden":"==QXwEzW","check":"63d6e21d3bee13a9eb85be63540bddd6d6261736c310c74a4610fe5fee45cb74"},
+      {"hidden":"==QX3gzW","check":"6594de9824c40f8dcaf0e05a00b72f3806be7009883cb80ce1ff2e1709a323f8"}
+    ]
+  },
+  {
+    "id": "egg-boxes",
+    "title": "Egg boxes",
+    "category": "variables",
+    "difficulty": 3,
+    "description": "Each box holds 12 eggs. Return how many boxes you need so that every egg is in a box.",
+    "hint": "One leftover egg still needs a box. What happens if you add 11 before dividing by 12?",
+    "methodName": "EggBoxes",
+    "starterCode": "public static int EggBoxes(int eggs)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[12],"expected":1},
+      {"args":[13],"expected":2},
+      {"args":[30],"expected":3},
+      {"hidden":"dBzW","check":"a18043994303a65fe965cf67d4f4c3f203ff26717bda4e566a07d105a62ae86f"},
+      {"hidden":"=0FN0EzW","check":"303c7e8eefee164cd571aed9a4729e8f8c78d0f2e06be049bc37949b1dc46e12"}
+    ]
+  },
+  {
+    "id": "clock-hours",
+    "title": "Around the clock",
+    "category": "variables",
+    "difficulty": 3,
+    "description": "A clock shows an hour from 1 to 12. Return the hour it shows after some more hours pass.",
+    "hint": "Use % 12 to wrap around. Subtract 1 before the % and add 1 after it, so you get 12 and not 0.",
+    "methodName": "ClockHour",
+    "starterCode": "public static int ClockHour(int hour, int hoursLater)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[3,4],"expected":7},
+      {"args":[10,5],"expected":3},
+      {"args":[12,12],"expected":12},
+      {"hidden":"dFDLxEzW","check":"87f8c7b768f9884c63021bb72c6840e8f1b568ada3b7507ccf3a934a8f156207"},
+      {"hidden":"dBzMsczW","check":"b3dffd076edc8db572892dfec02c51688e0add6f48034ca183441df84e11c126"}
+    ]
+  }
+]

@@ -67,7 +67,7 @@ h2 {
   font-size: 16px;
   margin: 24px 0 6px;
 }
-.topic {
+.category {
   margin-top: 16px;
 }
 progress {
@@ -128,23 +128,23 @@ ul {
   border-color: #9aa6b5;
   border-style: dashed;
 }
-.topic-box {
+.category-box {
   margin: 12px 0;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 6px;
 }
-.topic-box summary {
+.category-box summary {
   padding: 12px 14px;
 }
-.topic-box summary h2 {
+.category-box summary h2 {
   display: inline;
   margin: 0 10px 0 4px;
 }
-.topic-box summary span {
+.category-box summary span {
   font-size: 14px;
 }
-.topic-box .list {
+.category-box .list {
   margin: 0;
   border: 0;
   border-top: 1px solid var(--line);

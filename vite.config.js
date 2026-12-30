@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
 import { defineConfig } from "vitest/config";
 
 const VERSION_LENGTH = 10;
+const PROBLEMS_FOLDER = "public/problems";
 
 /**
  * Adds a version to the script and style addresses, such as main.js?v=2565d4f0b0.
@@ -17,6 +19,9 @@ function addSiteVersion() {
         const hash = createHash("sha256").update(html);
         for (const file of Object.values(bundle)) {
           hash.update(file.code ?? file.source);
+        }
+        for (const fileName of readdirSync(PROBLEMS_FOLDER)) {
+          hash.update(readFileSync(`${PROBLEMS_FOLDER}/${fileName}`));
         }
         const siteVersion = hash.digest("hex").slice(0, VERSION_LENGTH);
 

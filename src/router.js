@@ -1,14 +1,14 @@
-import { challenges } from "./challenges.js";
 import { updateHeaderLevel } from "./components/headerLevel.js";
 import { showAboutPage } from "./pages/aboutPage.js";
-import { isCodeRunning, showChallengePage } from "./pages/challengePage.js";
 import { showHomePage } from "./pages/homePage.js";
+import { isCodeRunning, showProblemPage } from "./pages/problemPage.js";
+import { findProblem } from "./services/problems.js";
 import { isProgressSaved } from "./services/progress.js";
 import { checkForUpdate } from "./services/siteUpdate.js";
 
 const SITE_NAME = "Coding Playground";
 const ABOUT_ADDRESS = "#/about";
-const CHALLENGE_ADDRESS = /^#\/challenge\/([\w-]+)$/;
+const PROBLEM_ADDRESS = /^#\/challenge\/([\w-]+)$/;
 
 const pageContainer = document.getElementById("app");
 const footer = document.getElementById("footer");
@@ -39,10 +39,10 @@ export function findPage(address) {
     return { name: "about", title: `About | ${SITE_NAME}` };
   }
 
-  const challengeId = address.match(CHALLENGE_ADDRESS)?.[1];
-  const challenge = challenges.find(({ id }) => id === challengeId);
-  if (challenge) {
-    return { name: "challenge", title: `${challenge.title} | ${SITE_NAME}`, challenge };
+  const problemId = address.match(PROBLEM_ADDRESS)?.[1];
+  const problem = findProblem(problemId);
+  if (problem) {
+    return { name: "problem", title: `${problem.title} | ${SITE_NAME}`, problem };
   }
 
   return { name: "home", title: SITE_NAME };
@@ -55,11 +55,11 @@ function showCurrentPage() {
   const page = findPage(location.hash);
   currentPageName = page.name;
   document.title = page.title;
-  footer.hidden = page.name === "challenge"; // no donation link next to the challenges
+  footer.hidden = page.name === "problem"; // no donation link next to the challenges
   updateHeaderLevel();
 
-  if (page.name === "challenge") {
-    closeCurrentPage = showChallengePage(pageContainer, page.challenge);
+  if (page.name === "problem") {
+    closeCurrentPage = showProblemPage(pageContainer, page.problem);
   } else if (page.name === "about") {
     showAboutPage(pageContainer);
   } else {

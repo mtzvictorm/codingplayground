@@ -24,33 +24,33 @@ export function getNextLevel(solvedCount) {
 }
 
 /** Says whether the student has solved a challenge. */
-export function isSolved(challengeId) {
-  return progress.solved.includes(challengeId);
+export function isSolved(problemId) {
+  return progress.solved.includes(problemId);
 }
 
 /** Counts how many of these challenges the student has solved. */
-export function countSolved(challenges) {
-  return challenges.filter((challenge) => isSolved(challenge.id)).length;
+export function countSolved(problems) {
+  return problems.filter((problem) => isSolved(problem.id)).length;
 }
 
 /** Marks a challenge as solved, ignoring repeats. */
-export function markSolved(challengeId) {
-  if (isSolved(challengeId)) {
+export function markSolved(problemId) {
+  if (isSolved(problemId)) {
     return;
   }
 
-  progress.solved.push(challengeId);
+  progress.solved.push(problemId);
   saveProgress();
 }
 
 /** Returns the code the student last wrote for a challenge, if there is any. */
-export function getSavedCode(challengeId) {
-  return progress.code[challengeId];
+export function getSavedCode(problemId) {
+  return progress.code[problemId];
 }
 
 /** Saves the student's code for a challenge. */
-export function saveCode(challengeId, code) {
-  progress.code[challengeId] = code;
+export function saveCode(problemId, code) {
+  progress.code[problemId] = code;
   saveProgress();
 }
 

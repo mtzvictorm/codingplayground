@@ -13,5 +13,5 @@ test.each([
 });
 
 test("formatCall writes the method call", () => {
-  expect(formatCall({ method: "Repeat" }, ["ha", 2])).toBe('Repeat("ha", 2)');
+  expect(formatCall({ methodName: "Repeat" }, ["ha", 2])).toBe('Repeat("ha", 2)');
 });

@@ -1,0 +1,347 @@
+[
+  {
+    "id": "star-row",
+    "title": "Row of stars",
+    "category": "loops",
+    "difficulty": 1,
+    "description": "Return a string with the given number of stars. If the count is 0, return an empty string.",
+    "hint": "Start with an empty string and add \"*\" each time the loop runs.",
+    "methodName": "StarRow",
+    "starterCode": "public static string StarRow(int count)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[3],"expected":"***"},
+      {"args":[5],"expected":"*****"},
+      {"args":[1],"expected":"*"},
+      {"hidden":"dBzW","check":"cebdcf265d432a32beaefaa605d150cf801b8b20e9735286c0fa05b159f5a0de"},
+      {"hidden":"==QXyEzW","check":"b1f80b33549eeea77e6c0e35a1496a68f19e4e8185c8245d236fbd0222c35b63"}
+    ]
+  },
+  {
+    "id": "add-up-to",
+    "title": "Add up to",
+    "category": "loops",
+    "difficulty": 1,
+    "description": "Add every whole number from 1 up to n and return the total. If n is 0, the total is 0.",
+    "hint": "Make a total that starts at 0. Use a for loop that starts at 1 and keeps going while i <= n.",
+    "methodName": "AddUpTo",
+    "starterCode": "public static int AddUpTo(int n)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[3],"expected":6},
+      {"args":[5],"expected":15},
+      {"args":[1],"expected":1},
+      {"hidden":"dBzW","check":"0862a5e0a5c071d56350f2c984b09fdf2bae70ee9cb939f4e4ddf2cf04e611a7"},
+      {"hidden":"=0FMwEzW","check":"6e1652c254305830c8164ff1870f4989a35361afe606047980271963edb172b7"}
+    ]
+  },
+  {
+    "id": "repeat-word",
+    "title": "Repeat a word",
+    "category": "loops",
+    "difficulty": 1,
+    "description": "Return the word repeated the given number of times, with nothing in between.",
+    "hint": "Add the word to a string once each time the loop runs.",
+    "methodName": "RepeatWord",
+    "starterCode": "public static string RepeatWord(string word, int times)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["ha",3],"expected":"hahaha"},
+      {"args":["go",1],"expected":"go"},
+      {"args":["la",4],"expected":"lalalala"},
+      {"hidden":"==QXwwiI4JyW","check":"4e59b51ffeb1fae10a2e172b02c865e57e8d9d6483cd16824acfee14e8ac40d9"},
+      {"hidden":"==QXywiIlR2bjJyW","check":"0072b0f592dafef0e4ffbcd902092c11918650238021c27d183997afeac3b3ca"}
+    ]
+  },
+  {
+    "id": "count-spaces",
+    "title": "Count the spaces",
+    "category": "loops",
+    "difficulty": 2,
+    "description": "Return how many spaces are in the text.",
+    "hint": "Look at each letter with foreach, and compare it with ' ' in single quotes.",
+    "methodName": "CountSpaces",
+    "starterCode": "public static int CountSpaces(string text)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":["I like code"],"expected":2},
+      {"args":["hello"],"expected":0},
+      {"args":[" a b "],"expected":3},
+      {"hidden":"==QXiIyW","check":"ffc5c001b8f3e0323202137ce53895a689305a7c32fa6cce1edfbd179ea5da3c"},
+      {"hidden":"==QXiIXdvZGIlVmcoRHIvdHdgUmbvJyW","check":"b4defe44535675e522b667a8325bb76f03ec2e1f001b15bafd8a8fc89a6f78a6"}
+    ]
+  },
+  {
+    "id": "add-the-evens",
+    "title": "Add the evens",
+    "category": "loops",
+    "difficulty": 2,
+    "description": "Add every even number from 2 up to n and return the total. If n is even, include it.",
+    "hint": "Start a for loop at 2 and use i += 2 to skip the odd numbers.",
+    "methodName": "AddTheEvens",
+    "starterCode": "public static int AddTheEvens(int n)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[6],"expected":12},
+      {"args":[7],"expected":12},
+      {"args":[2],"expected":2},
+      {"hidden":"dFzW","check":"14e542caceb657082fec3bb37ab813ba8fab288df4858a95b6ba21a45b12fcb1"},
+      {"hidden":"=0FMwEzW","check":"fa4a9f66d143214ce7e157a67b2fe359863795075617a23f3f1a5ad658fa6f27"}
+    ]
+  },
+  {
+    "id": "times-table",
+    "title": "Times table",
+    "category": "loops",
+    "difficulty": 2,
+    "description": "Return the first five multiples of a number with one space between them and no space at the end.",
+    "hint": "Loop from 1 to 5. Add a space before every number except the first.",
+    "methodName": "TimesTable",
+    "starterCode": "public static string TimesTable(int number)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[3],"expected":"3 6 9 12 15"},
+      {"args":[10],"expected":"10 20 30 40 50"},
+      {"args":[1],"expected":"1 2 3 4 5"},
+      {"hidden":"ddzW","check":"c954c4926549d6bd95643b9f460c2c66b7cd21a44b6acb310d5e00bd570b513a"},
+      {"hidden":"dBzW","check":"b3540bbc4a75b1f4c67e5927513b28bc8d8d50139357d84b49d52d384d6a1ac3"}
+    ]
+  },
+  {
+    "id": "countdown",
+    "title": "Countdown",
+    "category": "loops",
+    "difficulty": 2,
+    "description": "Return a rocket countdown from start down to 1, followed by \"Go!\". Put one space between each part.",
+    "hint": "A for loop can count down: for (int i = start; i >= 1; i--). Add each number and a space to a string.",
+    "methodName": "Countdown",
+    "starterCode": "public static string Countdown(int start)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[3],"expected":"3 2 1 Go!"},
+      {"args":[5],"expected":"5 4 3 2 1 Go!"},
+      {"args":[1],"expected":"1 Go!"},
+      {"hidden":"dBzW","check":"756abf83da4fefa9b83fb14f5c816d2ef5a5b58b0d248669d65203ce31f07d44"}
+    ]
+  },
+  {
+    "id": "count-vowels",
+    "title": "Count the vowels",
+    "category": "loops",
+    "difficulty": 2,
+    "description": "Return how many vowels (a, e, i, o, u) are in the text. All the letters are lowercase.",
+    "hint": "Use foreach (char letter in text) to look at each letter. \"aeiou\".Contains(letter) tells you if it is a vowel.",
+    "methodName": "CountVowels",
+    "starterCode": "public static int CountVowels(string text)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":["banana"],"expected":3},
+      {"args":["sky"],"expected":0},
+      {"args":["computer"],"expected":3},
+      {"hidden":"dJSdvlWZhJyW","check":"89236b911546f9bb8d93366ce3c42d148581ad78814349cf91eaff202d5a4e3d"},
+      {"hidden":"==QXiIyW","check":"3a0fb0eeb2679c63c7572f8c841436319106f8a35be5439ad51846caf79bdd96"},
+      {"hidden":"==QXi42bv1GIlVHbiJyW","check":"a048dfadcb77f914ce0c301d4743595f76732c551841e528953d087efc57879b"}
+    ]
+  },
+  {
+    "id": "factorial",
+    "title": "Factorial",
+    "category": "loops",
+    "difficulty": 2,
+    "description": "Multiply every whole number from 1 up to n and return the answer. If n is 0, the answer is 1. The number n is never more than 10.",
+    "hint": "Start with a result of 1, not 0, and multiply it inside the loop.",
+    "methodName": "Factorial",
+    "starterCode": "public static int Factorial(int n)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[3],"expected":6},
+      {"args":[5],"expected":120},
+      {"args":[1],"expected":1},
+      {"hidden":"dBzW","check":"76e64ca2027a05a56577cacbaeeeac6697e0f584eb4f84077078baeeed21159b"},
+      {"hidden":"==QXwEzW","check":"d4cb42e314c9a65fc9bf5a3b8a85e8d05ea2bd895a2815a81594e44e1094ecb7"}
+    ]
+  },
+  {
+    "id": "to-the-power",
+    "title": "To the power",
+    "category": "loops",
+    "difficulty": 2,
+    "description": "Multiply a number by itself. For example, 2 to the power of 3 is 2 * 2 * 2. Anything to the power of 0 is 1. Try it with a loop.",
+    "hint": "Start with a result of 1 and multiply by the number once for each step.",
+    "methodName": "Power",
+    "starterCode": "public static int Power(int number, int exponent)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[2,3],"expected":8},
+      {"args":[5,2],"expected":25},
+      {"args":[7,0],"expected":1},
+      {"hidden":"dVDLwEzW","check":"750bfcadd12105a10d0a0f595385c93d14028e149492cf196abba261bbf0c0c7"},
+      {"hidden":"=0FNsMzW","check":"408afec5190c27d3b127a9dda092fbffb1b53ae99e674e3a4cc6b5a070ac18c1"},
+      {"hidden":"=0VOsEzW","check":"b3450dbf9e96ec4f20f9caa84c237abde9c6598856c68ece623c0e042e5b5784"}
+    ]
+  },
+  {
+    "id": "reverse-text",
+    "title": "Reverse the text",
+    "category": "loops",
+    "difficulty": 2,
+    "description": "Return the text written backward.",
+    "hint": "Go through each letter, and add it to the front of your result instead of the end.",
+    "methodName": "ReverseText",
+    "starterCode": "public static string ReverseText(string text)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["code"],"expected":"edoc"},
+      {"args":["abc"],"expected":"cba"},
+      {"args":["a"],"expected":"a"},
+      {"hidden":"==QXiIyW","check":"a71882dd76d8f927b058f11ecd91f34ebff5355d08f1910d557dc0ec81730922"},
+      {"hidden":"==QXiEichNGIlNWYyJyW","check":"9e51ae45855d35d4243660a0b5320fddc5b11206315d3b3e9efe6e51b3df2d7d"}
+    ]
+  },
+  {
+    "id": "weeks-to-save",
+    "title": "Weeks to save",
+    "category": "loops",
+    "difficulty": 2,
+    "description": "You save the same amount every week. Return how many weeks it takes to reach your goal or go past it.",
+    "hint": "Use a while loop that keeps adding money until you have enough, and count each time.",
+    "methodName": "WeeksToSave",
+    "starterCode": "public static int WeeksToSave(int goal, int perWeek)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[100,25],"expected":4},
+      {"args":[50,20],"expected":3},
+      {"args":[10,15],"expected":1},
+      {"hidden":"=0VNsAzW","check":"c3d7f64df0df586fdd635a62faa9458015318c3c4bce1c1f813738278a0faa5d"},
+      {"hidden":"==QXwEDL5kzW","check":"a9210ac37a983ccb67f756db62190f6b925ce6e66337759ae01f157fd2a2c10a"}
+    ]
+  },
+  {
+    "id": "doubling-views",
+    "title": "Doubling views",
+    "category": "loops",
+    "difficulty": 2,
+    "description": "A video's views double every day. Return how many days it takes to reach the target or go past it. The video starts with at least 1 view.",
+    "hint": "Use while (views < target). Inside it, double the views and count a day.",
+    "methodName": "DaysToReach",
+    "starterCode": "public static int DaysToReach(int views, int target)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[1,8],"expected":3},
+      {"args":[5,30],"expected":3},
+      {"args":[10,10],"expected":0},
+      {"hidden":"=0FMwATMsMzW","check":"8aaf88c12d18234f206c946a05b701fe7f92f293cf8e63da59b978cff23ea1f1"},
+      {"hidden":"==QXwIDLwUzW","check":"7f00093b1417c99028925fd05684e905977ba412d490cf0e18dfb29bbd53544e"}
+    ]
+  },
+  {
+    "id": "count-digits",
+    "title": "Count the digits",
+    "category": "loops",
+    "difficulty": 3,
+    "description": "Return how many digits a number has. The number is never negative, and 0 has one digit.",
+    "hint": "Dividing by 10 removes a digit. Count how many times you can do it, and remember that 0 is special.",
+    "methodName": "CountDigits",
+    "starterCode": "public static int CountDigits(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[472],"expected":3},
+      {"args":[5],"expected":1},
+      {"args":[0],"expected":1},
+      {"hidden":"==QXwEzW","check":"52ab565617835d542ca5bc5b3ecf08f7572d55b042cdbc0782fae78cf2d7b270"},
+      {"hidden":"ddjN1QzMyEzW","check":"2a9631345280a5b15883e54b8a6fc61a6ac349f7585b4ef37ffec15dcfa4a48c"}
+    ]
+  },
+  {
+    "id": "sum-of-digits",
+    "title": "Sum of digits",
+    "category": "loops",
+    "difficulty": 3,
+    "description": "Add up all the digits of a number and return the total. The number is never negative.",
+    "hint": "Inside a while loop, add number % 10 to the total, then divide the number by 10.",
+    "methodName": "SumOfDigits",
+    "starterCode": "public static int SumOfDigits(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[123],"expected":6},
+      {"args":[40],"expected":4},
+      {"args":[7],"expected":7},
+      {"hidden":"dBzW","check":"74113d03766d3b9844da83dc281ff5151bd50252a52165a086506816da7f04b3"},
+      {"hidden":"==QX1YzN4kzW","check":"29c343041aef9696d6b7f239a19b15ad92855799eddee63af829d46caa71c4a5"}
+    ]
+  },
+  {
+    "id": "is-palindrome",
+    "title": "Palindrome",
+    "category": "loops",
+    "difficulty": 3,
+    "description": "A palindrome reads the same forward and backward. Return true if the word is one. All the letters are lowercase.",
+    "hint": "Build the word backward, then compare it with the original.",
+    "methodName": "IsPalindrome",
+    "starterCode": "public static bool IsPalindrome(string word)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":["level"],"expected":true},
+      {"args":["robot"],"expected":false},
+      {"args":["noon"],"expected":true},
+      {"hidden":"=0lIhJyW","check":"665c97c30f9b2039c1cc640cfec3a33c17fbad1a425c29bf9c036283f93d2692"},
+      {"hidden":"=0lIhNmYhJyW","check":"bae164b34e6eb05add5f22c646ff499e07e5f813021ce2c46e1b30061ccc4aa8"},
+      {"hidden":"=0lIyF2YlNWYyJyW","check":"ed342268f76d379041aec9dcabf622348af09f60ee504cbb6c5ea325299355c5"}
+    ]
+  },
+  {
+    "id": "is-prime",
+    "title": "Prime number",
+    "category": "loops",
+    "difficulty": 3,
+    "description": "A prime number is greater than 1 and divides evenly only by 1 and itself. Return true if the number is prime.",
+    "hint": "Try every number from 2 up to number - 1. If any of them divides evenly, it isn't prime.",
+    "methodName": "IsPrime",
+    "starterCode": "public static bool IsPrime(int number)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[7],"expected":true},
+      {"args":[9],"expected":false},
+      {"args":[2],"expected":true},
+      {"hidden":"dFzW","check":"1a5c780416ad5b5e2a524b9d4e47e5d25017353b0e85a0dcfff9f214800b8b2e"},
+      {"hidden":"dBzW","check":"a3fdad804f7ecb6a229c90fbaad3ca64eda82bfd028c02298bc7b0be85b87a6b"},
+      {"hidden":"==QX3kzW","check":"c14bbc6e9402b0a8a636ffd26baade428aaccfd4de4a7adf4248850862b0adb2"},
+      {"hidden":"==QXxkzW","check":"554c1cf54ae327b3c7ef54133a45df254f790e62760a99160ea901f40444adce"}
+    ]
+  },
+  {
+    "id": "fibonacci",
+    "title": "Fibonacci",
+    "category": "loops",
+    "difficulty": 3,
+    "description": "The Fibonacci numbers start with 1, 1, 2, 3, 5, 8. Each one is the sum of the two before it. Return the number at the given position, where position 1 is the first.",
+    "hint": "Keep track of the last two numbers. Each time the loop runs, add them to get the next one.",
+    "methodName": "Fibonacci",
+    "starterCode": "public static int Fibonacci(int position)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[6],"expected":8},
+      {"args":[1],"expected":1},
+      {"args":[3],"expected":2},
+      {"hidden":"dJzW","check":"6303ee07f8196d5bd07b646dc1136adf361a7ed8c0a7cd1b350b55ea42a30c4e"},
+      {"hidden":"==QXwEzW","check":"81745e0deebe367596f7b74eff766c057040161377559ede1bbadd2baa174976"},
+      {"hidden":"==QXwIzW","check":"aa98caf2995dd6ad333437ce26f31255dd42e5b473a4a7749aedfa0e7edd446d"}
+    ]
+  },
+  {
+    "id": "number-stairs",
+    "title": "Number stairs",
+    "category": "loops",
+    "difficulty": 3,
+    "description": "Return a staircase of numbers. For 3 steps, that is \"1 12 123\". Put one space between the parts and no space at the end.",
+    "hint": "Put a loop inside a loop. The inner one counts from 1 up to the current step.",
+    "methodName": "NumberStairs",
+    "starterCode": "public static string NumberStairs(int steps)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[3],"expected":"1 12 123"},
+      {"args":[1],"expected":"1"},
+      {"args":[4],"expected":"1 12 123 1234"},
+      {"hidden":"dJzW","check":"e6dec0fe413d364ca2984d1d59b1bed46e1a57f2f23c8dff978efd64beb8843b"},
+      {"hidden":"dZzW","check":"63f7dce9a57849a2e4647bc29ed5e60a2b83e033d09d7a8c9c9f7ffdbac6fdac"}
+    ]
+  },
+  {
+    "id": "hailstone",
+    "title": "Hailstone steps",
+    "category": "loops",
+    "difficulty": 3,
+    "description": "Start with a number. If it is even, divide it by 2. If it is odd, multiply it by 3 and add 1. Keep going until you reach 1, and return how many steps it took.",
+    "hint": "Use while (number != 1) with an if and else inside it.",
+    "methodName": "HailstoneSteps",
+    "starterCode": "public static int HailstoneSteps(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[6],"expected":8},
+      {"args":[1],"expected":0},
+      {"args":[8],"expected":3},
+      {"hidden":"ddzW","check":"6cb92512d89d1d40b1c5bbae98193039d219b2e8ed53c81a09b1a27b91046a6f"},
+      {"hidden":"==QX3IzW","check":"0b51a21d6b3a1f93389cdefd9407803fc3216c8df396214ab5a3c6bcfc92fbfe"}
+    ]
+  }
+]

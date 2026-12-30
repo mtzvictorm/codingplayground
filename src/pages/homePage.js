@@ -1,19 +1,18 @@
-import { challenges } from "../challenges.js";
+import { createCategorySection } from "../components/categorySection.js";
 import { updateHeaderLevel } from "../components/headerLevel.js";
 import { createLevelSteps } from "../components/levelSteps.js";
 import { createResetProgress } from "../components/resetProgress.js";
-import { createTopicSection } from "../components/topicSection.js";
 import { createElement } from "../createElement.js";
+import { categories, getProblems } from "../services/problems.js";
 import { countSolved, getNextLevel } from "../services/progress.js";
 
-const topics = [...new Set(challenges.map((challenge) => challenge.topic))];
-
-/** Shows the student's level and every challenge, grouped by topic. */
+/** Shows the student's level and every challenge, grouped by category. */
 export function showHomePage(container) {
-  const totalSolved = countSolved(challenges);
+  const problems = getProblems();
+  const totalSolved = countSolved(problems);
 
   const progressBar = createElement("progress", {
-    max: challenges.length,
+    max: problems.length,
     value: totalSolved,
     ariaLabel: "Challenges solved",
   });
@@ -29,7 +28,7 @@ export function showHomePage(container) {
       createElement("p", { textContent: describeNextLevel(totalSolved) }),
       progressBar,
       createLevelSteps(totalSolved),
-      ...topics.map(createTopicSection),
+      ...categories.map(createCategorySection),
       resetProgress,
     ),
   );
@@ -41,7 +40,7 @@ function describeNextLevel(totalSolved) {
     return "You reached Diamond. You solved every challenge!";
   }
 
-  const challengesLeft = next.needed - totalSolved;
-  const noun = challengesLeft === 1 ? "challenge" : "challenges";
-  return `Solve ${challengesLeft} more ${noun} to reach ${next.name}.`;
+  const problemsLeft = next.needed - totalSolved;
+  const noun = problemsLeft === 1 ? "challenge" : "challenges";
+  return `Solve ${problemsLeft} more ${noun} to reach ${next.name}.`;
 }

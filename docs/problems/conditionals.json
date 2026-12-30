@@ -1,0 +1,359 @@
+[
+  {
+    "id": "can-vote",
+    "title": "Old enough to vote",
+    "category": "conditionals",
+    "difficulty": 1,
+    "description": "In the United States you must be at least 18 to vote. Return true if the person is old enough.",
+    "hint": "Use >= to compare the age with 18.",
+    "methodName": "CanVote",
+    "starterCode": "public static bool CanVote(int age)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[20],"expected":true},
+      {"args":[17],"expected":false},
+      {"args":[18],"expected":true},
+      {"hidden":"dVzW","check":"7fcf7fb18f273164b920220df684317687f2937f03362ba5b90f03798af475cb"},
+      {"hidden":"==QX5kzW","check":"caba366a886ec0018d67f3ec89e7e05a2876ea82a120e1f94c0352181e7e8c68"}
+    ]
+  },
+  {
+    "id": "is-even",
+    "title": "Even number",
+    "category": "conditionals",
+    "difficulty": 1,
+    "description": "Return true if the number is even.",
+    "hint": "An even number has a remainder of 0 when you divide it by 2.",
+    "methodName": "IsEven",
+    "starterCode": "public static bool IsEven(int number)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[4],"expected":true},
+      {"args":[7],"expected":false},
+      {"args":[0],"expected":true},
+      {"hidden":"==QXy0yW","check":"a53e4ca7c8ddacca3d3ae8bc038c87487ab0d44186039dc0760b3351aa0c32a5"},
+      {"hidden":"=0VMwEzW","check":"9f39c90a77d4456f92fb23681e87362b102b5fc4a4c1a77016fe52c275841722"}
+    ]
+  },
+  {
+    "id": "pass-or-fail",
+    "title": "Pass or fail",
+    "category": "conditionals",
+    "difficulty": 1,
+    "description": "Return \"Pass\" for a score of 60 or more. Return \"Fail\" for anything lower.",
+    "hint": "Use an if statement with an else.",
+    "methodName": "PassOrFail",
+    "starterCode": "public static string PassOrFail(int score)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[75],"expected":"Pass"},
+      {"args":[40],"expected":"Fail"},
+      {"args":[60],"expected":"Pass"},
+      {"hidden":"==QX5UzW","check":"76d07ad771f929494a92b878bf190f94f517bee72714ba0ed5dd3e9c36063d20"},
+      {"hidden":"=0FMwEzW","check":"7491c5500fbba949b207e0a8c08f6470750c24e60b4a6a6d307b2f16b407361a"}
+    ]
+  },
+  {
+    "id": "lower-price",
+    "title": "Lower price",
+    "category": "conditionals",
+    "difficulty": 1,
+    "description": "Two shops sell the same game. Return the lower price.",
+    "hint": "If a is less than b, return a. Otherwise return b.",
+    "methodName": "LowerPrice",
+    "starterCode": "public static int LowerPrice(int a, int b)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[30,25],"expected":25},
+      {"args":[10,40],"expected":10},
+      {"args":[15,15],"expected":15},
+      {"hidden":"=0VOsAzW","check":"aa5d50fc3e920d43fbd81e6365476799874145cc8bcfb5c3b82807b6d7296668"},
+      {"hidden":"dBDMxwSMwEzW","check":"f0c2f54f61dedc790b19112fd3f9ed474c0b3468dc4ff55bd1153372e464a7ff"}
+    ]
+  },
+  {
+    "id": "is-teenager",
+    "title": "Teenager",
+    "category": "conditionals",
+    "difficulty": 1,
+    "description": "Return true if the age is from 13 to 19, including both 13 and 19.",
+    "hint": "Both comparisons must be true, so join them with &&.",
+    "methodName": "IsTeenager",
+    "starterCode": "public static bool IsTeenager(int age)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[15],"expected":true},
+      {"args":[12],"expected":false},
+      {"args":[19],"expected":true},
+      {"hidden":"==QXzEzW","check":"4d55c76d1656224725a5e2fd7b2a32ad342857ad0e00c2f32022cb2e9f17cf20"},
+      {"hidden":"==QXwIzW","check":"1bd0ed16db5885ae7bdb553b6f423e4611ce2e1b56268a33009f5243dacf158f"},
+      {"hidden":"==QXwQzW","check":"9bff8289aa40cf8a87dfe62c0c7796e345986aefd595af375ebc9b3ca40485d6"}
+    ]
+  },
+  {
+    "id": "number-sign",
+    "title": "Positive or negative",
+    "category": "conditionals",
+    "difficulty": 2,
+    "description": "Return \"positive\", \"negative\" or \"zero\" to describe the number.",
+    "hint": "There are three choices, so use if, else if and else.",
+    "methodName": "NumberSign",
+    "starterCode": "public static string NumberSign(int number)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[5],"expected":"positive"},
+      {"args":[-3],"expected":"negative"},
+      {"args":[0],"expected":"zero"},
+      {"hidden":"dFzW","check":"0c7566d9aa18fe614a38ece5d765e64e5510f882fc7a5d9aa1528d9eca69bbe0"},
+      {"hidden":"dBDMx0yW","check":"7baa1dad4f344e457dfa20693e30be1578993ffd1b6d64e7d265a2f2f9ea0d4e"}
+    ]
+  },
+  {
+    "id": "roller-coaster",
+    "title": "Roller coaster",
+    "category": "conditionals",
+    "difficulty": 2,
+    "description": "You can ride if you are at least 120 cm tall. You can also ride if you are at least 100 cm tall and have an adult with you. Return true if the person can ride.",
+    "hint": "Use >= for \"at least\", && for \"and\", and || for \"or\".",
+    "methodName": "CanRide",
+    "starterCode": "public static bool CanRide(int height, bool withAdult)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[130,false],"expected":true},
+      {"args":[110,true],"expected":true},
+      {"args":[110,false],"expected":false},
+      {"hidden":"=0VZzxWYmxCMyEzW","check":"b0b5f0863996657f384c8153c11a6f31e5ddbbb61405b03c2dd2066f6d361906"},
+      {"hidden":"==QXlVnc0xCMwEzW","check":"5e17997b3f39eb2d17148fbd3099ac57114339dc1e9007698173c294359aceb2"},
+      {"hidden":"dVWdyRHL5kzW","check":"6d85f6e12ae2366c2ef08de254e7f45f4f25d1d4fd5a28d92dcca6afa89c8759"}
+    ]
+  },
+  {
+    "id": "water-state",
+    "title": "Ice, water or steam",
+    "category": "conditionals",
+    "difficulty": 2,
+    "description": "Return \"ice\" at 0 degrees or below, \"steam\" at 100 degrees or above, and \"water\" for anything in between.",
+    "hint": "Check the two ends first. Whatever is left must be water.",
+    "methodName": "WaterState",
+    "starterCode": "public static string WaterState(int celsius)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[-5],"expected":"ice"},
+      {"args":[20],"expected":"water"},
+      {"args":[100],"expected":"steam"},
+      {"hidden":"dBzW","check":"4be0af53b038ec868edd98fa888cf9b4aa26c3875ad5b1fa6b97d03f29057a34"},
+      {"hidden":"dFzW","check":"ef2308b5222c05f42b76d34a56ca76c12d9d3934d757510ad4614852d894214f"},
+      {"hidden":"==QX5kzW","check":"fda70f3a2f1fa49e25dff484bc709c8898c8770dab88ccc9b4836839d3616be2"},
+      {"hidden":"=0FM1IzW","check":"e656cbb29b22a1ff0e300c89532e6f87538249aeaf20182fb32255aa2a21eb21"}
+    ]
+  },
+  {
+    "id": "letter-grade",
+    "title": "Letter grade",
+    "category": "conditionals",
+    "difficulty": 2,
+    "description": "Return \"A\" for a score of 90 or more, \"B\" for 80 to 89, \"C\" for 70 to 79, and \"F\" for anything lower.",
+    "hint": "Check the highest grade first, then use else if for the next one down.",
+    "methodName": "LetterGrade",
+    "starterCode": "public static string LetterGrade(int score)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[95],"expected":"A"},
+      {"args":[84],"expected":"B"},
+      {"args":[71],"expected":"C"},
+      {"hidden":"==QXwQzW","check":"840a6a139212c603471eec0fcbeb88cace1408a5f594914b1d1f3ba691323c1c"},
+      {"hidden":"==QXwkzW","check":"96aebbe989268159df3fded8665ec00a09c8111b803943f5c7f65291fe95411f"},
+      {"hidden":"==QXwgzW","check":"3aaace40e936964555f4b90bc54b63a79accf40d32174a59eef32d060172b372"},
+      {"hidden":"==QXwczW","check":"c5364e137cb2766496d4cd0e38ebcbc94d3a553f592035ef9501d8a514bfd6ad"},
+      {"hidden":"==QX5YzW","check":"a6be17536d328eef86354454388eb4ea787a34c2b772481a0161a33d6a941482"}
+    ]
+  },
+  {
+    "id": "shipping-cost",
+    "title": "Shipping cost",
+    "category": "conditionals",
+    "difficulty": 2,
+    "description": "Shipping costs $6. It is free for members, and for any order of $50 or more. Return the shipping cost.",
+    "hint": "Use || to check if either rule makes shipping free.",
+    "methodName": "ShippingCost",
+    "starterCode": "public static int ShippingCost(int total, bool isMember)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[20,false],"expected":6},
+      {"args":[20,true],"expected":0},
+      {"args":[50,false],"expected":0},
+      {"hidden":"==QXlNHbhZGL5QzW","check":"bec5657370ede2b57f6f9f29e40448d7909bd26cc525f0c9feda3e84ba97d922"},
+      {"hidden":"dVWdyRHLwgzW","check":"5413d8623782745c7fdfaa507a7926de2daeb0def4a2ca69ff883ce24cd04679"}
+    ]
+  },
+  {
+    "id": "battery-status",
+    "title": "Battery status",
+    "category": "conditionals",
+    "difficulty": 2,
+    "description": "Return \"Charging\" if the phone is charging. If it isn't, return \"Low\" below 20 percent and \"OK\" for 20 percent or more.",
+    "hint": "Check charging first, because it matters more than the percent.",
+    "methodName": "BatteryStatus",
+    "starterCode": "public static string BatteryStatus(int percent, bool charging)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[50,false],"expected":"OK"},
+      {"args":[10,false],"expected":"Low"},
+      {"args":[10,true],"expected":"Charging"},
+      {"hidden":"==QXlNHbhZGLwIzW","check":"d72da470a8b1fd8dfb89fb10076e9a37964b183e5d570db6cc8a3bf64065df5a"},
+      {"hidden":"==QXlNHbhZGL5EzW","check":"86004c6a8b752d8e473c63ecfbce9aee0bb6a07c0caf71d744c057678e1c8db6"},
+      {"hidden":"==QXlVnc0xCMwEzW","check":"6bb716db7d3852f3fb7598b2ac9f4155eda3440ceb547259b362becc5c9588bd"}
+    ]
+  },
+  {
+    "id": "ticket-price",
+    "title": "Ticket price",
+    "category": "conditionals",
+    "difficulty": 2,
+    "description": "Movie tickets are free under age 5, $8 for ages 5 to 12, $12 for ages 13 to 64, and $9 for 65 and over. Return the price.",
+    "hint": "Go from youngest to oldest with if and else if.",
+    "methodName": "TicketPrice",
+    "starterCode": "public static int TicketPrice(int age)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[3],"expected":0},
+      {"args":[10],"expected":8},
+      {"args":[30],"expected":12},
+      {"hidden":"dVzW","check":"cf5f5af107d4602cc98f7b8b66b53b66ad71eb5b600f434d13b4c469101813c4"},
+      {"hidden":"==QXzEzW","check":"4e0344f8d534a65d57775ffbace26823c20057fead3c647026ffa8fdf7281985"},
+      {"hidden":"==QX0YzW","check":"564ac3104f9775fd5401c9dde778c12f1958e752416c9029f5b33270fcccfaa2"},
+      {"hidden":"==QX1YzW","check":"83eb19a738152b283b9d141cb765e4c591435446f9235048083a4680f3c96158"}
+    ]
+  },
+  {
+    "id": "top-score",
+    "title": "Top score",
+    "category": "conditionals",
+    "difficulty": 2,
+    "description": "Three friends played a game. Return the highest of their three scores.",
+    "hint": "Start with int best = a; then change best if b or c is bigger.",
+    "methodName": "TopScore",
+    "starterCode": "public static int TopScore(int a, int b, int c)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[3,9,5],"expected":9},
+      {"args":[12,4,7],"expected":12},
+      {"args":[1,2,3],"expected":3},
+      {"hidden":"==QXywiNsYzW","check":"2731629b7ac7fa77d930770c444239f3ebdb4579fdd9e02692566d9ee3f1fc69"},
+      {"hidden":"==QX50CLy0CL10yW","check":"88df47e21feedd1b9a0d6cf8752f91fcd5059bf5b327e579a1f2a895a39d44ba"}
+    ]
+  },
+  {
+    "id": "alarm-time",
+    "title": "Alarm time",
+    "category": "conditionals",
+    "difficulty": 2,
+    "description": "Return \"10:00\" on Saturday, on Sunday and on any holiday. Return \"7:00\" on every other day.",
+    "hint": "Compare strings with ==. You can join three checks with ||.",
+    "methodName": "AlarmTime",
+    "starterCode": "public static string AlarmTime(string day, bool holiday)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["Monday",false],"expected":"7:00"},
+      {"args":["Saturday",false],"expected":"10:00"},
+      {"args":["Tuesday",true],"expected":"10:00"},
+      {"hidden":"==QXlNHbhZGLikXYk5WdTJyW","check":"dbceb2de00d17124cf7f5c87d42cabbca5b26c310632a659fb637961bb9836dd"},
+      {"hidden":"==QXlNHbhZGLikXYklmcGJyW","check":"aa32e66bd927207208184a09efde2c0c9616edf271d53e109c256c7112c6ccef"}
+    ]
+  },
+  {
+    "id": "late-for-school",
+    "title": "Late for school",
+    "category": "conditionals",
+    "difficulty": 3,
+    "description": "School starts at 8:15 in the morning. Arriving at exactly 8:15 is on time. Return true if the arrival time is late.",
+    "hint": "You are late if the hour is after 8, or if the hour is 8 and the minute is after 15.",
+    "methodName": "IsLate",
+    "starterCode": "public static bool IsLate(int hour, int minute)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[8,20],"expected":true},
+      {"args":[7,50],"expected":false},
+      {"args":[9,0],"expected":true},
+      {"hidden":"dVTMsgzW","check":"fe589db127f9faea5853853e97a5b4e64c9f3efab0fa28b9034cfc3082eaad98"},
+      {"hidden":"dZTMsgzW","check":"612bc4ceea977f9b3df375e7df8b58659a53a0d6b85772f8c94c16888591b2ed"},
+      {"hidden":"dZTMsczW","check":"4b5b5db760b4ba401afe706214afaf90888644fe88bd142194e3e084331b5439"}
+    ]
+  },
+  {
+    "id": "fizz-buzz",
+    "title": "FizzBuzz",
+    "category": "conditionals",
+    "difficulty": 3,
+    "description": "Return \"Fizz\" if the number divides evenly by 3, \"Buzz\" if it divides evenly by 5, and \"FizzBuzz\" if it does both. Otherwise return the number as a string.",
+    "hint": "Check for both first. number.ToString() turns a number into a string.",
+    "methodName": "FizzBuzz",
+    "starterCode": "public static string FizzBuzz(int number)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":[9],"expected":"Fizz"},
+      {"args":[10],"expected":"Buzz"},
+      {"args":[15],"expected":"FizzBuzz"},
+      {"hidden":"ddzW","check":"cb16ec3c9d2fbd1ba70ac01a536efbc084527c30d56ba30ce132c4bc35f82224"},
+      {"hidden":"==QXwMzW","check":"23f80d8fe3d97a39a60be1925df82dc091fbecbdf2bdd50648210bee68d5b4fc"},
+      {"hidden":"dFzW","check":"aedacd4a646b0cfec3e21ec53b4089635304be78f6e94ca5b34badd5f18b6fa0"}
+    ]
+  },
+  {
+    "id": "rock-paper-scissors",
+    "title": "Rock, paper, scissors",
+    "category": "conditionals",
+    "difficulty": 3,
+    "description": "Each player picks \"rock\", \"paper\" or \"scissors\". Return \"Player 1\", \"Player 2\" or \"Tie\". Rock beats scissors, scissors beats paper, and paper beats rock.",
+    "hint": "Check for a tie first. Then list the three ways player 1 can win.",
+    "methodName": "Winner",
+    "starterCode": "public static string Winner(string player1, string player2)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["rock","scissors"],"expected":"Player 1"},
+      {"args":["rock","paper"],"expected":"Player 2"},
+      {"args":["paper","paper"],"expected":"Tie"},
+      {"hidden":"=0lIyVGchBnIsIycy92czl2YzJyW","check":"a0c41225d025643aec04af5cf4f4b7b7ebe52806999a2d4e6e7475d80fc5becc"},
+      {"hidden":"==QXis2YvJnIsIycy92czl2YzJyW","check":"34bce254b30487a7835a4592576d1b870e1a6ece2e1b5f980cb8874e7d2ea9b8"},
+      {"hidden":"==QXis2YvJnIsIiclBXYwJyW","check":"93e89fe611ac7b84e2cfc051b29ff1ed0b194eb67e87ff2f3dd893e2f3cd33f8"},
+      {"hidden":"=0lIzJ3bzNXajNnIsIiclBXYwJyW","check":"4e4bb602303e3d9f2c36c5ede46ee2f860ece4bc6302d3f6ac69ced29b847d9b"}
+    ]
+  },
+  {
+    "id": "can-make-triangle",
+    "title": "Can it be a triangle?",
+    "category": "conditionals",
+    "difficulty": 3,
+    "description": "Three sticks can make a triangle only if every two of them together are longer than the third. Return true if these sticks can.",
+    "hint": "You need three checks, and all of them must be true.",
+    "methodName": "CanMakeTriangle",
+    "starterCode": "public static bool CanMakeTriangle(int a, int b, int c)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[3,4,5],"expected":true},
+      {"args":[1,2,8],"expected":false},
+      {"args":[6,6,6],"expected":true},
+      {"hidden":"==QX1wyMsIzW","check":"108352df6b1b0a8cbc4d580e2821ccdef4a0efba5d60cc965766b0bcc07c5e3c"},
+      {"hidden":"==QX0wyMskzW","check":"0ddfcd7f15c5781b6e26a130755422b3ac31a2dce9912338b97f3eb0aef10eb6"},
+      {"hidden":"=01NsATMsQzW","check":"e91574579eb234ebde3c7b8b3ed297dcf9876a7a79f7800d641d43c1e08259e8"}
+    ]
+  },
+  {
+    "id": "leap-year",
+    "title": "Leap year",
+    "category": "conditionals",
+    "difficulty": 3,
+    "description": "A leap year divides evenly by 4. But years that divide evenly by 100 are not leap years, unless they also divide evenly by 400. Return true for a leap year.",
+    "hint": "Join the rules: (by 4 and not by 100) or by 400.",
+    "methodName": "IsLeapYear",
+    "starterCode": "public static bool IsLeapYear(int year)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":[2028],"expected":true},
+      {"args":[2026],"expected":false},
+      {"args":[1900],"expected":false},
+      {"hidden":"dBDMwIzW","check":"d721f10d062b4911f3fe31bb81d2f93bf4df07f6124000d7360ec57c49172bed"},
+      {"hidden":"dBDMxIzW","check":"b938d40d7f9b8af305a605ebe623a25d40f0c76d2e7b68238316d9a95ef46bf3"},
+      {"hidden":"dZTO5EzW","check":"4fc8def5a29ea26168ee97a983b945a5a6d9fd796fd47c84838cc1bb582dddd1"}
+    ]
+  },
+  {
+    "id": "quadrant",
+    "title": "Which quadrant?",
+    "category": "conditionals",
+    "difficulty": 3,
+    "description": "A graph has four quadrants. Quadrant 1 has positive x and y. Quadrant 2 has negative x and positive y. Quadrant 3 has negative x and y. Quadrant 4 has positive x and negative y. Return the quadrant number, or 0 if x or y is 0.",
+    "hint": "Deal with 0 first. Then check each pair of signs with &&.",
+    "methodName": "Quadrant",
+    "starterCode": "public static int Quadrant(int x, int y)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":[3,5],"expected":1},
+      {"args":[-2,4],"expected":2},
+      {"args":[0,7],"expected":0},
+      {"hidden":"==QXx0CLx0yW","check":"6fc6a4326d901353538b9f93c625f2093c1f799ace5f73531bad44ce032c84d6"},
+      {"hidden":"dNTLsYzW","check":"d0d308a7fbb29120a5d2cca631a4b441d298b3909ec25e9a340e291520ab9cc2"},
+      {"hidden":"=0FMsgzW","check":"bfeebc8049eda111902e1e435c5d361487568e9ca7a305545bdb13b58d15c611"}
+    ]
+  }
+]

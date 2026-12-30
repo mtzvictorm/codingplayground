@@ -14,8 +14,8 @@ export function createMarkers() {
 }
 
 /** Returns the program's source and the position where the student's code starts in it. */
-export function buildProgram(challenge, studentCode, markers) {
-  const testRuns = challenge.tests.map((test) => writeTestRun(challenge.method, getArgs(test), markers));
+export function buildProgram(problem, studentCode, markers) {
+  const testRuns = problem.tests.map((test) => writeTestRun(problem.methodName, getArgs(test), markers));
   const beforeStudentCode = `${USINGS}${testRuns.join("\n")}\nstatic class Solution {\n`;
 
   return {

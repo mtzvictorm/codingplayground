@@ -1,12 +1,13 @@
 // Checks the site in Chrome. Run `npm run build` and `npm run preview` first.
-// It also needs Playwright and the private/ folder with the answers.
+// It also needs Playwright and the solutions/ folder.
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
-import { challenges, solutions } from "../private/challenges.js";
-import { almost } from "../private/solutions.js";
-import { challenges as published } from "../src/challenges.js";
+import { readFileSync } from "node:fs";
+import { categories } from "../src/services/problems.js";
 import { levels } from "../src/services/progress.js";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "playwright");
+const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const challenges = categories.flatMap(({ id }) => readJson(`../solutions/${id}.json`)), almost = readJson("../solutions/almost-right.json");
 const url = process.env.URL ?? "http://localhost:8080", shots = process.env.SHOTS;
 const browser = await chromium.launch(), problems = [];
 
@@ -18,6 +19,7 @@ async function open(solved = []) {
     await page.evaluate((s) => localStorage.setItem("coding-playground", JSON.stringify({ solved: s, code: {} })), solved);
     await page.reload();
   }
+  await page.waitForSelector("#level .badge");
   const ready = () => page.waitForSelector("body[data-runtime=ready]");
   const visit = async (c) => { await page.goto(`${url}/#/challenge/${c.id}`); await page.waitForSelector(`h1:text-is("${c.title}")`); };
   const type = async (code) => {
@@ -30,19 +32,20 @@ async function open(solved = []) {
     await page.click("#run"); await page.waitForSelector("#results .summary");
     return page.getAttribute("#results", "data-status");
   };
-  const solve = async (c) => { await visit(c); await type(c.starter.replace(/    \/\/[\s\S]*;\n/, () => `    ${solutions[c.id]}\n`)); return run(); };
-  return { page, ready, visit, type, run, solve, level: () => page.innerText("#level"), shot: (n, o) => shots && page.screenshot({ path: `${shots}/${n}.png`, ...o }) };
+  const solve = async (c) => { await visit(c); await type(c.starterCode.replace(/    \/\/[\s\S]*;\n/, () => `    ${c.solution}\n`)); return run(); };
+  return { page, ready, visit, type, run, solve, level: () => page.innerText("#level:has(.badge)"), shot: (n, o) => shots && page.screenshot({ path: `${shots}/${n}.png`, ...o }) };
 }
 
-// The published file matches the private one, and hides every test after the third.
-assert.deepEqual(published.map((c) => c.id), challenges.map((c) => c.id));
-for (const c of published) assert.ok(c.tests.every((t, i) => i < 3 ? "expected" in t : t.hidden && !("expected" in t)), c.id);
-const topics = [...new Set(challenges.map((c) => c.topic))];
-for (const t of topics) assert.equal(challenges.filter((c) => c.topic === t).length, 20, t);
+// The published problems match the full ones, apart from the answers.
+for (const { id } of categories) {
+  const details = ({ solution, tests, ...rest }) => ({ ...rest, testCount: tests.length });
+  assert.deepEqual(readJson(`../public/problems/${id}.json`).map(details), readJson(`../solutions/${id}.json`).map(details));
+  assert.equal(challenges.filter((c) => c.category === id).length, 20, id);
+}
 
 // Every challenge: the starter code fails and a correct answer passes. One browser tab per category.
-const everyChallenge = (topic) => async () => {
-  const s = await open(), list = challenges.filter((c) => c.topic === topic);
+const everyChallenge = ({ id }) => async () => {
+  const s = await open(), list = challenges.filter((c) => c.category === id);
   for (const c of list) {
     await s.visit(c);
     assert.equal(await s.run(), "failed", `${c.id}: starter should not pass`);
@@ -61,7 +64,7 @@ async function levelUps() {
       await s.run(); assert.equal(await s.page.locator(".levelup").count(), 0, "solving again does not repeat the level-up");
       await s.page.reload(); await s.ready();
       assert.match(await s.level(), /Diamond 100 of 100/, "progress survives a reload");
-      assert.ok((await s.page.innerText(".cm-content")).includes(solutions[challenges[99].id].slice(0, 12)), "code survives a reload");
+      assert.ok((await s.page.innerText(".cm-content")).includes(challenges[99].solution.slice(0, 12)), "code survives a reload");
     }
     await s.page.context().close();
   }
@@ -71,10 +74,10 @@ async function pages() {
   const s = await open(challenges.slice(0, 23).map((c) => c.id)), { page } = s;
   assert.ok(await page.evaluate(() => document.querySelector("header img").naturalWidth > 0), "logo loads");
   for (const href of await page.$$eval("link[rel*=icon]", (l) => l.map((x) => x.href))) assert.ok((await page.request.get(href)).ok(), href);
-  const opened = () => page.$$eval(".topic-box[open] h2", (h) => h.map((x) => x.textContent).join());
+  const opened = () => page.$$eval(".category-box[open] h2", (h) => h.map((x) => x.textContent).join());
   assert.equal(await opened(), "Strings", "the first unfinished category starts open");
   await s.shot("home", { fullPage: true });
-  await page.click(".topic-box summary:has-text('Strings')"); await page.click(".topic-box summary:has-text('Loops')");
+  await page.click(".category-box summary:has-text('Strings')"); await page.click(".category-box summary:has-text('Loops')");
   assert.equal(await opened(), "Loops");
   await s.visit(challenges.find((c) => c.id === "warm-days")); await page.click("text=← All challenges"); await page.waitForSelector(".home");
   assert.equal(await opened(), "Loops,Arrays", "coming back opens the category you were in");
@@ -111,7 +114,7 @@ async function studentFixes() {
   page.on("request", (r) => { if (r.url().includes("/csharp/")) csharpFiles.push(r.url()); });
   await page.reload(); await page.click("text=For parents and teachers"); await page.waitForTimeout(500);
   assert.deepEqual(csharpFiles, [], "the list and About page don't load C#");
-  const challenge = challenges[0], write = (body, name = challenge.method) => s.type(`public static int ${name}(int years)\n{\n    ${body}\n}\n`);
+  const challenge = challenges[0], write = (body, name = challenge.methodName) => s.type(`public static int ${name}(int years)\n{\n    ${body}\n}\n`);
   await s.visit(challenge); await write("return 7 * years;"); // typed while C# may still be loading
   assert.equal(await s.run(), "passed"); assert.ok(csharpFiles.length > 0);
   await page.click("text=← All challenges"); await s.visit(challenges[1]);
@@ -130,6 +133,14 @@ async function studentFixes() {
   await page.click(".cm-content"); await page.keyboard.press("Tab"); assert.ok(await isInEditor(), "Tab indents");
   await page.keyboard.press("Escape"); await page.keyboard.press("Tab"); assert.ok(!await isInEditor(), "Esc then Tab leaves");
   assert.equal(await page.evaluate(() => document.activeElement.id), "run");
+}
+
+// Without the problem files, students see what to do instead of an empty page.
+async function loadError() {
+  const page = await (await browser.newContext()).newPage();
+  await page.route("**/problems/loops.json*", (r) => r.fulfill({ status: 404, body: "Not found" }));
+  await page.goto(url);
+  assert.match(await page.innerText("[role=alert]"), /couldn't load.*refresh the page/);
 }
 
 // A new version refreshes the challenge list once, never a challenge page, and keeps the student's work.
@@ -157,7 +168,7 @@ async function updates() {
   assert.equal(loads, 2, "at most one refresh for each version");
 }
 
-const jobs = [levelUps, pages, updates, studentFixes, ...topics.map(everyChallenge)];
+const jobs = [levelUps, pages, updates, studentFixes, loadError, ...categories.map(everyChallenge)];
 await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); })); // four tabs at a time
 assert.deepEqual(problems, []);
 await browser.close();

@@ -16,8 +16,8 @@ export function unscramble(scrambledText) {
 }
 
 /** Creates a one-way code for an answer. The code can confirm an answer, but it doesn't reveal it. */
-export async function createFingerprint(challengeId, args, answer) {
-  const bytes = new TextEncoder().encode(JSON.stringify([challengeId, args, answer]));
+export async function createFingerprint(problemId, args, answer) {
+  const bytes = new TextEncoder().encode(JSON.stringify([problemId, args, answer]));
   const hash = await crypto.subtle.digest("SHA-256", bytes);
   const hexPairs = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0"));
   return hexPairs.join("");

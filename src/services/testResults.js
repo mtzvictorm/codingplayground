@@ -4,15 +4,15 @@ import { createFingerprint } from "./hiddenTests.js";
 import { getArgs } from "./studentProgram.js";
 
 /** Returns every test with its result. Hidden tests never include what was returned or printed. */
-export function readTestResults(output, challenge, markers) {
+export function readTestResults(output, problem, markers) {
   const testOutputs = output.replaceAll("\r\n", "\n").split(`${markers.start}\n`).slice(1);
 
   return Promise.all(
-    challenge.tests.map((test, index) => readTestResult(test, testOutputs[index] ?? "", challenge, markers)),
+    problem.tests.map((test, index) => readTestResult(test, testOutputs[index] ?? "", problem, markers)),
   );
 }
 
-async function readTestResult(test, testOutput, challenge, markers) {
+async function readTestResult(test, testOutput, problem, markers) {
   const [printedBeforeValue, value] = testOutput.split(`\n${markers.value}`);
   const [printedBeforeError, error] = testOutput.split(`\n${markers.error}`);
   const hasReturned = value !== undefined;
@@ -28,7 +28,7 @@ async function readTestResult(test, testOutput, challenge, markers) {
 
   const actual = JSON.parse(value);
   if (test.hidden) {
-    const fingerprint = await createFingerprint(challenge.id, getArgs(test), actual);
+    const fingerprint = await createFingerprint(problem.id, getArgs(test), actual);
     return { ...result, passed: fingerprint === test.check };
   }
   return { ...result, actual, passed: JSON.stringify(actual) === JSON.stringify(test.expected) };
