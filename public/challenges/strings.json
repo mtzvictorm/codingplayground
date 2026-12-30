@@ -7,7 +7,7 @@
     "description": "Return how many characters are in a name.",
     "hint": "Every string has a Length.",
     "methodName": "NameLength",
-    "starterCode": "public static int NameLength(string name)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int NameLength(string name)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":["Maya"],"expected":4},
       {"args":["Jo"],"expected":2},
@@ -25,7 +25,7 @@
     "description": "Return a friendly greeting for the name you are given.",
     "hint": "Join strings with +. Look closely at the comma, the space and the exclamation mark.",
     "methodName": "Greeting",
-    "starterCode": "public static string Greeting(string name)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string Greeting(string name)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["Maya"],"expected":"Hello, Maya!"},
       {"args":["Leo"],"expected":"Hello, Leo!"},
@@ -43,7 +43,7 @@
     "description": "Join a first name and a last name with one space between them.",
     "hint": "You can add \" \" between two strings.",
     "methodName": "FullName",
-    "starterCode": "public static string FullName(string first, string last)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string FullName(string first, string last)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["Maya","Lopez"],"expected":"Maya Lopez"},
       {"args":["Sam","Lee"],"expected":"Sam Lee"},
@@ -61,7 +61,7 @@
     "description": "Return the message in lowercase letters.",
     "hint": "Look for a method similar to ToUpper().",
     "methodName": "Whisper",
-    "starterCode": "public static string Whisper(string message)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string Whisper(string message)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["HELLO"],"expected":"hello"},
       {"args":["Be Quiet"],"expected":"be quiet"},
@@ -79,7 +79,7 @@
     "description": "Return the message in capital letters with an exclamation mark at the end.",
     "hint": "Every string has a ToUpper() method.",
     "methodName": "Shout",
-    "starterCode": "public static string Shout(string message)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string Shout(string message)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["go team"],"expected":"GO TEAM!"},
       {"args":["Yes"],"expected":"YES!"},
@@ -97,7 +97,7 @@
     "description": "Return the word three times with a space between each one.",
     "hint": "Join the word and \" \" with +.",
     "methodName": "TripleCheer",
-    "starterCode": "public static string TripleCheer(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string TripleCheer(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["Go"],"expected":"Go Go Go"},
       {"args":["Hip"],"expected":"Hip Hip Hip"},
@@ -115,7 +115,7 @@
     "description": "Return the first letter of a word as a string. The word always has at least one letter.",
     "hint": "Substring(0, 1) starts at position 0 and takes 1 character.",
     "methodName": "FirstLetter",
-    "starterCode": "public static string FirstLetter(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string FirstLetter(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["planet"],"expected":"p"},
       {"args":["Code"],"expected":"C"},
@@ -133,7 +133,7 @@
     "description": "Return the last letter of a word as a string. The word always has at least one letter.",
     "hint": "Positions start at 0, so the last one is word.Length - 1.",
     "methodName": "LastLetter",
-    "starterCode": "public static string LastLetter(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string LastLetter(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["planet"],"expected":"t"},
       {"args":["Code"],"expected":"e"},
@@ -151,7 +151,7 @@
     "description": "Return a string made of the first and last letters of a word. The word always has at least one letter.",
     "hint": "word.Substring(0, 1) gives the first letter. The last letter is at position word.Length - 1.",
     "methodName": "FirstAndLast",
-    "starterCode": "public static string FirstAndLast(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string FirstAndLast(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["planet"],"expected":"pt"},
       {"args":["code"],"expected":"ce"},
@@ -169,7 +169,7 @@
     "description": "Return a person's initials, with a period after each letter.",
     "hint": "Get the first letter of each name, then add \".\" after each one.",
     "methodName": "Initials",
-    "starterCode": "public static string Initials(string first, string last)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string Initials(string first, string last)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["Maya","Lopez"],"expected":"M.L."},
       {"args":["Sam","Lee"],"expected":"S.L."},
@@ -187,7 +187,7 @@
     "description": "Make a username from the first letter of the first name and the whole last name, all in lowercase.",
     "hint": "Build the string first, then call ToLower() on the result.",
     "methodName": "Username",
-    "starterCode": "public static string Username(string first, string last)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string Username(string first, string last)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["Maya","Lopez"],"expected":"mlopez"},
       {"args":["Sam","Lee"],"expected":"slee"},
@@ -205,7 +205,7 @@
     "description": "Return true if the text has the word \"pizza\" in it, in lowercase.",
     "hint": "Every string has a Contains method that returns true or false.",
     "methodName": "MentionsPizza",
-    "starterCode": "public static bool MentionsPizza(string text)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool MentionsPizza(string text)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":["I love pizza"],"expected":true},
       {"args":["Tacos tonight"],"expected":false},
@@ -223,7 +223,7 @@
     "description": "Someone typed extra spaces before and after their answer. Return the text without them. Keep any spaces in the middle.",
     "hint": "Every string has a Trim() method.",
     "methodName": "CleanUp",
-    "starterCode": "public static string CleanUp(string text)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string CleanUp(string text)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["  yes "],"expected":"yes"},
       {"args":["no   "],"expected":"no"},
@@ -241,7 +241,7 @@
     "description": "Return true if two words are the same, even if their capital letters are different.",
     "hint": "Change both words to lowercase before you compare them with ==.",
     "methodName": "SameWord",
-    "starterCode": "public static bool SameWord(string a, string b)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool SameWord(string a, string b)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":["Cat","cat"],"expected":true},
       {"args":["dog","dig"],"expected":false},
@@ -259,7 +259,7 @@
     "description": "Return the text with every copy of the old word replaced by the new word.",
     "hint": "Every string has a Replace method that takes the old text and the new text.",
     "methodName": "SwapWord",
-    "starterCode": "public static string SwapWord(string text, string oldWord, string newWord)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string SwapWord(string text, string oldWord, string newWord)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["I like cats","cats","dogs"],"expected":"I like dogs"},
       {"args":["red red blue","red","green"],"expected":"green green blue"},
@@ -277,7 +277,7 @@
     "description": "Turn a phrase into a hashtag. Put # at the start and take out all the spaces.",
     "hint": "Replace(\" \", \"\") swaps every space for nothing.",
     "methodName": "Hashtag",
-    "starterCode": "public static string Hashtag(string phrase)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string Hashtag(string phrase)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["my first code"],"expected":"#myfirstcode"},
       {"args":["fun"],"expected":"#fun"},
@@ -295,7 +295,7 @@
     "description": "The word has an odd number of letters. Return the one in the middle.",
     "hint": "The middle position is word.Length / 2.",
     "methodName": "MiddleLetter",
-    "starterCode": "public static string MiddleLetter(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string MiddleLetter(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["cat"],"expected":"a"},
       {"args":["robot"],"expected":"b"},
@@ -313,7 +313,7 @@
     "description": "Return the word without its first and last letters. The word always has at least two letters.",
     "hint": "Substring(start, length) needs a length. How many letters are left after you take away two?",
     "methodName": "PeelWord",
-    "starterCode": "public static string PeelWord(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string PeelWord(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["planet"],"expected":"lane"},
       {"args":["code"],"expected":"od"},
@@ -331,7 +331,7 @@
     "description": "Return the part of an email address that comes after the @ sign.",
     "hint": "email.IndexOf(\"@\") tells you where the @ is. Start one position after it.",
     "methodName": "EmailSite",
-    "starterCode": "public static string EmailSite(string email)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string EmailSite(string email)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["maya@school.org"],"expected":"school.org"},
       {"args":["sam.lee@mail.com"],"expected":"mail.com"},
@@ -349,7 +349,7 @@
     "description": "Return the letters after the last period in a file name. There is always at least one period.",
     "hint": "LastIndexOf finds the last place a string appears.",
     "methodName": "FileType",
-    "starterCode": "public static string FileType(string fileName)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string FileType(string fileName)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["notes.txt"],"expected":"txt"},
       {"args":["photo.png"],"expected":"png"},

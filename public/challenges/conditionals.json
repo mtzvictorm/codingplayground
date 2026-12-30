@@ -7,7 +7,7 @@
     "description": "In the United States you must be at least 18 to vote. Return true if the person is old enough.",
     "hint": "Use >= to compare the age with 18.",
     "methodName": "CanVote",
-    "starterCode": "public static bool CanVote(int age)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool CanVote(int age)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":[20],"expected":true},
       {"args":[17],"expected":false},
@@ -25,7 +25,7 @@
     "description": "Return true if the number is even.",
     "hint": "An even number has a remainder of 0 when you divide it by 2.",
     "methodName": "IsEven",
-    "starterCode": "public static bool IsEven(int number)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool IsEven(int number)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":[4],"expected":true},
       {"args":[7],"expected":false},
@@ -43,7 +43,7 @@
     "description": "Return \"Pass\" for a score of 60 or more. Return \"Fail\" for anything lower.",
     "hint": "Use an if statement with an else.",
     "methodName": "PassOrFail",
-    "starterCode": "public static string PassOrFail(int score)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string PassOrFail(int score)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":[75],"expected":"Pass"},
       {"args":[40],"expected":"Fail"},
@@ -61,7 +61,7 @@
     "description": "Two shops sell the same game. Return the lower price.",
     "hint": "If a is less than b, return a. Otherwise return b.",
     "methodName": "LowerPrice",
-    "starterCode": "public static int LowerPrice(int a, int b)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int LowerPrice(int a, int b)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[30,25],"expected":25},
       {"args":[10,40],"expected":10},
@@ -79,7 +79,7 @@
     "description": "Return true if the age is from 13 to 19, including both 13 and 19.",
     "hint": "Both comparisons must be true, so join them with &&.",
     "methodName": "IsTeenager",
-    "starterCode": "public static bool IsTeenager(int age)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool IsTeenager(int age)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":[15],"expected":true},
       {"args":[12],"expected":false},
@@ -97,7 +97,7 @@
     "description": "Return \"positive\", \"negative\" or \"zero\" to describe the number.",
     "hint": "There are three choices, so use if, else if and else.",
     "methodName": "NumberSign",
-    "starterCode": "public static string NumberSign(int number)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string NumberSign(int number)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":[5],"expected":"positive"},
       {"args":[-3],"expected":"negative"},
@@ -115,7 +115,7 @@
     "description": "You can ride if you are at least 120 cm tall. You can also ride if you are at least 100 cm tall and have an adult with you. Return true if the person can ride.",
     "hint": "Use >= for \"at least\", && for \"and\", and || for \"or\".",
     "methodName": "CanRide",
-    "starterCode": "public static bool CanRide(int height, bool withAdult)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool CanRide(int height, bool withAdult)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":[130,false],"expected":true},
       {"args":[110,true],"expected":true},
@@ -133,7 +133,7 @@
     "description": "Return \"ice\" at 0 degrees or below, \"steam\" at 100 degrees or above, and \"water\" for anything in between.",
     "hint": "Check the two ends first. Whatever is left must be water.",
     "methodName": "WaterState",
-    "starterCode": "public static string WaterState(int celsius)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string WaterState(int celsius)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":[-5],"expected":"ice"},
       {"args":[20],"expected":"water"},
@@ -152,7 +152,7 @@
     "description": "Return \"A\" for a score of 90 or more, \"B\" for 80 to 89, \"C\" for 70 to 79, and \"F\" for anything lower.",
     "hint": "Check the highest grade first, then use else if for the next one down.",
     "methodName": "LetterGrade",
-    "starterCode": "public static string LetterGrade(int score)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string LetterGrade(int score)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":[95],"expected":"A"},
       {"args":[84],"expected":"B"},
@@ -172,7 +172,7 @@
     "description": "Shipping costs $6. It is free for members, and for any order of $50 or more. Return the shipping cost.",
     "hint": "Use || to check if either rule makes shipping free.",
     "methodName": "ShippingCost",
-    "starterCode": "public static int ShippingCost(int total, bool isMember)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int ShippingCost(int total, bool isMember)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[20,false],"expected":6},
       {"args":[20,true],"expected":0},
@@ -190,7 +190,7 @@
     "description": "Return \"Charging\" if the phone is charging. If it isn't, return \"Low\" below 20 percent and \"OK\" for 20 percent or more.",
     "hint": "Check charging first, because it matters more than the percent.",
     "methodName": "BatteryStatus",
-    "starterCode": "public static string BatteryStatus(int percent, bool charging)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string BatteryStatus(int percent, bool charging)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":[50,false],"expected":"OK"},
       {"args":[10,false],"expected":"Low"},
@@ -208,7 +208,7 @@
     "description": "Movie tickets are free under age 5, $8 for ages 5 to 12, $12 for ages 13 to 64, and $9 for 65 and over. Return the price.",
     "hint": "Go from youngest to oldest with if and else if.",
     "methodName": "TicketPrice",
-    "starterCode": "public static int TicketPrice(int age)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int TicketPrice(int age)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[3],"expected":0},
       {"args":[10],"expected":8},
@@ -227,7 +227,7 @@
     "description": "Three friends played a game. Return the highest of their three scores.",
     "hint": "Start with int best = a; then change best if b or c is bigger.",
     "methodName": "TopScore",
-    "starterCode": "public static int TopScore(int a, int b, int c)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int TopScore(int a, int b, int c)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[3,9,5],"expected":9},
       {"args":[12,4,7],"expected":12},
@@ -245,7 +245,7 @@
     "description": "Return \"10:00\" on Saturday, on Sunday and on any holiday. Return \"7:00\" on every other day.",
     "hint": "Compare strings with ==. You can join three checks with ||.",
     "methodName": "AlarmTime",
-    "starterCode": "public static string AlarmTime(string day, bool holiday)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string AlarmTime(string day, bool holiday)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["Monday",false],"expected":"7:00"},
       {"args":["Saturday",false],"expected":"10:00"},
@@ -263,7 +263,7 @@
     "description": "School starts at 8:15 in the morning. Arriving at exactly 8:15 is on time. Return true if the arrival time is late.",
     "hint": "You are late if the hour is after 8, or if the hour is 8 and the minute is after 15.",
     "methodName": "IsLate",
-    "starterCode": "public static bool IsLate(int hour, int minute)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool IsLate(int hour, int minute)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":[8,20],"expected":true},
       {"args":[7,50],"expected":false},
@@ -281,7 +281,7 @@
     "description": "Return \"Fizz\" if the number divides evenly by 3, \"Buzz\" if it divides evenly by 5, and \"FizzBuzz\" if it does both. Otherwise return the number as a string.",
     "hint": "Check for both first. number.ToString() turns a number into a string.",
     "methodName": "FizzBuzz",
-    "starterCode": "public static string FizzBuzz(int number)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string FizzBuzz(int number)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":[9],"expected":"Fizz"},
       {"args":[10],"expected":"Buzz"},
@@ -299,7 +299,7 @@
     "description": "Each player picks \"rock\", \"paper\" or \"scissors\". Return \"Player 1\", \"Player 2\" or \"Tie\". Rock beats scissors, scissors beats paper, and paper beats rock.",
     "hint": "Check for a tie first. Then list the three ways player 1 can win.",
     "methodName": "Winner",
-    "starterCode": "public static string Winner(string player1, string player2)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string Winner(string player1, string player2)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":["rock","scissors"],"expected":"Player 1"},
       {"args":["rock","paper"],"expected":"Player 2"},
@@ -318,7 +318,7 @@
     "description": "Three sticks can make a triangle only if every two of them together are longer than the third. Return true if these sticks can.",
     "hint": "You need three checks, and all of them must be true.",
     "methodName": "CanMakeTriangle",
-    "starterCode": "public static bool CanMakeTriangle(int a, int b, int c)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool CanMakeTriangle(int a, int b, int c)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":[3,4,5],"expected":true},
       {"args":[1,2,8],"expected":false},
@@ -336,7 +336,7 @@
     "description": "A leap year divides evenly by 4. But years that divide evenly by 100 are not leap years, unless they also divide evenly by 400. Return true for a leap year.",
     "hint": "Join the rules: (by 4 and not by 100) or by 400.",
     "methodName": "IsLeapYear",
-    "starterCode": "public static bool IsLeapYear(int year)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool IsLeapYear(int year)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":[2028],"expected":true},
       {"args":[2026],"expected":false},
@@ -354,7 +354,7 @@
     "description": "A graph has four quadrants. Quadrant 1 has positive x and y. Quadrant 2 has negative x and positive y. Quadrant 3 has negative x and y. Quadrant 4 has positive x and negative y. Return the quadrant number, or 0 if x or y is 0.",
     "hint": "Deal with 0 first. Then check each pair of signs with &&.",
     "methodName": "Quadrant",
-    "starterCode": "public static int Quadrant(int x, int y)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int Quadrant(int x, int y)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[3,5],"expected":1},
       {"args":[-2,4],"expected":2},

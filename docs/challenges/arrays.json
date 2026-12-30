@@ -7,7 +7,7 @@
     "description": "Return how many names are in the array.",
     "hint": "Every array has a Length.",
     "methodName": "HowManyPlayers",
-    "starterCode": "public static int HowManyPlayers(string[] players)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int HowManyPlayers(string[] players)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[["Ana","Leo"]],"expected":2},
       {"args":[["Sam"]],"expected":1},
@@ -25,7 +25,7 @@
     "description": "Return the first number in the array. There is always at least one.",
     "hint": "The first position is 0. Use square brackets to get an item.",
     "methodName": "FirstInLine",
-    "starterCode": "public static int FirstInLine(int[] numbers)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int FirstInLine(int[] numbers)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[[5,8,2]],"expected":5},
       {"args":[[9]],"expected":9},
@@ -43,7 +43,7 @@
     "description": "Return the last number in the array. There is always at least one.",
     "hint": "Positions start at 0, so the last one is numbers.Length - 1.",
     "methodName": "LastInLine",
-    "starterCode": "public static int LastInLine(int[] numbers)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int LastInLine(int[] numbers)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[[5,8,2]],"expected":2},
       {"args":[[9]],"expected":9},
@@ -61,7 +61,7 @@
     "description": "An array holds the points from each round of a game. Return the total. If there were no rounds, return 0.",
     "hint": "Use foreach (int p in points) and add each one to a total.",
     "methodName": "TotalPoints",
-    "starterCode": "public static int TotalPoints(int[] points)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int TotalPoints(int[] points)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[[4,6,10]],"expected":20},
       {"args":[[7]],"expected":7},
@@ -79,7 +79,7 @@
     "description": "Return the highest score in the array. There is always at least one, and scores can be negative.",
     "hint": "Start with the first score as the best. Change it whenever you find a higher one.",
     "methodName": "HighestScore",
-    "starterCode": "public static int HighestScore(int[] scores)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int HighestScore(int[] scores)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[[4,9,2]],"expected":9},
       {"args":[[7]],"expected":7},
@@ -97,7 +97,7 @@
     "description": "Return the lowest temperature in the array. There is always at least one.",
     "hint": "This works like finding the highest number, but with < instead of >.",
     "methodName": "ColdestDay",
-    "starterCode": "public static int ColdestDay(int[] temperatures)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int ColdestDay(int[] temperatures)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[[12,5,9]],"expected":5},
       {"args":[[20]],"expected":20},
@@ -115,7 +115,7 @@
     "description": "Return how many days had a temperature higher than the limit. A day that exactly matches the limit doesn't count.",
     "hint": "Put an if statement inside a loop, and add 1 to a counter each time it is true.",
     "methodName": "WarmDays",
-    "starterCode": "public static int WarmDays(int[] temperatures, int limit)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int WarmDays(int[] temperatures, int limit)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[[18,25,30],20],"expected":2},
       {"args":[[20,20],20],"expected":0},
@@ -133,7 +133,7 @@
     "description": "Return how many numbers in the array are even.",
     "hint": "Use % 2 inside a loop, and add 1 to a counter when the remainder is 0.",
     "methodName": "CountTheEvens",
-    "starterCode": "public static int CountTheEvens(int[] numbers)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int CountTheEvens(int[] numbers)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[[1,2,3,4]],"expected":2},
       {"args":[[7,9]],"expected":0},
@@ -151,7 +151,7 @@
     "description": "Return true if the target number is anywhere in the array.",
     "hint": "Return true as soon as you find it. Return false only after the loop ends.",
     "methodName": "IsOnTheList",
-    "starterCode": "public static bool IsOnTheList(int[] numbers, int target)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool IsOnTheList(int[] numbers, int target)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":[[3,7,9],7],"expected":true},
       {"args":[[3,7,9],4],"expected":false},
@@ -169,7 +169,7 @@
     "description": "Return the average of the scores, including the decimal part. There is always at least one score.",
     "hint": "Add them up in a double, then divide by scores.Length.",
     "methodName": "AverageScore",
-    "starterCode": "public static double AverageScore(int[] scores)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public double AverageScore(int[] scores)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[[80,90]],"expected":85},
       {"args":[[7,8,9,10]],"expected":8.5},
@@ -187,7 +187,7 @@
     "description": "Return the position of the target number in the array. Positions start at 0. If it appears more than once, return the first position. If it isn't there, return -1.",
     "hint": "Use a for loop, because you need the position i as well as the number.",
     "methodName": "FindTheSpot",
-    "starterCode": "public static int FindTheSpot(int[] numbers, int target)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int FindTheSpot(int[] numbers, int target)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[[5,8,2],8],"expected":1},
       {"args":[[5,8,2],3],"expected":-1},
@@ -205,7 +205,7 @@
     "description": "Return the difference between the highest and lowest scores. There is always at least one score.",
     "hint": "Find the highest and the lowest in the same loop, then subtract.",
     "methodName": "ScoreRange",
-    "starterCode": "public static int ScoreRange(int[] scores)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int ScoreRange(int[] scores)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[[4,9,2]],"expected":7},
       {"args":[[7]],"expected":0},
@@ -223,7 +223,7 @@
     "description": "Everyone gets the same bonus. Return an array with the bonus added to every score.",
     "hint": "Use a for loop to make a new array where each spot is scores[i] + bonus.",
     "methodName": "AddBonus",
-    "starterCode": "public static int[] AddBonus(int[] scores, int bonus)\n{\n    // Write your code here\n    return scores;\n}\n",
+    "starterCode": "public int[] AddBonus(int[] scores, int bonus)\n{\n    // Write your code here\n    return scores;\n}\n",
     "tests": [
       {"args":[[10,20],5],"expected":[15,25]},
       {"args":[[7],1],"expected":[8]},
@@ -241,7 +241,7 @@
     "description": "Students are standing in a line, and each one has a number. Return an array with the numbers in the opposite order.",
     "hint": "Make a new array with new int[line.Length]. The first spot in the new array gets the last number from the old one.",
     "methodName": "ReverseLine",
-    "starterCode": "public static int[] ReverseLine(int[] line)\n{\n    // Write your code here\n    return line;\n}\n",
+    "starterCode": "public int[] ReverseLine(int[] line)\n{\n    // Write your code here\n    return line;\n}\n",
     "tests": [
       {"args":[[1,2,3]],"expected":[3,2,1]},
       {"args":[[8,5]],"expected":[5,8]},
@@ -259,7 +259,7 @@
     "description": "Return all the names in one string, with a comma and a space between them. There is always at least one name.",
     "hint": "string.Join(\", \", names) does this in one step. You can also use a loop.",
     "methodName": "NameList",
-    "starterCode": "public static string NameList(string[] names)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string NameList(string[] names)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":[["Ana","Leo"]],"expected":"Ana, Leo"},
       {"args":[["Sam"]],"expected":"Sam"},
@@ -277,7 +277,7 @@
     "description": "Return the longest word in the array. If there is a tie, return the one that comes first. There is always at least one word.",
     "hint": "Compare word.Length with best.Length. Use > so that the first one wins a tie.",
     "methodName": "LongestWord",
-    "starterCode": "public static string LongestWord(string[] words)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "starterCode": "public string LongestWord(string[] words)\n{\n    // Write your code here\n    return \"\";\n}\n",
     "tests": [
       {"args":[["cat","horse","dog"]],"expected":"horse"},
       {"args":[["red","tan"]],"expected":"red"},
@@ -295,7 +295,7 @@
     "description": "Return true if the numbers go from lowest to highest. Equal numbers next to each other are fine. An array with one number or none is in order.",
     "hint": "Compare each number with the one before it. If any number is smaller, return false.",
     "methodName": "IsInOrder",
-    "starterCode": "public static bool IsInOrder(int[] numbers)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool IsInOrder(int[] numbers)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":[[1,3,5]],"expected":true},
       {"args":[[4,2]],"expected":false},
@@ -313,7 +313,7 @@
     "description": "Return an array with only the numbers greater than 0, in the same order.",
     "hint": "You don't know the final size yet, so add them to a List<int>. Then return list.ToArray().",
     "methodName": "OnlyPositive",
-    "starterCode": "public static int[] OnlyPositive(int[] numbers)\n{\n    // Write your code here\n    return numbers;\n}\n",
+    "starterCode": "public int[] OnlyPositive(int[] numbers)\n{\n    // Write your code here\n    return numbers;\n}\n",
     "tests": [
       {"args":[[3,-1,4]],"expected":[3,4]},
       {"args":[[-2,-5]],"expected":[]},
@@ -331,7 +331,7 @@
     "description": "Return an array where each spot holds the total of all the points so far.",
     "hint": "Keep one total. Each time the loop runs, add the next number and save the total.",
     "methodName": "RunningTotal",
-    "starterCode": "public static int[] RunningTotal(int[] points)\n{\n    // Write your code here\n    return points;\n}\n",
+    "starterCode": "public int[] RunningTotal(int[] points)\n{\n    // Write your code here\n    return points;\n}\n",
     "tests": [
       {"args":[[1,2,3]],"expected":[1,3,6]},
       {"args":[[5]],"expected":[5]},
@@ -349,7 +349,7 @@
     "description": "Return true if any number appears more than once in the array.",
     "hint": "Use a loop inside a loop to compare every pair. Start the inner loop at i + 1.",
     "methodName": "HasRepeat",
-    "starterCode": "public static bool HasRepeat(int[] numbers)\n{\n    // Write your code here\n    return false;\n}\n",
+    "starterCode": "public bool HasRepeat(int[] numbers)\n{\n    // Write your code here\n    return false;\n}\n",
     "tests": [
       {"args":[[1,2,1]],"expected":true},
       {"args":[[4,5,6]],"expected":false},

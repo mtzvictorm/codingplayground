@@ -32,7 +32,7 @@ async function open(solved = []) {
     await page.click("#run"); await page.waitForSelector("#results .summary");
     return page.getAttribute("#results", "data-status");
   };
-  const solve = async (c) => { await visit(c); await type(c.starterCode.replace(/    \/\/[\s\S]*;\n/, () => `    ${c.solution}\n`)); return run(); };
+  const solve = async (c, starter = c.starterCode) => { await visit(c); await type(starter.replace(/    \/\/[\s\S]*;\n/, () => `    ${c.solution}\n`)); return run(); };
   return { page, ready, visit, type, run, solve, level: () => page.innerText("#level:has(.badge)"), shot: (n, o) => shots && page.screenshot({ path: `${shots}/${n}.png`, ...o }) };
 }
 
@@ -43,13 +43,14 @@ for (const { id } of categories) {
   assert.equal(challenges.filter((c) => c.category === id).length, 20, id);
 }
 
-// Every challenge: the starter code fails and a correct answer passes. One browser tab per category.
+// Every challenge: the starter code fails, and a correct answer passes with or without "static", which older saved code has. One browser tab per category.
 const everyChallenge = ({ id }) => async () => {
   const s = await open(), list = challenges.filter((c) => c.category === id);
   for (const c of list) {
     await s.visit(c);
     assert.equal(await s.run(), "failed", `${c.id}: starter should not pass`);
     assert.equal(await s.solve(c), "passed", `${c.id}: solution should pass: ${await s.page.innerText("#results")}`);
+    assert.equal(await s.solve(c, c.starterCode.replace("public ", "public static ")), "passed", `${c.id}: static solution should pass`);
   }
   assert.match(await s.level(), /20 of 100/);
 };
@@ -114,7 +115,7 @@ async function studentFixes() {
   page.on("request", (r) => { if (r.url().includes("/csharp/")) csharpFiles.push(r.url()); });
   await page.reload(); await page.click("text=For parents and teachers"); await page.waitForTimeout(500);
   assert.deepEqual(csharpFiles, [], "the list and About page don't load C#");
-  const challenge = challenges[0], write = (body, name = challenge.methodName) => s.type(`public static int ${name}(int years)\n{\n    ${body}\n}\n`);
+  const challenge = challenges[0], write = (body, name = challenge.methodName) => s.type(`public int ${name}(int years)\n{\n    ${body}\n}\n`);
   await s.visit(challenge); await write("return 7 * years;"); // typed while C# may still be loading
   assert.equal(await s.run(), "passed"); assert.ok(csharpFiles.length > 0);
   await page.click("text=← All challenges"); await s.visit(challenges[1]);
@@ -122,10 +123,12 @@ async function studentFixes() {
   await s.visit(challenge);
   const results = async (body, name) => { await write(body, name); await s.run(); return page.innerText("#results"); };
   assert.match(await results("return years"), /Line 3: ; expected/);
-  assert.match(await results("return 1;", "Wrong"), /couldn't find a method called DogYears.*C# says: .*definition for 'DogYears'/);
+  assert.match(await results("return 1;", "Wrong"), /couldn't find a method called DogYears.*C# says: .*name 'DogYears' does not exist/);
   assert.match(await results("return 1; }"), /matching }\. C# says: /);
   assert.match(await results("int zero = 0; return years / zero;"), /divided by zero\. C# says: DivideByZeroException: /);
   await s.shot("errors");
+  await s.type("int calls = 0;\npublic int DogYears(int years)\n{\n    calls++;\n    return calls == 1 ? 7 * years : 0;\n}\n");
+  assert.equal(await s.run(), "passed", "every test starts fresh");
   await write("while (true) { }"); const started = Date.now();
   assert.equal(await s.run(), "timeout"); assert.ok(Date.now() - started >= 5000, "code gets 5 seconds");
   await s.ready(); await write("return 7 * years;"); assert.equal(await s.run(), "passed", "works again after a timeout");
