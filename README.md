@@ -13,6 +13,8 @@ A practice site with 100 beginner C# challenges. Code compiles, runs and is chec
 - `npm run build` creates the finished site in `docs`.
 - `npm run preview` shows the finished site at http://localhost:8080.
 - `npm run test:browser` checks every challenge in a real browser. Start `npm run preview` first. This needs Playwright and the `solutions` folder.
+- `npm run server` starts the class server on your computer. Open http://localhost:5080/status to see it answer, and press Ctrl+C to stop it.
+- `npm run test:server` checks the class server.
 
 ## Change it
 - Pages: `src/pages/`, one file per page. `src/router.js` picks the page for each address, and the text for parents and teachers is in `index.html`.
@@ -25,6 +27,7 @@ A practice site with 100 beginner C# challenges. Code compiles, runs and is chec
 - Level rules: `src/services/progress.js`
 - Logo: replace the files in `public/logo/`, keeping the same names. The night theme makes the lettering light by itself.
 - C# compiler: `runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`. It writes `public/csharp/`.
+- Class server: `server/`. This needs the .NET 10 SDK. It is the start of an optional class dashboard, and the website doesn't use it yet.
 
 Don't edit `docs` by hand, because each build replaces it. Files in `public` are copied there as they are.
 
