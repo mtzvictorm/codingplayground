@@ -18,7 +18,6 @@ async function open(solved = []) {
     await page.reload();
   }
   const ready = () => page.waitForSelector("body[data-runtime=ready]");
-  await ready();
   const visit = async (c) => { await page.goto(`${url}/#/challenge/${c.id}`); await page.waitForSelector(`h1:text-is("${c.title}")`); };
   const type = async (code) => {
     await page.click(".cm-content"); await page.keyboard.press("Control+A");
@@ -105,6 +104,33 @@ async function pages() {
   }
 }
 
+// C# loads only on challenge pages, students see C#'s own messages, and the keyboard can leave the editor.
+async function studentFixes() {
+  const s = await open(), { page } = s, csharpFiles = [];
+  page.on("request", (r) => { if (r.url().includes("/csharp/")) csharpFiles.push(r.url()); });
+  await page.reload(); await page.click("text=For parents and teachers"); await page.waitForTimeout(500);
+  assert.deepEqual(csharpFiles, [], "the list and About page don't load C#");
+  const challenge = challenges[0], write = (body, name = challenge.method) => s.type(`public static int ${name}(int years)\n{\n    ${body}\n}\n`);
+  await s.visit(challenge); await write("return 7 * years;"); // typed while C# may still be loading
+  assert.equal(await s.run(), "passed"); assert.ok(csharpFiles.length > 0);
+  await page.click("text=← All challenges"); await s.visit(challenges[1]);
+  assert.equal(csharpFiles.filter((f) => f.includes("worker.js")).length, 1, "C# loads once");
+  await s.visit(challenge);
+  const results = async (body, name) => { await write(body, name); await s.run(); return page.innerText("#results"); };
+  assert.match(await results("return years"), /Line 3: ; expected/);
+  assert.match(await results("return 1;", "Wrong"), /couldn't find a method called DogYears.*C# says: .*definition for 'DogYears'/);
+  assert.match(await results("return 1; }"), /matching }\. C# says: /);
+  assert.match(await results("int zero = 0; return years / zero;"), /divided by zero\. C# says: DivideByZeroException: /);
+  await s.shot("errors");
+  await write("while (true) { }"); const started = Date.now();
+  assert.equal(await s.run(), "timeout"); assert.ok(Date.now() - started >= 5000, "code gets 5 seconds");
+  await s.ready(); await write("return 7 * years;"); assert.equal(await s.run(), "passed", "works again after a timeout");
+  const isInEditor = () => page.evaluate(() => Boolean(document.activeElement.closest(".cm-editor")));
+  await page.click(".cm-content"); await page.keyboard.press("Tab"); assert.ok(await isInEditor(), "Tab indents");
+  await page.keyboard.press("Escape"); await page.keyboard.press("Tab"); assert.ok(!await isInEditor(), "Esc then Tab leaves");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "run");
+}
+
 // A new version refreshes the challenge list once, never a challenge page, and keeps the student's work.
 async function updates() {
   const s = await open(challenges.slice(0, 7).map((c) => c.id)), { page } = s;
@@ -120,7 +146,7 @@ async function updates() {
   await newVersion("aaaa1111");
   await s.visit(challenges[9]); await settle();
   assert.equal(loads, 0, "no refresh on a challenge page");
-  await page.click("text=← All challenges"); await settle(); await s.ready();
+  await page.click("text=← All challenges"); await settle(); await page.waitForSelector(".home");
   assert.equal(loads, 1, "the list refreshes for a new version");
   assert.ok(await page.evaluate(() => document.querySelector("script[src*=aaaa1111]")), "the new version is loaded");
   assert.match(await s.level(), /Bronze 7 of 100/);
@@ -130,7 +156,7 @@ async function updates() {
   assert.equal(loads, 2, "at most one refresh for each version");
 }
 
-const jobs = [levelUps, pages, updates, ...topics.map(everyChallenge)];
+const jobs = [levelUps, pages, updates, studentFixes, ...topics.map(everyChallenge)];
 await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); })); // four tabs at a time
 assert.deepEqual(problems, []);
 await browser.close();
