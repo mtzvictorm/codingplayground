@@ -3,10 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "build:csharp": "dotnet publish csharp-runner -c Release -o build/csharp && node -e \"const f=require('fs');f.rmSync('docs/csharp/runtime',{recursive:true,force:true});f.cpSync('build/csharp/wwwroot/_framework','docs/csharp/runtime',{recursive:true})\"",
-    "start": "node serve.mjs",
-    "challenges": "node scripts/hide-answers.mjs"
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:browser": "node test/browser-check.js",
+    "challenges": "node scripts/hide-answers.mjs",
+    "build:csharp": "dotnet publish csharp-runner -c Release -o build/csharp && node -e \"const f=require('fs');f.rmSync('public/csharp/runtime',{recursive:true,force:true});f.cpSync('build/csharp/wwwroot/_framework','public/csharp/runtime',{recursive:true})\""
   },
   "devDependencies": {
     "@codemirror/commands": "^6.11.2",
@@ -15,6 +18,7 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
     "codemirror": "^6.0.2",
-    "esbuild": "^0.28.2"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

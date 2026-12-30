@@ -1,4 +1,5 @@
-// Checks the site in Chrome. Needs `npm start` running, Playwright, and the private/ folder with the answers.
+// Checks the site in Chrome. Run `npm run build` and `npm run preview` first.
+// It also needs Playwright and the private/ folder with the answers.
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { challenges, solutions } from "../private/challenges.js";
