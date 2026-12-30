@@ -2,8 +2,11 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { createFingerprint, scramble, unscramble } from "./hiddenTests.js";
 import { categories } from "./challenges.js";
+import { getArgs } from "./studentProgram.js";
 
 const VISIBLE_TEST_COUNT = 3;
+const MIN_TEST_COUNT = 6;
+const MAX_TEST_COUNT = 10;
 
 const challengesByCategory = categories.map((category) => ({
   id: category.id,
@@ -35,6 +38,14 @@ test.each(allChallenges)("$id shows three tests and hides the other answers", (c
   for (const hiddenTest of hiddenTests) {
     expect(Object.keys(hiddenTest).sort()).toEqual(["check", "hidden"]);
   }
+});
+
+test.each(allChallenges)("$id has 6 to 10 different tests", ({ tests }) => {
+  const inputs = tests.map((challengeTest) => JSON.stringify(getArgs(challengeTest)));
+
+  expect(tests.length).toBeGreaterThanOrEqual(MIN_TEST_COUNT);
+  expect(tests.length).toBeLessThanOrEqual(MAX_TEST_COUNT);
+  expect(new Set(inputs).size).toBe(tests.length);
 });
 
 test("scrambled inputs can be read back", () => {

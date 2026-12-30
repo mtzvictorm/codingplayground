@@ -12,7 +12,9 @@
       {"args":[["Ana","Leo"]],"expected":2},
       {"args":[["Sam"]],"expected":1},
       {"args":[["A","B","C","D"]],"expected":4},
-      {"hidden":"d1lIl9mWiwiIhlWTiwiIpF2Sis1W","check":"7545de52907360d588e76b89c681125ddbaae2387e2b89d67001f00b07d45b8e"}
+      {"hidden":"d1lIl9mWiwiIhlWTiwiIpF2Sis1W","check":"7545de52907360d588e76b89c681125ddbaae2387e2b89d67001f00b07d45b8e"},
+      {"hidden":"==QXdt1W","check":"0ce3f48cdce7f895cba13baae0faab352450c0b73d585e42c30c2fd7c167d23b"},
+      {"hidden":"d1lI5t2UiwiIh9mTiwiIpxWRiwiI4FWTiwiI5ZXSis1W","check":"166839dae70b7b3cd283a9c92cd6abb77b30ca0e75e5530757617440f659d0c0"}
     ]
   },
   {
@@ -28,7 +30,9 @@
       {"args":[[5,8,2]],"expected":5},
       {"args":[[9]],"expected":9},
       {"args":[[-1,4]],"expected":-1},
-      {"hidden":"d1FMxwCMywCMzs1W","check":"cbd5db0cebd7e89f162dc13bb6ff7329c3419b27755ea04ea8caccc44ad285b0"}
+      {"hidden":"d1FMxwCMywCMzs1W","check":"cbd5db0cebd7e89f162dc13bb6ff7329c3419b27755ea04ea8caccc44ad285b0"},
+      {"hidden":"==QXdFDLws1W","check":"94b1c6b98c7bbb5466fad4da493ad6049d8c8d42044bb34084a7936ac7fdb95c"},
+      {"hidden":"d11MscDL3s1W","check":"352745ae7b943a7095e66383323ad2fe22ae79d0833f195baf391a5067ab26e7"}
     ]
   },
   {
@@ -44,7 +48,9 @@
       {"args":[[5,8,2]],"expected":2},
       {"args":[[9]],"expected":9},
       {"args":[[-1,4]],"expected":4},
-      {"hidden":"d1FM0wCMxwCMywCMzs1W","check":"40ab7b88f12e0ec53f7df98dc5b943a31bf77786376b2221e6e0beef5429e8eb"}
+      {"hidden":"d1FM0wCMxwCMywCMzs1W","check":"40ab7b88f12e0ec53f7df98dc5b943a31bf77786376b2221e6e0beef5429e8eb"},
+      {"hidden":"==QXdBDL2s1W","check":"894ed77b140da19f35b39b0c742d86fe241be34b1278f8e9a47a6b6d0c656cd9"},
+      {"hidden":"==QXdNTLsIDLxs1W","check":"7b1e08c1ef500962438016ad9da2ebae1a88d4a4fc462a9a2d13683869fc15ee"}
     ]
   },
   {
@@ -61,7 +67,8 @@
       {"args":[[7]],"expected":7},
       {"args":[[]],"expected":0},
       {"hidden":"==QXdNDLy0CL1s1W","check":"b4da73bd8128d57805a818ba2a3623a4122f384989a3fae651c425da68a88616"},
-      {"hidden":"=0VXxwSMsEDLxs1W","check":"ba50df59506055adc980ca5762e857e21e17216af978b17493d8a7d85d6f07fb"}
+      {"hidden":"=0VXxwSMsEDLxs1W","check":"ba50df59506055adc980ca5762e857e21e17216af978b17493d8a7d85d6f07fb"},
+      {"hidden":"d1lNtwCNts1W","check":"bcf2c369427f5c768664c09f00bf1563f62ac21986b55788c553da6f0a5337eb"}
     ]
   },
   {
@@ -78,7 +85,8 @@
       {"args":[[7]],"expected":7},
       {"args":[[-5,-2,-8]],"expected":-2},
       {"hidden":"d1FMxwyMsIDLxs1W","check":"425cbc419965f20f4e4138f3024daaccd1d6711fa8d0bfd63e75cfcb89288c58"},
-      {"hidden":"==QXdZDL2s1W","check":"a2e1f24941ed9eb0020babca62014752f1f114359f38688bfa8c98077917a6d2"}
+      {"hidden":"==QXdZDL2s1W","check":"a2e1f24941ed9eb0020babca62014752f1f114359f38688bfa8c98077917a6d2"},
+      {"hidden":"=0VXwwSMts1W","check":"05db4014c80bd72050145782eee319eefe03db67a48521984ad7c90dc69f0d62"}
     ]
   },
   {
@@ -95,7 +103,8 @@
       {"args":[[20]],"expected":20},
       {"args":[[3,-4,0]],"expected":-4},
       {"hidden":"=0VX1wiNscDL4s1W","check":"1d81ab1981a97a30c96d3e814dfc2200e6c419d6d79b1fe3661afb280417920d"},
-      {"hidden":"=0VXxATMsADMxs1W","check":"d334403bd99a92602047847c09a3aaa77fb47ca0a773e33d8f6da267410c4d35"}
+      {"hidden":"=0VXxATMsADMxs1W","check":"d334403bd99a92602047847c09a3aaa77fb47ca0a773e33d8f6da267410c4d35"},
+      {"hidden":"d1VNtwSOtwiMts1W","check":"e91b25ebb4f8a5061b538eca28e8bcd664afd4915fde05d1fb35769b27ff5760"}
     ]
   },
   {
@@ -112,7 +121,8 @@
       {"args":[[20,20],20],"expected":0},
       {"args":[[31,28,35,29],29],"expected":2},
       {"hidden":"==QXwEDLdt1W","check":"636d5d2744c05f4954be29a71ec299edba02ebc7fca81082f92eba014fd8b936"},
-      {"hidden":"dBDLdRDLxwyMts1W","check":"7673dd042475dda3ffb2a154bfb2762ee3b24fcf2d567da1dae53e43023ce7ce"}
+      {"hidden":"dBDLdRDLxwyMts1W","check":"7673dd042475dda3ffb2a154bfb2762ee3b24fcf2d567da1dae53e43023ce7ce"},
+      {"hidden":"==QXwATMs01NsYDL1s1W","check":"4624ec90c0dd333fdb983dcd65d5e599d4bad8f726c5b111aef114ca63783bfd"}
     ]
   },
   {
@@ -129,7 +139,8 @@
       {"args":[[7,9]],"expected":0},
       {"args":[[0,-2,5]],"expected":2},
       {"hidden":"==QXdt1W","check":"7b5c1b7f6dbfbd111f33a7b97eb84dfa2c13576e6cf4f052a5f0c99c19422474"},
-      {"hidden":"d1FMzwCMywCMxs1W","check":"c315906da4517f40e7e39554d17f6efcc5db44b72356fd70effdcccc90757543"}
+      {"hidden":"d1FMzwCMywCMxs1W","check":"c315906da4517f40e7e39554d17f6efcc5db44b72356fd70effdcccc90757543"},
+      {"hidden":"d1VNtwCNtwyMts1W","check":"a37a8f81f81c130a757a23ed3324c166f1f8b8f0f0ec2f3099f22866f07aa16f"}
     ]
   },
   {
@@ -146,7 +157,8 @@
       {"args":[[3,7,9],4],"expected":false},
       {"args":[[],1],"expected":false},
       {"hidden":"==QX1wSX1s1W","check":"e0702f26554fe58ad9906aa82c691574759fd98afc07db788053d8795d958cb0"},
-      {"hidden":"==QX4wSX4wiNsQDLys1W","check":"ae95530d15673861bc4abf4232be2dff50d30f2ab1c44a4be0f42106407070cd"}
+      {"hidden":"==QX4wSX4wiNsQDLys1W","check":"ae95530d15673861bc4abf4232be2dff50d30f2ab1c44a4be0f42106407070cd"},
+      {"hidden":"dZDLdFDL2s1W","check":"2c34853db81bae7f3341b9f4c23509fe1712789811ca0a0d98ee7f11de393a42"}
     ]
   },
   {
@@ -163,7 +175,8 @@
       {"args":[[7,8,9,10]],"expected":8.5},
       {"args":[[5]],"expected":5},
       {"hidden":"==QXdJDLxs1W","check":"772728f55f4d41139158af006100129ca0940d69dff1a980dbc221fcc2df525f"},
-      {"hidden":"d1VNywCM1wCMsADMxs1W","check":"102685a9bc1250c27295abaf0b123c17bfc82d8b0b386ede48e200c10fec8030"}
+      {"hidden":"d1VNywCM1wCMsADMxs1W","check":"102685a9bc1250c27295abaf0b123c17bfc82d8b0b386ede48e200c10fec8030"},
+      {"hidden":"==QXdNDLywiMsEDLxs1W","check":"e48824dafd5a211710d7a7c6030d0dd6f613428c6d35af6fa26bb36ecf16e13e"}
     ]
   },
   {
@@ -180,7 +193,8 @@
       {"args":[[5,8,2],3],"expected":-1},
       {"args":[[4,1,4],4],"expected":0},
       {"hidden":"dlDLdt1W","check":"aef5639686489406c2b91dab285d8e30bd67ee92e90748528aecc12f36759b97"},
-      {"hidden":"==QXzwSXzwyMsIDLxs1W","check":"135d0463742a29f382de92b1c844157dd6c55c849da00e771a1f3b58fdda7115"}
+      {"hidden":"==QXzwSXzwyMsIDLxs1W","check":"135d0463742a29f382de92b1c844157dd6c55c849da00e771a1f3b58fdda7115"},
+      {"hidden":"=0VOs0lNsUDL5s1W","check":"0eb28f97e99eedb738544cd28a2806996517e1993797f123eb9e81b79492dea9"}
     ]
   },
   {
@@ -197,7 +211,8 @@
       {"args":[[7]],"expected":0},
       {"args":[[-3,3]],"expected":6},
       {"hidden":"d1FMxwCMxwCMxs1W","check":"8f4cace05321432b766d6039baf0ae6afc0e4d230e38a4a418c767a53d8c5483"},
-      {"hidden":"d1VO5wSM2wSN4wCM1s1W","check":"cbf0206d9c9b52c9ed7ee0f13c10dd513362009757b03d2b6588f7950c31e0ec"}
+      {"hidden":"d1VO5wSM2wSN4wCM1s1W","check":"cbf0206d9c9b52c9ed7ee0f13c10dd513362009757b03d2b6588f7950c31e0ec"},
+      {"hidden":"==QXddTLsITLsATMts1W","check":"00212f040e39393164eb623bd4e4afa655a70cfa3c9fb0d541c92d026241b747"}
     ]
   },
   {
@@ -214,7 +229,8 @@
       {"args":[[7],1],"expected":[8]},
       {"args":[[0,3,6],10],"expected":[10,13,16]},
       {"hidden":"dVDLdt1W","check":"fc885ba2ccfc051d778d96bb0992a4f3da04c0017f27e1d55bb185b1568c45e1"},
-      {"hidden":"==QXy0CLdRDL0s1W","check":"76e874aef6179a147e4d978cd459e2197bceab681d983cd588e6d8242c98026c"}
+      {"hidden":"==QXy0CLdRDL0s1W","check":"76e874aef6179a147e4d978cd459e2197bceab681d983cd588e6d8242c98026c"},
+      {"hidden":"==QX1wSXwwSNts1W","check":"c84b57b008b37a94e0213d2488b86e7cc6b130c4915873ff4e8dea7b27930f61"}
     ]
   },
   {
@@ -231,7 +247,8 @@
       {"args":[[8,5]],"expected":[5,8]},
       {"args":[[4]],"expected":[4]},
       {"hidden":"==QXdt1W","check":"d9ddaf973bb7b1f94316b8481ea88e2adb9031ac93d498ae4453171565dbf60f"},
-      {"hidden":"=0VXxwyNscDL5s1W","check":"7df130d5fc511ef18f885be85895d52f254ccd3b4138f6af0203d38aeb9dd3c3"}
+      {"hidden":"=0VXxwyNscDL5s1W","check":"7df130d5fc511ef18f885be85895d52f254ccd3b4138f6af0203d38aeb9dd3c3"},
+      {"hidden":"d1lNsUDL0wyMsIDLxs1W","check":"cabec60c8a214b60f74b9105a1b6b9c7641dbba5382ea18e972f3ec0e40cb36c"}
     ]
   },
   {
@@ -247,7 +264,9 @@
       {"args":[["Ana","Leo"]],"expected":"Ana, Leo"},
       {"args":[["Sam"]],"expected":"Sam"},
       {"args":[["Kai","Mia","Zoe"]],"expected":"Kai, Mia, Zoe"},
-      {"hidden":"==QXdJCRiwiIDJCLiIkIsISQis1W","check":"073711c07aa9ea388b9e046608917e96fbb27452e783209db95cf9e222bf8a8b"}
+      {"hidden":"==QXdJCRiwiIDJCLiIkIsISQis1W","check":"073711c07aa9ea388b9e046608917e96fbb27452e783209db95cf9e222bf8a8b"},
+      {"hidden":"==QXdJCbBJCLiwWQis1W","check":"47d6bca46c46e9105ccf3ee0a65e0fa14879d3dc82ba6b0e3990b1e9a242821e"},
+      {"hidden":"==QXdJybCJCLi4mbBBSeyFWTis1W","check":"6ab68a4511cc250f09d67c97f4377e3214ff26597925f708a4423d590f39b163"}
     ]
   },
   {
@@ -264,7 +283,8 @@
       {"args":[["red","tan"]],"expected":"red"},
       {"args":[["hi"]],"expected":"hi"},
       {"hidden":"=0VXiQGZiwiIjN2YiwiIiJmIsISYis1W","check":"14688855e46172d70ff768ede5fa0bed40b19d92115dc996f770cdc0ae192d14"},
-      {"hidden":"d1lIoRnchVmIsICdl12bjJCLiIXY0NnIsIibv9Wbis1W","check":"94451402b111a37003505ede0da26b86572a04e0550fca1be96f176a0944f637"}
+      {"hidden":"d1lIoRnchVmIsICdl12bjJCLiIXY0NnIsIibv9Wbis1W","check":"94451402b111a37003505ede0da26b86572a04e0550fca1be96f176a0944f637"},
+      {"hidden":"==QXdJSZulGaz5WdzJCLiknbuV3ciwiIuV3cis1W","check":"1594d8a612efab5bc8dd7325bf35118cd92ee5d4545ded0ccc7df89e65a6eaee"}
     ]
   },
   {
@@ -299,7 +319,8 @@
       {"args":[[-2,-5]],"expected":[]},
       {"args":[[0,7]],"expected":[7]},
       {"hidden":"==QXdt1W","check":"0c538767db109ab6a8123f1c921663ddb89215db0a961bbf06cc167ef3350bef"},
-      {"hidden":"d11MsITLsIDLx0CLxs1W","check":"97da53ce1dd747d6e4c8eb8ec92ca70ec389ddd74f23d1a419fd8e01f72102e0"}
+      {"hidden":"d11MsITLsIDLx0CLxs1W","check":"97da53ce1dd747d6e4c8eb8ec92ca70ec389ddd74f23d1a419fd8e01f72102e0"},
+      {"hidden":"d1VNtwSNsADLws1W","check":"dbab9522c7f38dbf0c442e17460c7dd0066825239bb3dd125b69e594b4f488e0"}
     ]
   },
   {
@@ -316,7 +337,8 @@
       {"args":[[5]],"expected":[5]},
       {"args":[[10,-4,6]],"expected":[10,6,12]},
       {"hidden":"==QXdt1W","check":"e58c972b18ebac6dc35fd269875dd243fe7cc75057d7bb3a0baa2d2a09f40668"},
-      {"hidden":"=0VXywiMsIDLys1W","check":"ed2e96a8c030f13c30c4c2694226392f4fcc77e5a8f881fc1eec5670a8f333e5"}
+      {"hidden":"=0VXywiMsIDLys1W","check":"ed2e96a8c030f13c30c4c2694226392f4fcc77e5a8f881fc1eec5670a8f333e5"},
+      {"hidden":"d1VMtwSMtwSMts1W","check":"83666b2d5a7a0692e4fb5bd98336ffdcfb0e02d7c6ea8d2c11f52d11a55b8683"}
     ]
   },
   {
@@ -333,7 +355,8 @@
       {"args":[[4,5,6]],"expected":false},
       {"args":[[8,8]],"expected":true},
       {"hidden":"==QXdt1W","check":"307c86eb7642bc101b568a4d74344f60ec7bdab3e88fa84efe283189b0e61909"},
-      {"hidden":"==QXdJDL0wyMsIDLxs1W","check":"82af63fdff593f6bee319b65a189f33d6d498fd614397d13997da313fabc1e38"}
+      {"hidden":"==QXdJDL0wyMsIDLxs1W","check":"82af63fdff593f6bee319b65a189f33d6d498fd614397d13997da313fabc1e38"},
+      {"hidden":"=0VXxwSMts1W","check":"3485f597e8e1f9b6563c06ccd5295b82cea3012da1bb296a45bdff003c130287"}
     ]
   }
 ]

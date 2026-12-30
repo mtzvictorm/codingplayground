@@ -47,8 +47,7 @@ function writeLiteral(value) {
     return JSON.stringify(value);
   }
   if (Array.isArray(value)) {
-    const itemType = typeof value[0] === "string" ? "string" : "int";
-    return `new ${itemType}[] { ${value.map(writeLiteral).join(", ")} }`;
+    return `[${value.map(writeLiteral).join(", ")}]`; // C# works out the type, even for an empty array
   }
   return String(value);
 }

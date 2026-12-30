@@ -13,7 +13,8 @@
       {"args":[17],"expected":false},
       {"args":[18],"expected":true},
       {"hidden":"dVzW","check":"7fcf7fb18f273164b920220df684317687f2937f03362ba5b90f03798af475cb"},
-      {"hidden":"==QX5kzW","check":"caba366a886ec0018d67f3ec89e7e05a2876ea82a120e1f94c0352181e7e8c68"}
+      {"hidden":"==QX5kzW","check":"caba366a886ec0018d67f3ec89e7e05a2876ea82a120e1f94c0352181e7e8c68"},
+      {"hidden":"dBzW","check":"fb6119be37538562eec9a53e348fde769d65884d6591ca1bb11e8534b0c6c3bf"}
     ]
   },
   {
@@ -30,7 +31,8 @@
       {"args":[7],"expected":false},
       {"args":[0],"expected":true},
       {"hidden":"==QXy0yW","check":"a53e4ca7c8ddacca3d3ae8bc038c87487ab0d44186039dc0760b3351aa0c32a5"},
-      {"hidden":"=0VMwEzW","check":"9f39c90a77d4456f92fb23681e87362b102b5fc4a4c1a77016fe52c275841722"}
+      {"hidden":"=0VMwEzW","check":"9f39c90a77d4456f92fb23681e87362b102b5fc4a4c1a77016fe52c275841722"},
+      {"hidden":"==QX30yW","check":"7601756314c70a92487415fb52d6e4ac4cca2110ff6468907ff6913e8cf449a3"}
     ]
   },
   {
@@ -47,7 +49,8 @@
       {"args":[40],"expected":"Fail"},
       {"args":[60],"expected":"Pass"},
       {"hidden":"==QX5UzW","check":"76d07ad771f929494a92b878bf190f94f517bee72714ba0ed5dd3e9c36063d20"},
-      {"hidden":"=0FMwEzW","check":"7491c5500fbba949b207e0a8c08f6470750c24e60b4a6a6d307b2f16b407361a"}
+      {"hidden":"=0FMwEzW","check":"7491c5500fbba949b207e0a8c08f6470750c24e60b4a6a6d307b2f16b407361a"},
+      {"hidden":"dBzW","check":"8ca0e6a4db4882126ddc3061205f4e5d8ebeb41d0828f816cc41658ca7048fbf"}
     ]
   },
   {
@@ -64,7 +67,8 @@
       {"args":[10,40],"expected":10},
       {"args":[15,15],"expected":15},
       {"hidden":"=0VOsAzW","check":"aa5d50fc3e920d43fbd81e6365476799874145cc8bcfb5c3b82807b6d7296668"},
-      {"hidden":"dBDMxwSMwEzW","check":"f0c2f54f61dedc790b19112fd3f9ed474c0b3468dc4ff55bd1153372e464a7ff"}
+      {"hidden":"dBDMxwSMwEzW","check":"f0c2f54f61dedc790b19112fd3f9ed474c0b3468dc4ff55bd1153372e464a7ff"},
+      {"hidden":"=0FMwEDL5kzW","check":"bcd679951babbd4756c454091f04aa9626f7e51a80ddb575a6704674ee6e8bfe"}
     ]
   },
   {
@@ -99,7 +103,8 @@
       {"args":[-3],"expected":"negative"},
       {"args":[0],"expected":"zero"},
       {"hidden":"dFzW","check":"0c7566d9aa18fe614a38ece5d765e64e5510f882fc7a5d9aa1528d9eca69bbe0"},
-      {"hidden":"dBDMx0yW","check":"7baa1dad4f344e457dfa20693e30be1578993ffd1b6d64e7d265a2f2f9ea0d4e"}
+      {"hidden":"dBDMx0yW","check":"7baa1dad4f344e457dfa20693e30be1578993ffd1b6d64e7d265a2f2f9ea0d4e"},
+      {"hidden":"==QXx0yW","check":"c3bd9caa698040f659749f5b9e4c2e60d73a6ab6e164ee1e4fec7daac9d053f4"}
     ]
   },
   {
@@ -173,7 +178,8 @@
       {"args":[20,true],"expected":0},
       {"args":[50,false],"expected":0},
       {"hidden":"==QXlNHbhZGL5QzW","check":"bec5657370ede2b57f6f9f29e40448d7909bd26cc525f0c9feda3e84ba97d922"},
-      {"hidden":"dVWdyRHLwgzW","check":"5413d8623782745c7fdfaa507a7926de2daeb0def4a2ca69ff883ce24cd04679"}
+      {"hidden":"dVWdyRHLwgzW","check":"5413d8623782745c7fdfaa507a7926de2daeb0def4a2ca69ff883ce24cd04679"},
+      {"hidden":"dV2csFmZsAzW","check":"fcd88260026a106058216e5d7fba74ddd31ac083c0eb184e0dbf70e8defdf040"}
     ]
   },
   {
@@ -227,7 +233,8 @@
       {"args":[12,4,7],"expected":12},
       {"args":[1,2,3],"expected":3},
       {"hidden":"==QXywiNsYzW","check":"2731629b7ac7fa77d930770c444239f3ebdb4579fdd9e02692566d9ee3f1fc69"},
-      {"hidden":"==QX50CLy0CL10yW","check":"88df47e21feedd1b9a0d6cf8752f91fcd5059bf5b327e579a1f2a895a39d44ba"}
+      {"hidden":"==QX50CLy0CL10yW","check":"88df47e21feedd1b9a0d6cf8752f91fcd5059bf5b327e579a1f2a895a39d44ba"},
+      {"hidden":"==QX4wCOsIzW","check":"cee947bbade70715cece3fa8886a36bd4928f29e14e0c1bf7e3070b78293d315"}
     ]
   },
   {
@@ -244,7 +251,8 @@
       {"args":["Saturday",false],"expected":"10:00"},
       {"args":["Tuesday",true],"expected":"10:00"},
       {"hidden":"==QXlNHbhZGLikXYk5WdTJyW","check":"dbceb2de00d17124cf7f5c87d42cabbca5b26c310632a659fb637961bb9836dd"},
-      {"hidden":"==QXlNHbhZGLikXYklmcGJyW","check":"aa32e66bd927207208184a09efde2c0c9616edf271d53e109c256c7112c6ccef"}
+      {"hidden":"==QXlNHbhZGLikXYklmcGJyW","check":"aa32e66bd927207208184a09efde2c0c9616edf271d53e109c256c7112c6ccef"},
+      {"hidden":"=0VZ1JHdsISehRmc1RXYTJyW","check":"bbdae88b7ca16659bd1ffe048db51d156cd86156764cb6944e0345f2e7d565e7"}
     ]
   },
   {
