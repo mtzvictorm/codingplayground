@@ -29,6 +29,7 @@ else
     try
     {
         await DatabaseSetup.RunNewMigrations(database);
+        await ChallengeList.Update(database);
     }
     catch (NpgsqlException error)
     {

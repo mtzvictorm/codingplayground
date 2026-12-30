@@ -7,8 +7,9 @@
   <ItemGroup>
     <PackageReference Include="Npgsql" Version="10.0.4" />
   </ItemGroup>
-  <!-- The server reads its SQL files while it runs, so they go next to the program. -->
+  <!-- The server reads its SQL files and the website's challenges while it runs, so they go next to the program. -->
   <ItemGroup>
     <None Include="Database/**/*.sql" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../public/challenges/*.json" LinkBase="Challenges" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

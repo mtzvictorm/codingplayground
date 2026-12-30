@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { createFingerprint, scramble, unscramble } from "./hiddenTests.js";
 import { categories } from "./challenges.js";
+import publishedChallengeIds from "./publishedChallengeIds.json";
 import { getArgs } from "./studentProgram.js";
 
 const VISIBLE_TEST_COUNT = 3;
@@ -17,6 +18,18 @@ const allChallenges = challengesByCategory.flatMap(({ challenges }) => challenge
 test("every challenge has its own id", () => {
   const uniqueIds = new Set(allChallenges.map((challenge) => challenge.id));
   expect(uniqueIds.size).toBe(allChallenges.length);
+});
+
+test("no published challenge id changes or disappears", () => {
+  // Saved progress uses these ids. Add a new challenge's id to "published" in publishedChallengeIds.json.
+  // If you take a challenge off the site on purpose, move its id to "removed".
+  const currentIds = allChallenges.map((challenge) => challenge.id);
+  expect(currentIds.toSorted()).toEqual(publishedChallengeIds.published.toSorted());
+});
+
+test("the id of a removed challenge is never used again", () => {
+  const reusedIds = allChallenges.filter((challenge) => publishedChallengeIds.removed.includes(challenge.id));
+  expect(reusedIds).toEqual([]);
 });
 
 test.each(challengesByCategory)("$id goes from easy to hard", ({ id, challenges }) => {
