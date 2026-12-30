@@ -3,17 +3,17 @@
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { categories } from "../src/services/problems.js";
+import { categories } from "../src/services/challenges.js";
 import { levels } from "../src/services/progress.js";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "playwright");
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const challenges = categories.flatMap(({ id }) => readJson(`../solutions/${id}.json`)), almost = readJson("../solutions/almost-right.json");
 const url = process.env.URL ?? "http://localhost:8080", shots = process.env.SHOTS;
-const browser = await chromium.launch(), problems = [];
+const browser = await chromium.launch(), pageErrors = [];
 
 async function open(solved = []) {
   const page = await (await browser.newContext({ viewport: { width: 1200, height: 860 } })).newPage();
-  page.on("pageerror", (e) => problems.push(e.message));
+  page.on("pageerror", (e) => pageErrors.push(e.message));
   await page.goto(url);
   if (solved.length) {
     await page.evaluate((s) => localStorage.setItem("coding-playground", JSON.stringify({ solved: s, code: {} })), solved);
@@ -36,10 +36,10 @@ async function open(solved = []) {
   return { page, ready, visit, type, run, solve, level: () => page.innerText("#level:has(.badge)"), shot: (n, o) => shots && page.screenshot({ path: `${shots}/${n}.png`, ...o }) };
 }
 
-// The published problems match the full ones, apart from the answers.
+// The published challenges match the full ones, apart from the answers.
 for (const { id } of categories) {
   const details = ({ solution, tests, ...rest }) => ({ ...rest, testCount: tests.length });
-  assert.deepEqual(readJson(`../public/problems/${id}.json`).map(details), readJson(`../solutions/${id}.json`).map(details));
+  assert.deepEqual(readJson(`../public/challenges/${id}.json`).map(details), readJson(`../solutions/${id}.json`).map(details));
   assert.equal(challenges.filter((c) => c.category === id).length, 20, id);
 }
 
@@ -135,10 +135,10 @@ async function studentFixes() {
   assert.equal(await page.evaluate(() => document.activeElement.id), "run");
 }
 
-// Without the problem files, students see what to do instead of an empty page.
+// Without the challenge files, students see what to do instead of an empty page.
 async function loadError() {
   const page = await (await browser.newContext()).newPage();
-  await page.route("**/problems/loops.json*", (r) => r.fulfill({ status: 404, body: "Not found" }));
+  await page.route("**/challenges/loops.json*", (r) => r.fulfill({ status: 404, body: "Not found" }));
   await page.goto(url);
   assert.match(await page.innerText("[role=alert]"), /couldn't load.*refresh the page/);
 }
@@ -170,6 +170,6 @@ async function updates() {
 
 const jobs = [levelUps, pages, updates, studentFixes, loadError, ...categories.map(everyChallenge)];
 await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); })); // four tabs at a time
-assert.deepEqual(problems, []);
+assert.deepEqual(pageErrors, []);
 await browser.close();
 console.log("All checks passed:", challenges.length, "challenges");

@@ -19,10 +19,9 @@ A practice site with 100 beginner C# challenges. Code compiles, runs and is chec
 - Parts of a page, such as the editor and the results table: `src/components/`
 - Running and checking a student's code: start with `src/services/runTests.js`. C# itself runs in `src/workers/csharpWorker.js`.
 - Colors and layout: `src/styles/main.css`
-- Problems: edit the files in `solutions/`, then run `npm run problems`. That writes `public/problems/` without the answers, so don't edit those by hand.
-  - Each problem has a `difficulty` from 1 (easiest) to 3, and each category goes from easy to hard.
+- Challenges: edit the files in `solutions/`, then run `npm run challenges`. That writes `public/challenges/` without the answers, so don't edit those by hand.
+  - Each challenge has a `difficulty` from 1 (easiest) to 3, and each category goes from easy to hard.
   - The `solutions` folder holds the readable answers. It is never committed, so keep your own copy.
-  - The code says "problem", and the site says "challenge" to students. They mean the same thing.
 - Level rules: `src/services/progress.js`
 - Logo: replace the files in `public/logo/`, keeping the same names.
 - C# compiler: `runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`.

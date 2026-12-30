@@ -11,7 +11,7 @@ const EXCEPTION_EXPLANATIONS = {
 };
 
 /** Turns the compiler's errors into messages with line numbers from the student's editor. */
-export function explainCompileErrors(errors, problem, studentCode, studentCodeStart) {
+export function explainCompileErrors(errors, challenge, studentCode, studentCodeStart) {
   const studentErrors = errors
     .map((error) => ({ position: error.start - studentCodeStart, message: error.message }))
     .filter(({ position }) => position >= 0 && position < studentCode.trimEnd().length)
@@ -20,7 +20,7 @@ export function explainCompileErrors(errors, problem, studentCode, studentCodeSt
   if (studentErrors.length > 0) {
     return removeRepeats(studentErrors);
   }
-  return [explainOutsideError(errors, problem)];
+  return [explainOutsideError(errors, challenge)];
 }
 
 /** Explains an exception, such as "DivideByZeroException: Attempted to divide by zero." */
@@ -31,10 +31,10 @@ export function explainException(originalMessage) {
 }
 
 // The error is in the code we add around the student's method, so a line number wouldn't help.
-function explainOutsideError(errors, problem) {
+function explainOutsideError(errors, challenge) {
   const missingMethod = errors.find((error) => error.id === MISSING_METHOD);
   if (missingMethod) {
-    const message = `We couldn't find a method called ${problem.methodName}. Check its name, including capital letters.`;
+    const message = `We couldn't find a method called ${challenge.methodName}. Check its name, including capital letters.`;
     return { line: null, message, original: missingMethod.message };
   }
 

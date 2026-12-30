@@ -8,7 +8,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:browser": "node test/browser-check.js",
-    "problems": "node scripts/publishProblems.mjs",
+    "challenges": "node scripts/publishChallenges.mjs",
     "build:csharp": "dotnet publish runner -c Release -o build/csharp && node -e \"const f=require('fs');f.rmSync('public/csharp/runtime',{recursive:true,force:true});f.cpSync('build/csharp/wwwroot/_framework','public/csharp/runtime',{recursive:true})\""
   },
   "devDependencies": {

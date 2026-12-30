@@ -1,6 +1,6 @@
 import { createElement } from "./createElement.js";
 import { startRouter } from "./router.js";
-import { loadProblems } from "./services/problems.js";
+import { loadChallenges } from "./services/challenges.js";
 
 const LOAD_ERROR = "The challenges couldn't load. Check your internet connection, then refresh the page.";
 
@@ -8,7 +8,7 @@ startApp();
 
 async function startApp() {
   try {
-    await loadProblems();
+    await loadChallenges();
   } catch (error) {
     console.error(error);
     showLoadError();

@@ -1,12 +1,12 @@
 import { expect, test } from "vitest";
 import { explainCompileErrors, explainException } from "./errorMessages.js";
 
-const problem = { methodName: "DogYears" };
+const challenge = { methodName: "DogYears" };
 const studentCode = "line one\nline two\nline three";
 const studentCodeStart = 100;
 
 function explain(errors) {
-  return explainCompileErrors(errors, problem, studentCode, studentCodeStart);
+  return explainCompileErrors(errors, challenge, studentCode, studentCodeStart);
 }
 
 test("an error in the student's code gets the line number from the editor", () => {

@@ -3,16 +3,16 @@ import { updateHeaderLevel } from "../components/headerLevel.js";
 import { createLevelSteps } from "../components/levelSteps.js";
 import { createResetProgress } from "../components/resetProgress.js";
 import { createElement } from "../createElement.js";
-import { categories, getProblems } from "../services/problems.js";
+import { categories, getChallenges } from "../services/challenges.js";
 import { countSolved, getNextLevel } from "../services/progress.js";
 
 /** Shows the student's level and every challenge, grouped by category. */
 export function showHomePage(container) {
-  const problems = getProblems();
-  const totalSolved = countSolved(problems);
+  const challenges = getChallenges();
+  const totalSolved = countSolved(challenges);
 
   const progressBar = createElement("progress", {
-    max: problems.length,
+    max: challenges.length,
     value: totalSolved,
     ariaLabel: "Challenges solved",
   });
@@ -40,7 +40,7 @@ function describeNextLevel(totalSolved) {
     return "You reached Diamond. You solved every challenge!";
   }
 
-  const problemsLeft = next.needed - totalSolved;
-  const noun = problemsLeft === 1 ? "challenge" : "challenges";
-  return `Solve ${problemsLeft} more ${noun} to reach ${next.name}.`;
+  const challengesLeft = next.needed - totalSolved;
+  const noun = challengesLeft === 1 ? "challenge" : "challenges";
+  return `Solve ${challengesLeft} more ${noun} to reach ${next.name}.`;
 }

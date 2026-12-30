@@ -5,11 +5,11 @@ import { buildProgram } from "./studentProgram.js";
 const markers = { start: "START", value: "VALUE", error: "ERROR" };
 
 test("the program calls the student's method with every test's input", () => {
-  const problem = {
+  const challenge = {
     methodName: "Repeat",
     tests: [{ args: ["say \"hi\"", 2] }, { args: [[1, 2], true] }, { hidden: scramble([["a"], -1.5]) }],
   };
-  const { source } = buildProgram(problem, "", markers);
+  const { source } = buildProgram(challenge, "", markers);
 
   expect(source).toContain('Solution.Repeat("say \\"hi\\"", 2)');
   expect(source).toContain("Solution.Repeat(new int[] { 1, 2 }, true)");

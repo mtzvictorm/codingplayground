@@ -1,5 +1,5 @@
 import { createElement } from "../createElement.js";
-import { getProblems } from "../services/problems.js";
+import { getChallenges } from "../services/challenges.js";
 import { isSolved } from "../services/progress.js";
 import { createLevelBadge } from "./levelBadge.js";
 import { createResultsTable } from "./resultsTable.js";
@@ -13,12 +13,12 @@ const HIDDEN_TEST_ADVICE =
   "The examples work, but a hidden test doesn't. Reread the description and think about unusual inputs, such as 0 or an empty list.";
 
 /** Shows what happened after the student pressed Run. */
-export function showResults(container, { result, problem, newLevel }) {
+export function showResults(container, { result, challenge, newLevel }) {
   container.dataset.status = result.status;
-  container.replaceChildren(...createResults(result, problem, newLevel));
+  container.replaceChildren(...createResults(result, challenge, newLevel));
 }
 
-function createResults(result, problem, newLevel) {
+function createResults(result, challenge, newLevel) {
   const stoppedMessage = STOPPED_MESSAGES[result.status];
   if (stoppedMessage) {
     return [createSummary(stoppedMessage, false)];
@@ -27,25 +27,25 @@ function createResults(result, problem, newLevel) {
     return [createSummary("C# couldn't understand your code yet.", false), createErrorList(result.errors)];
   }
   if (result.status === "passed") {
-    return createPassedResults(result, problem, newLevel);
+    return createPassedResults(result, challenge, newLevel);
   }
-  return createFailedResults(result, problem);
+  return createFailedResults(result, challenge);
 }
 
-function createPassedResults({ tests }, problem, newLevel) {
+function createPassedResults({ tests }, challenge, newLevel) {
   const parts = [createSummary(`All ${tests.length} tests passed!`, true)];
   if (newLevel) {
     parts.push(createElement("p", { className: "levelup" }, "You reached ", createLevelBadge(newLevel)));
   }
-  parts.push(createNextLink(problem), createResultsTable(tests, problem));
+  parts.push(createNextLink(challenge), createResultsTable(tests, challenge));
   return parts;
 }
 
-function createFailedResults({ tests }, problem) {
+function createFailedResults({ tests }, challenge) {
   const passedCount = tests.filter((test) => test.passed).length;
   const parts = [
     createSummary(`${passedCount} of ${tests.length} tests passed`, false),
-    createResultsTable(tests, problem),
+    createResultsTable(tests, challenge),
   ];
 
   const onlyHiddenTestsFailed = tests.every((test) => test.passed || test.hidden);
@@ -71,8 +71,8 @@ function describeError(error) {
   return `${error.message} C# says: ${error.original}`;
 }
 
-function createNextLink(problem) {
-  const next = findNextUnsolved(problem);
+function createNextLink(challenge) {
+  const next = findNextUnsolved(challenge);
   const link = next
     ? createElement("a", { href: `#/challenge/${next.id}`, className: "next", textContent: `Next: ${next.title} →` })
     : createElement("a", { href: "#/", textContent: "You solved every challenge! See your levels" });
@@ -81,10 +81,10 @@ function createNextLink(problem) {
 }
 
 // Looks after this challenge first, then goes back to the start of the list.
-function findNextUnsolved(problem) {
-  const problems = getProblems();
-  const position = problems.indexOf(problem);
-  const laterProblems = problems.slice(position + 1);
-  const earlierProblems = problems.slice(0, position);
-  return [...laterProblems, ...earlierProblems].find(({ id }) => !isSolved(id));
+function findNextUnsolved(challenge) {
+  const challenges = getChallenges();
+  const position = challenges.indexOf(challenge);
+  const laterChallenges = challenges.slice(position + 1);
+  const earlierChallenges = challenges.slice(0, position);
+  return [...laterChallenges, ...earlierChallenges].find(({ id }) => !isSolved(id));
 }
