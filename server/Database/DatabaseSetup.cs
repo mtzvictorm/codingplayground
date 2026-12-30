@@ -3,7 +3,7 @@ using Npgsql;
 /// <summary>Prepares the database when the server starts.</summary>
 static class DatabaseSetup
 {
-    static readonly string SqlFolder = Path.Combine(AppContext.BaseDirectory, "Database");
+    static readonly string MigrationsFolder = Path.Combine(AppContext.BaseDirectory, "Database", "migrations");
 
     /// <summary>
     /// Runs the migrations that haven't run yet, in order. A migration is a numbered SQL file that changes the tables.
@@ -13,7 +13,7 @@ static class DatabaseSetup
         await RunSql(database, "CREATE TABLE IF NOT EXISTS schema_migrations (version integer PRIMARY KEY)");
         var finishedVersions = await GetFinishedVersions(database);
 
-        var migrationFiles = Directory.GetFiles(Path.Combine(SqlFolder, "migrations"), "*.sql");
+        var migrationFiles = Directory.GetFiles(MigrationsFolder, "*.sql");
         foreach (var file in migrationFiles.OrderBy(GetVersion))
         {
             if (!finishedVersions.Contains(GetVersion(file)))
@@ -22,13 +22,6 @@ static class DatabaseSetup
                 Console.WriteLine($"Database updated: {Path.GetFileName(file)}");
             }
         }
-    }
-
-    /// <summary>Adds two made-up classes, replacing the ones from last time.</summary>
-    public static async Task AddMadeUpClasses(NpgsqlDataSource database)
-    {
-        var sql = await File.ReadAllTextAsync(Path.Combine(SqlFolder, "made-up-classes.sql"));
-        await RunSql(database, sql);
     }
 
     // A transaction means everything works or nothing changes, so a failed migration can't leave half a table behind.
