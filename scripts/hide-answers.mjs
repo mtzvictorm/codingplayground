@@ -3,13 +3,13 @@
 // expected answer is replaced by a one-way fingerprint.
 import { writeFileSync } from "node:fs";
 import { challenges } from "../private/challenges.js";
-import { fingerprint, scramble } from "../src/hidden.js";
+import { createFingerprint, scramble } from "../src/services/hiddenTests.js";
 
 const out = [];
 for (const c of challenges) {
   const tests = [];
   for (const [i, t] of c.tests.entries()) {
-    tests.push(i < 3 ? t : { hidden: scramble(t.args), check: await fingerprint(c.id, t.args, t.expected) });
+    tests.push(i < 3 ? t : { hidden: scramble(t.args), check: await createFingerprint(c.id, t.args, t.expected) });
   }
   out.push({ ...c, tests });
 }

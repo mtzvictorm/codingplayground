@@ -1,6 +1,6 @@
 import { challenges } from "../challenges.js";
 import { createElement } from "../createElement.js";
-import { isSolved } from "../progress.js";
+import { isSolved } from "../services/progress.js";
 import { createLevelBadge } from "./levelBadge.js";
 import { createResultsTable } from "./resultsTable.js";
 

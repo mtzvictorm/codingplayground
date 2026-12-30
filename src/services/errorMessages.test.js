@@ -1,0 +1,39 @@
+import { expect, test } from "vitest";
+import { explainCompileErrors, explainException } from "./errorMessages.js";
+
+const challenge = { method: "DogYears" };
+const studentCode = "line one\nline two\nline three";
+const studentCodeStart = 100;
+
+function explain(errors) {
+  return explainCompileErrors(errors, challenge, studentCode, studentCodeStart);
+}
+
+test("an error in the student's code gets the line number from the editor", () => {
+  const error = { id: "CS1002", message: "; expected", start: studentCodeStart + studentCode.indexOf("two") };
+  expect(explain([error])).toEqual([{ line: 2, message: "; expected" }]);
+});
+
+test("the same error on the same line appears once", () => {
+  const error = { id: "CS1002", message: "; expected", start: studentCodeStart };
+  expect(explain([error, error])).toHaveLength(1);
+});
+
+test.each([
+  ["CS0117", /couldn't find a method called DogYears/],
+  ["CS1513", /every { has a matching }/],
+  ["CS0000", /first line of the method/],
+])("error %s outside the student's code gets advice and keeps the original message", (id, advice) => {
+  const [explained] = explain([{ id, message: "original message", start: 0 }]);
+
+  expect(explained.message).toMatch(advice);
+  expect(explained.original).toBe("original message");
+});
+
+test("a known exception gets an explanation, and any other keeps its own message", () => {
+  const known = "DivideByZeroException: Attempted to divide by zero.";
+  const unknown = "FormatException: Wrong format.";
+
+  expect(explainException(known)).toBe(`Your code divided by zero. C# says: ${known}`);
+  expect(explainException(unknown)).toBe(unknown);
+});

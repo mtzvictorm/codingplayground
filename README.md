@@ -17,11 +17,12 @@ A practice site with 100 beginner C# challenges. Code compiles, runs and is chec
 ## Change it
 - Pages: `src/pages/`, one file per page. `src/router.js` picks the page for each address, and the text for parents and teachers is in `index.html`.
 - Parts of a page, such as the editor and the results table: `src/components/`
+- Running and checking a student's code: start with `src/services/runTests.js`. C# itself runs in `src/workers/csharpWorker.js`.
 - Colors and layout: `src/styles/main.css`
 - Challenges: add to `private/more.js`, then run `npm run challenges`. The `private` folder holds the readable answers and is never committed, so keep your own copy.
-- Level rules: `src/progress.js`
+- Level rules: `src/services/progress.js`
 - Logo: replace the files in `public/logo/`, keeping the same names.
-- C# compiler: `csharp-runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`.
+- C# compiler: `runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`.
 
 Don't edit `docs` by hand, because each build replaces it. Files in `public` are copied there as they are.
 

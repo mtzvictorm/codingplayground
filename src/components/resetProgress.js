@@ -1,5 +1,5 @@
 import { createElement } from "../createElement.js";
-import { resetProgress } from "../progress.js";
+import { eraseProgress } from "../services/progress.js";
 
 /** Creates the "Erase my progress" button, which asks the student to confirm first. */
 export function createResetProgress(onErased) {
@@ -14,7 +14,7 @@ export function createResetProgress(onErased) {
 
   function showConfirmation() {
     const confirmButton = createLinkButton("Yes, erase it", () => {
-      resetProgress();
+      eraseProgress();
       onErased();
     });
     confirmButton.classList.add("bad");
