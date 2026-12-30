@@ -1,7 +1,7 @@
 // Levels, plus progress saved in this browser only. No accounts and nothing sent anywhere.
 export const levels = [
-  { name: "Bronze", needed: 3 }, { name: "Silver", needed: 6 }, { name: "Gold", needed: 9 },
-  { name: "Platinum", needed: 12 }, { name: "Diamond", needed: 15 },
+  { name: "Bronze", needed: 5 }, { name: "Silver", needed: 20 }, { name: "Gold", needed: 40 },
+  { name: "Platinum", needed: 70 }, { name: "Diamond", needed: 100 },
 ];
 export const levelFor = (count) => levels.findLast((l) => count >= l.needed) ?? null;
 export const nextLevel = (count) => levels.find((l) => count < l.needed) ?? null;

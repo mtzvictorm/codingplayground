@@ -34,7 +34,7 @@ function fail(kind, message) {
 
 const lit = (v) =>
   typeof v === "string" ? JSON.stringify(v) :
-  Array.isArray(v) ? `new int[] { ${v.map(lit).join(", ")} }` : String(v);
+  Array.isArray(v) ? `new ${typeof v[0] === "string" ? "string" : "int"}[] { ${v.map(lit).join(", ")} }` : String(v);
 
 // Writes a returned value as JSON so the page can compare it with the expected answer.
 const HARNESS = `static class Harness {
@@ -46,6 +46,8 @@ const HARNESS = `static class Harness {
       foreach (char c in v.ToString()) sb.Append(c == '"' || c == '\\\\' || c < 32 || c > 126 ? "\\\\u" + ((int)c).ToString("x4") : c.ToString());
       return sb.Append('"').ToString();
     }
+    if (v is double d) // round away tiny decimal errors, so 98.60000000000001 counts as 98.6
+      return double.IsFinite(d) ? Math.Round(d, 6).ToString(System.Globalization.CultureInfo.InvariantCulture) : Json(d.ToString());
     if (v is System.Collections.IEnumerable items) {
       var parts = new List<string>();
       foreach (var x in items) parts.Add(Json(x));
