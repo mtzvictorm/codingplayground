@@ -6,6 +6,7 @@ import { csharp } from "@codemirror/legacy-modes/mode/clike";
 import { challenges } from "./challenges.js";
 import { start, onStatus, runChallenge } from "./csharp.js";
 import * as progress from "./progress.js";
+import { checkForUpdate } from "./update.js";
 
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -166,6 +167,10 @@ function showResults(out, r, call, challenge, newLevel) {
     out.append(el("p", { textContent: "The examples work, but a hidden test doesn't. Reread the description and think about unusual inputs, such as 0 or an empty list." }));
 }
 
-addEventListener("hashchange", route);
+// Look for a new version on the challenge list only, where a refresh can't interrupt anyone's code.
+const onList = () => !view && location.hash !== "#/about" && !busy && progress.isSaved();
+addEventListener("hashchange", () => { route(); checkForUpdate(onList); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkForUpdate(onList); });
 route();
 start();
+checkForUpdate(onList);
