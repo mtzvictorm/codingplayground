@@ -9,6 +9,7 @@ const runProgram = promisify(execFile);
 export const testDatabaseArguments = [
   "--environment", "Development",
   "--ConnectionStrings:ClassDatabase", `Host=localhost;Database=${TEST_DATABASE};Username=classserver`,
+  "--StudentCodeKey", "a-secret-that-only-the-tests-use-123",
 ];
 
 /** Runs SQL and returns the answer as text. Throws PostgreSQL's error message if the SQL is refused. */

@@ -12,7 +12,8 @@ CROSS JOIN (VALUES ('Period 3'), ('Period 5')) AS new_classes (class_name)
 WHERE google_subject = 'made-up-teacher';
 
 -- generate_series(1, 30) counts from 1 to 30, which makes 30 seats per class.
--- These hashes only fill the column. No student code matches them.
+-- These hashes only fill the column. No student code matches them,
+-- but MadeUpClasses.cs then gives two seats a code you can use.
 INSERT INTO seats (class_id, seat_number, code_hash)
 SELECT class_id, seat_number, sha256(convert_to('made-up ' || class_id || '-' || seat_number, 'UTF8'))
 FROM classes

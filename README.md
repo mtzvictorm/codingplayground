@@ -47,6 +47,10 @@ Only the class server needs this. It keeps its data in [PostgreSQL](https://www.
    ```powershell
    psql -h localhost -U classserver -d class_server -c "SELECT * FROM classes"
    ```
+7. **Ask the server for a made-up student's progress.** Leave `npm run server` running, and in a second PowerShell window run:
+   ```powershell
+   (Invoke-RestMethod http://localhost:5080/progress -Headers @{ "Student-Code" = "PRACTICE-2" }).progress
+   ```
 
 ## Change it
 - Pages: `src/pages/`, one file per page. `src/router.js` picks the page for each address, and the text for parents and teachers is in `index.html`.
@@ -62,6 +66,7 @@ Only the class server needs this. It keeps its data in [PostgreSQL](https://www.
 - C# compiler: `runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`. It writes `public/csharp/`.
 - Class server: `server/`. This needs the .NET 10 SDK. It is the start of an optional class dashboard, and the website doesn't use it yet.
   - The tables are in `server/Database/migrations/`. To change them, add a new numbered file, because each file runs only once.
+  - `server/Progress/` checks student codes and answers the browser. The SQL for it is in `server/Database/`.
   - It copies the challenge ids from `public/challenges/` into the database each time it starts.
 
 Don't edit `docs` by hand, because each build replaces it. Files in `public` are copied there as they are.
