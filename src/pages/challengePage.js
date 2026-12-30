@@ -1,11 +1,11 @@
-import { challenges } from "../challenges.js";
+import { openCategory } from "../components/categorySection.js";
 import { createCodeEditor } from "../components/codeEditor.js";
 import { formatCall, formatValue } from "../components/formatCall.js";
 import { updateHeaderLevel } from "../components/headerLevel.js";
 import { showResults } from "../components/results.js";
-import { openTopic } from "../components/topicSection.js";
 import { createElement } from "../createElement.js";
 import { loadCsharp, watchCsharpStatus } from "../services/csharpRunner.js";
+import { getCategoryName, getChallenges } from "../services/challenges.js";
 import { countSolved, getLevel, getSavedCode, markSolved, saveCode } from "../services/progress.js";
 import { runTests } from "../services/runTests.js";
 
@@ -28,12 +28,12 @@ export function isCodeRunning() {
 
 /** Shows one challenge with its editor. Returns a function that closes the page. */
 export function showChallengePage(container, challenge) {
-  openTopic(challenge.topic); // so the student comes back to the same category
+  openCategory(challenge.category); // so the student comes back to the same category
   loadCsharp(); // only here, so the other pages stay light
 
   const editorBox = createElement("div", { id: "editor" });
   const editor = createCodeEditor(editorBox, {
-    code: getSavedCode(challenge.id) ?? challenge.starter,
+    code: getSavedCode(challenge.id) ?? challenge.starterCode,
     onChange: (code) => saveCode(challenge.id, code),
   });
 
@@ -55,7 +55,7 @@ export function showChallengePage(container, challenge) {
       showResults(results, { result, challenge, newLevel });
     }
   });
-  resetButton.addEventListener("click", () => editor.setCode(challenge.starter));
+  resetButton.addEventListener("click", () => editor.setCode(challenge.starterCode));
 
   container.replaceChildren(
     createElement("div", { className: "challenge" },
@@ -83,11 +83,11 @@ async function runAndSaveProgress(challenge, code) {
   const result = await runTests(challenge, code);
   isRunning = false;
 
-  const levelBefore = getLevel(countSolved(challenges));
+  const levelBefore = getLevel(countSolved(getChallenges()));
   if (result.status === "passed") {
     markSolved(challenge.id);
   }
-  const levelAfter = getLevel(countSolved(challenges));
+  const levelAfter = getLevel(countSolved(getChallenges()));
 
   updateHeaderLevel();
   refreshOpenPage?.();
@@ -101,7 +101,7 @@ function createInstructions(challenge) {
 
   return createElement("section", {},
     createElement("a", { href: "#/", textContent: "← All challenges" }),
-    createElement("div", { className: "mute topic", textContent: challenge.topic }),
+    createElement("div", { className: "mute category", textContent: getCategoryName(challenge.category) }),
     createElement("h1", { textContent: challenge.title }),
     createElement("p", { textContent: challenge.description }),
     createElement("h2", { textContent: "Examples" }),

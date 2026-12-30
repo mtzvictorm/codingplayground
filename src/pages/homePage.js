@@ -1,15 +1,14 @@
-import { challenges } from "../challenges.js";
+import { createCategorySection } from "../components/categorySection.js";
 import { updateHeaderLevel } from "../components/headerLevel.js";
 import { createLevelSteps } from "../components/levelSteps.js";
 import { createResetProgress } from "../components/resetProgress.js";
-import { createTopicSection } from "../components/topicSection.js";
 import { createElement } from "../createElement.js";
+import { categories, getChallenges } from "../services/challenges.js";
 import { countSolved, getNextLevel } from "../services/progress.js";
 
-const topics = [...new Set(challenges.map((challenge) => challenge.topic))];
-
-/** Shows the student's level and every challenge, grouped by topic. */
+/** Shows the student's level and every challenge, grouped by category. */
 export function showHomePage(container) {
+  const challenges = getChallenges();
   const totalSolved = countSolved(challenges);
 
   const progressBar = createElement("progress", {
@@ -29,7 +28,7 @@ export function showHomePage(container) {
       createElement("p", { textContent: describeNextLevel(totalSolved) }),
       progressBar,
       createLevelSteps(totalSolved),
-      ...topics.map(createTopicSection),
+      ...categories.map(createCategorySection),
       resetProgress,
     ),
   );

@@ -1,8 +1,8 @@
-import { challenges } from "./challenges.js";
 import { updateHeaderLevel } from "./components/headerLevel.js";
 import { showAboutPage } from "./pages/aboutPage.js";
-import { isCodeRunning, showChallengePage } from "./pages/challengePage.js";
 import { showHomePage } from "./pages/homePage.js";
+import { isCodeRunning, showChallengePage } from "./pages/challengePage.js";
+import { findChallenge } from "./services/challenges.js";
 import { isProgressSaved } from "./services/progress.js";
 import { checkForUpdate } from "./services/siteUpdate.js";
 
@@ -40,7 +40,7 @@ export function findPage(address) {
   }
 
   const challengeId = address.match(CHALLENGE_ADDRESS)?.[1];
-  const challenge = challenges.find(({ id }) => id === challengeId);
+  const challenge = findChallenge(challengeId);
   if (challenge) {
     return { name: "challenge", title: `${challenge.title} | ${SITE_NAME}`, challenge };
   }

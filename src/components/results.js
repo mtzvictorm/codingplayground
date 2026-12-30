@@ -1,5 +1,5 @@
-import { challenges } from "../challenges.js";
 import { createElement } from "../createElement.js";
+import { getChallenges } from "../services/challenges.js";
 import { isSolved } from "../services/progress.js";
 import { createLevelBadge } from "./levelBadge.js";
 import { createResultsTable } from "./resultsTable.js";
@@ -82,6 +82,7 @@ function createNextLink(challenge) {
 
 // Looks after this challenge first, then goes back to the start of the list.
 function findNextUnsolved(challenge) {
+  const challenges = getChallenges();
   const position = challenges.indexOf(challenge);
   const laterChallenges = challenges.slice(position + 1);
   const earlierChallenges = challenges.slice(0, position);

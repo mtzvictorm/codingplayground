@@ -11,5 +11,5 @@ export function formatValue(value) {
 
 /** Writes a test as a method call, such as DogYears(3). */
 export function formatCall(challenge, args) {
-  return `${challenge.method}(${args.map(formatValue).join(", ")})`;
+  return `${challenge.methodName}(${args.map(formatValue).join(", ")})`;
 }

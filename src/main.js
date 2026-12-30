@@ -1,3 +1,24 @@
+import { createElement } from "./createElement.js";
 import { startRouter } from "./router.js";
+import { loadChallenges } from "./services/challenges.js";
 
-startRouter();
+const LOAD_ERROR = "The challenges couldn't load. Check your internet connection, then refresh the page.";
+
+startApp();
+
+async function startApp() {
+  try {
+    await loadChallenges();
+  } catch (error) {
+    console.error(error);
+    showLoadError();
+    return;
+  }
+
+  startRouter();
+}
+
+function showLoadError() {
+  const message = createElement("p", { className: "home", role: "alert", textContent: LOAD_ERROR });
+  document.getElementById("app").replaceChildren(message);
+}

@@ -34,7 +34,7 @@ export function explainException(originalMessage) {
 function explainOutsideError(errors, challenge) {
   const missingMethod = errors.find((error) => error.id === MISSING_METHOD);
   if (missingMethod) {
-    const message = `We couldn't find a method called ${challenge.method}. Check its name, including capital letters.`;
+    const message = `We couldn't find a method called ${challenge.methodName}. Check its name, including capital letters.`;
     return { line: null, message, original: missingMethod.message };
   }
 

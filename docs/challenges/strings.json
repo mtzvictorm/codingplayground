@@ -1,0 +1,330 @@
+[
+  {
+    "id": "name-length",
+    "title": "Name length",
+    "category": "strings",
+    "difficulty": 1,
+    "description": "Return how many characters are in a name.",
+    "hint": "Every string has a Length.",
+    "methodName": "NameLength",
+    "starterCode": "public static int NameLength(string name)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "tests": [
+      {"args":["Maya"],"expected":4},
+      {"args":["Jo"],"expected":2},
+      {"args":["Ana Sofia"],"expected":9},
+      {"hidden":"==QXiIyW","check":"5d849ade39baaa9edca9cff2e23a7185312b84aeeb0e6683fac055732e7c0e42"},
+      {"hidden":"dJiclhGcvR3cpJHaDJyW","check":"3b690615a3d5b5db43573cb825856493a84852b2788e19c9e5b327cdd608ae44"}
+    ]
+  },
+  {
+    "id": "greeting",
+    "title": "Greeting",
+    "category": "strings",
+    "difficulty": 1,
+    "description": "Return a friendly greeting for the name you are given.",
+    "hint": "Join strings with +. Look closely at the comma, the space and the exclamation mark.",
+    "methodName": "Greeting",
+    "starterCode": "public static string Greeting(string name)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["Maya"],"expected":"Hello, Maya!"},
+      {"args":["Leo"],"expected":"Hello, Leo!"},
+      {"args":["Ana Sofia"],"expected":"Hello, Ana Sofia!"},
+      {"hidden":"=0lIYJyW","check":"1c0e647636bcd250133fa6e5574af1cf6b75f2db18523bcb627ed64ea6548ca0"}
+    ]
+  },
+  {
+    "id": "full-name",
+    "title": "Full name",
+    "category": "strings",
+    "difficulty": 1,
+    "description": "Join a first name and a last name with one space between them.",
+    "hint": "You can add \" \" between two strings.",
+    "methodName": "FullName",
+    "starterCode": "public static string FullName(string first, string last)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["Maya","Lopez"],"expected":"Maya Lopez"},
+      {"args":["Sam","Lee"],"expected":"Sam Lee"},
+      {"args":["Ada","Lovelace"],"expected":"Ada Lovelace"},
+      {"hidden":"=0lIpxkIsIybCJyW","check":"756604f826cb4af44fc3e62f3fa484d97385aa25cee3fc0650454ad3de358f9c"}
+    ]
+  },
+  {
+    "id": "whisper",
+    "title": "Whisper",
+    "category": "strings",
+    "difficulty": 1,
+    "description": "Return the message in lowercase letters.",
+    "hint": "Look for a method similar to ToUpper().",
+    "methodName": "Whisper",
+    "starterCode": "public static string Whisper(string message)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["HELLO"],"expected":"hello"},
+      {"args":["Be Quiet"],"expected":"be quiet"},
+      {"args":["shh"],"expected":"shh"},
+      {"hidden":"==QXi4UVGByUJByIDJyW","check":"4080218efb55842a9e6b70e38aa55f0536cd398f7e9631f5433961e3f2c8a59d"}
+    ]
+  },
+  {
+    "id": "shout",
+    "title": "Shout it",
+    "category": "strings",
+    "difficulty": 1,
+    "description": "Return the message in capital letters with an exclamation mark at the end.",
+    "hint": "Every string has a ToUpper() method.",
+    "methodName": "Shout",
+    "starterCode": "public static string Shout(string message)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["go team"],"expected":"GO TEAM!"},
+      {"args":["Yes"],"expected":"YES!"},
+      {"args":["code"],"expected":"CODE!"},
+      {"hidden":"==QXic1TXJyW","check":"f9e0a7d58f5b9e840c5bf947de4a2b6b51f8e7de8429133c30fdfb884820a81b"}
+    ]
+  },
+  {
+    "id": "triple-cheer",
+    "title": "Triple cheer",
+    "category": "strings",
+    "difficulty": 1,
+    "description": "Return the word three times with a space between each one.",
+    "hint": "Join the word and \" \" with +.",
+    "methodName": "TripleCheer",
+    "starterCode": "public static string TripleCheer(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["Go"],"expected":"Go Go Go"},
+      {"args":["Hip"],"expected":"Hip Hip Hip"},
+      {"args":["Code"],"expected":"Code Code Code"},
+      {"hidden":"==QXiQXag4WaXJyW","check":"5c662dab202bcc067aca8d3985362395605e683098c60e9fa18e7bbd157d29be"}
+    ]
+  },
+  {
+    "id": "first-letter",
+    "title": "First letter",
+    "category": "strings",
+    "difficulty": 2,
+    "description": "Return the first letter of a word as a string. The word always has at least one letter.",
+    "hint": "Substring(0, 1) starts at position 0 and takes 1 character.",
+    "methodName": "FirstLetter",
+    "starterCode": "public static string FirstLetter(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["planet"],"expected":"p"},
+      {"args":["Code"],"expected":"C"},
+      {"args":["a"],"expected":"a"},
+      {"hidden":"dJSYyJWZ6JyW","check":"7d275de282b74a16d1d76dd8389c73a57b1f5b7c18983bb605a0bb1c8f67847b"}
+    ]
+  },
+  {
+    "id": "last-letter",
+    "title": "Last letter",
+    "category": "strings",
+    "difficulty": 2,
+    "description": "Return the last letter of a word as a string. The word always has at least one letter.",
+    "hint": "Positions start at 0, so the last one is word.Length - 1.",
+    "methodName": "LastLetter",
+    "starterCode": "public static string LastLetter(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["planet"],"expected":"t"},
+      {"args":["Code"],"expected":"e"},
+      {"args":["a"],"expected":"a"},
+      {"hidden":"=0lI6pXYqJyW","check":"55d20c44d04daf839ec65602b9109942a65f48f733e20c1aded929603450324b"}
+    ]
+  },
+  {
+    "id": "first-and-last",
+    "title": "First and last",
+    "category": "strings",
+    "difficulty": 2,
+    "description": "Return a string made of the first and last letters of a word. The word always has at least one letter.",
+    "hint": "word.Substring(0, 1) gives the first letter. The last letter is at position word.Length - 1.",
+    "methodName": "FirstAndLast",
+    "starterCode": "public static string FirstAndLast(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["planet"],"expected":"pt"},
+      {"args":["code"],"expected":"ce"},
+      {"args":["hi"],"expected":"hi"},
+      {"hidden":"=0lIhJyW","check":"b4f8badd792f9906c8e5fccce1d137e60e6a0796fc74fda24367a401ab45257b"},
+      {"hidden":"dJCdvJ2byJyW","check":"7ce90458d0555c280c5c259f1a877ba3a6db8793305f848e6d8fb66a9cbdd206"}
+    ]
+  },
+  {
+    "id": "initials",
+    "title": "Initials",
+    "category": "strings",
+    "difficulty": 2,
+    "description": "Return a person's initials, with a period after each letter.",
+    "hint": "Get the first letter of each name, then add \".\" after each one.",
+    "methodName": "Initials",
+    "starterCode": "public static string Initials(string first, string last)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["Maya","Lopez"],"expected":"M.L."},
+      {"args":["Sam","Lee"],"expected":"S.L."},
+      {"args":["Ada","Lovelace"],"expected":"A.L."},
+      {"hidden":"dJibulWdRJCLiU2baJyW","check":"752551509280c921454ed6e2b1019ec1d3db8d9a80ce74323ae0bf385fb41cde"}
+    ]
+  },
+  {
+    "id": "username",
+    "title": "Make a username",
+    "category": "strings",
+    "difficulty": 2,
+    "description": "Make a username from the first letter of the first name and the whole last name, all in lowercase.",
+    "hint": "Build the string first, then call ToLower() on the result.",
+    "methodName": "Username",
+    "starterCode": "public static string Username(string first, string last)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["Maya","Lopez"],"expected":"mlopez"},
+      {"args":["Sam","Lee"],"expected":"slee"},
+      {"args":["ADA","Lovelace"],"expected":"alovelace"},
+      {"hidden":"dJSeht0YNJCLiU2baJyW","check":"bcc7a2309d9b8b3a2e06b0a8b4ee69676ff58362d040c9014cadf085a73b6546"}
+    ]
+  },
+  {
+    "id": "mentions-pizza",
+    "title": "Pizza spotter",
+    "category": "strings",
+    "difficulty": 2,
+    "description": "Return true if the text has the word \"pizza\" in it, in lowercase.",
+    "hint": "Every string has a Contains method that returns true or false.",
+    "methodName": "MentionsPizza",
+    "starterCode": "public static bool MentionsPizza(string text)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":["I love pizza"],"expected":true},
+      {"args":["Tacos tonight"],"expected":false},
+      {"args":["pizzas for all"],"expected":true},
+      {"hidden":"dJSY6pXaQJyW","check":"2e3723866c2bbdaa6f8021283b5d58d56256c7582265536572e26c68375e76da"},
+      {"hidden":"==QXiEGI6pXawJyW","check":"f14be889fd4e48a867295e8897d1fb7bb435ea9bd907fc93f16192d4a272caa0"},
+      {"hidden":"dJyPhpnepBHIkx2bjJyW","check":"2f6245bb87388a877ad74b3013de6cb89d0736b8022b277451e2632412d07044"}
+    ]
+  },
+  {
+    "id": "clean-up",
+    "title": "Clean it up",
+    "category": "strings",
+    "difficulty": 2,
+    "description": "Someone typed extra spaces before and after their answer. Return the text without them. Keep any spaces in the middle.",
+    "hint": "Every string has a Trim() method.",
+    "methodName": "CleanUp",
+    "starterCode": "public static string CleanUp(string text)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["  yes "],"expected":"yes"},
+      {"args":["no   "],"expected":"no"},
+      {"args":["  New York  "],"expected":"New York"},
+      {"hidden":"dJyavJyW","check":"64afd01b88f8beea8b69cb68615918e88b0bc0d8232ab586199e7bff1655117d"},
+      {"hidden":"dJyYgAiYgEGIgACIgIyW","check":"f479d1fc3edf83f13e58afda8aa73eeedafb38f95f1c8ae0bc2fee4cf1ec184b"}
+    ]
+  },
+  {
+    "id": "same-word",
+    "title": "Same word",
+    "category": "strings",
+    "difficulty": 2,
+    "description": "Return true if two words are the same, even if their capital letters are different.",
+    "hint": "Change both words to lowercase before you compare them with ==.",
+    "methodName": "SameWord",
+    "starterCode": "public static bool SameWord(string a, string b)\n{\n    // Write your code here\n    return false;\n}\n",
+    "tests": [
+      {"args":["Cat","cat"],"expected":true},
+      {"args":["dog","dig"],"expected":false},
+      {"args":["CODE","code"],"expected":true},
+      {"hidden":"dJSIphkIsISaIJyW","check":"31848ac2b72e06d585b1ea6894f452281205af8312f0dc78d151ef725aaffa22"},
+      {"hidden":"==QXi4UdTJCLi4WVzJyW","check":"9f1c558d72988cfb1a1b5e26b8c954fd6ac97607c5bbf3e3982a980f1ea962f3"}
+    ]
+  },
+  {
+    "id": "swap-word",
+    "title": "Swap a word",
+    "category": "strings",
+    "difficulty": 2,
+    "description": "Return the text with every copy of the old word replaced by the new word.",
+    "hint": "Every string has a Replace method that takes the old text and the new text.",
+    "methodName": "SwapWord",
+    "starterCode": "public static string SwapWord(string text, string oldWord, string newWord)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["I like cats","cats","dogs"],"expected":"I like dogs"},
+      {"args":["red red blue","red","green"],"expected":"green green blue"},
+      {"args":["hello","bye","hi"],"expected":"hello"},
+      {"hidden":"=0lI4lmZiwiInVnYiwiInVnYg82d0BCLnVnYgUmbvJyW","check":"9dd4880f9870176f8f98fd5957f91a16a48b227fd7429350b51360c21dd0e17f"}
+    ]
+  },
+  {
+    "id": "hashtag",
+    "title": "Make a hashtag",
+    "category": "strings",
+    "difficulty": 2,
+    "description": "Turn a phrase into a hashtag. Put # at the start and take out all the spaces.",
+    "hint": "Replace(\" \", \"\") swaps every space for nothing.",
+    "methodName": "Hashtag",
+    "starterCode": "public static string Hashtag(string phrase)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["my first code"],"expected":"#myfirstcode"},
+      {"args":["fun"],"expected":"#fun"},
+      {"args":["Game Day"],"expected":"#GameDay"},
+      {"hidden":"=0lIkByYgIGIhJyW","check":"5e931b845d78a027d63b3039d5284a2e627af4540fdedd2ce684768d81954328"}
+    ]
+  },
+  {
+    "id": "middle-letter",
+    "title": "Middle letter",
+    "category": "strings",
+    "difficulty": 3,
+    "description": "The word has an odd number of letters. Return the one in the middle.",
+    "hint": "The middle position is word.Length / 2.",
+    "methodName": "MiddleLetter",
+    "starterCode": "public static string MiddleLetter(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["cat"],"expected":"a"},
+      {"args":["robot"],"expected":"b"},
+      {"args":["a"],"expected":"a"},
+      {"hidden":"=0lIl12bzV2dhJyW","check":"78360f9caa60763aeaec11d63cc235765ee2932776036deb0a31361f5d28eeac"},
+      {"hidden":"dJycyVWbtFmcn9mcwJyW","check":"5a0839ce1339b6a4568abcf8f235adc7e3ab644e23e7ff5692813a1b5d314a75"}
+    ]
+  },
+  {
+    "id": "peel-word",
+    "title": "Peel the word",
+    "category": "strings",
+    "difficulty": 3,
+    "description": "Return the word without its first and last letters. The word always has at least two letters.",
+    "hint": "Substring(start, length) needs a length. How many letters are left after you take away two?",
+    "methodName": "PeelWord",
+    "starterCode": "public static string PeelWord(string word)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["planet"],"expected":"lane"},
+      {"args":["code"],"expected":"od"},
+      {"args":["hi"],"expected":""},
+      {"hidden":"==QXiEmbh5WYiJyW","check":"6da2bef73a247130e14d82bc6c844b2f97fd29240534be13cf4629ae75c43e2a"},
+      {"hidden":"==QXiQXYjJyW","check":"2f4ad474d8fd6b81947d9fcedca118176a3e05c466978d7f43e7f11e9198dd64"}
+    ]
+  },
+  {
+    "id": "email-site",
+    "title": "Email site",
+    "category": "strings",
+    "difficulty": 3,
+    "description": "Return the part of an email address that comes after the @ sign.",
+    "hint": "email.IndexOf(\"@\") tells you where the @ is. Start one position after it.",
+    "methodName": "EmailSite",
+    "starterCode": "public static string EmailSite(string email)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["maya@school.org"],"expected":"school.org"},
+      {"args":["sam.lee@mail.com"],"expected":"mail.com"},
+      {"args":["a@b.net"],"expected":"b.net"},
+      {"hidden":"=0lI2VGZuQmb19mcnlXYsB3ZulGZvNGQtFWZ0JyW","check":"19c5aa63b3b41bcadc5d0953ca6e832bc123f969d50d84d756ec91eaf3959f73"}
+    ]
+  },
+  {
+    "id": "file-type",
+    "title": "File type",
+    "category": "strings",
+    "difficulty": 3,
+    "description": "Return the letters after the last period in a file name. There is always at least one period.",
+    "hint": "LastIndexOf finds the last place a string appears.",
+    "methodName": "FileType",
+    "starterCode": "public static string FileType(string fileName)\n{\n    // Write your code here\n    return \"\";\n}\n",
+    "tests": [
+      {"args":["notes.txt"],"expected":"txt"},
+      {"args":["photo.png"],"expected":"png"},
+      {"args":["my.game.cs"],"expected":"cs"},
+      {"hidden":"==QXiAXa65yYuImLhJyW","check":"b8c665930d8a55425fa25b62293e476a96120904fffbaa92f7685aa77cb16bd8"}
+    ]
+  }
+]

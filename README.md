@@ -12,14 +12,16 @@ A practice site with 100 beginner C# challenges. Code compiles, runs and is chec
 - `npm test` runs the quick tests.
 - `npm run build` creates the finished site in `docs`.
 - `npm run preview` shows the finished site at http://localhost:8080.
-- `npm run test:browser` checks every challenge in a real browser. Start `npm run preview` first. This needs Playwright and the `private` folder.
+- `npm run test:browser` checks every challenge in a real browser. Start `npm run preview` first. This needs Playwright and the `solutions` folder.
 
 ## Change it
 - Pages: `src/pages/`, one file per page. `src/router.js` picks the page for each address, and the text for parents and teachers is in `index.html`.
 - Parts of a page, such as the editor and the results table: `src/components/`
 - Running and checking a student's code: start with `src/services/runTests.js`. C# itself runs in `src/workers/csharpWorker.js`.
 - Colors and layout: `src/styles/main.css`
-- Challenges: add to `private/more.js`, then run `npm run challenges`. The `private` folder holds the readable answers and is never committed, so keep your own copy.
+- Challenges: edit the files in `solutions/`, then run `npm run challenges`. That writes `public/challenges/` without the answers, so don't edit those by hand.
+  - Each challenge has a `difficulty` from 1 (easiest) to 3, and each category goes from easy to hard.
+  - The `solutions` folder holds the readable answers. It is never committed, so keep your own copy.
 - Level rules: `src/services/progress.js`
 - Logo: replace the files in `public/logo/`, keeping the same names.
 - C# compiler: `runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`.

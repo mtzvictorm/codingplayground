@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { explainCompileErrors, explainException } from "./errorMessages.js";
 
-const challenge = { method: "DogYears" };
+const challenge = { methodName: "DogYears" };
 const studentCode = "line one\nline two\nline three";
 const studentCodeStart = 100;
 
