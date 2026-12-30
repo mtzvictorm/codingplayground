@@ -25,7 +25,7 @@ function createVisibleRows(test, challenge) {
     createCell(formatCall(challenge, test.args), "code"),
     createCell(formatValue(test.expected), "code"),
     createCell(test.error ?? formatValue(test.actual), "code"),
-    createPassOrFailCell(test.passed),
+    createOutcomeCell(test),
   );
   if (!test.printed) {
     return [testRow];
@@ -43,12 +43,15 @@ function createHiddenRow(test, number) {
     createCell(`Hidden test ${number}`),
     createCell("Hidden", "mute"),
     resultCell,
-    createPassOrFailCell(test.passed),
+    createOutcomeCell(test),
   );
 }
 
-function createPassOrFailCell(hasPassed) {
-  return hasPassed ? createCell("✓ Pass", "good") : createCell("✗ Fail", "bad");
+function createOutcomeCell({ passed, error }) {
+  if (passed) {
+    return createCell("✓ Pass", "good");
+  }
+  return createCell(error ? "⚠ Error" : "✗ Fail", "bad");
 }
 
 function createCell(textContent, className = "") {

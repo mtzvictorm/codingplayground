@@ -16,19 +16,19 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
   </ItemGroup>
-  <!-- The library students can use. Each one is kept whole at run time and embedded for the compiler. -->
+  <!-- The library students can use. Each one is kept whole at run time. The compiler also needs its
+       reference file, which src/workers/csharpWorker.js downloads. Keep the list there the same. -->
   <ItemGroup>
     <StudentLibrary Include="System.Runtime;System.Collections;System.Linq;System.Console;System.Text.RegularExpressions" />
     <TrimmerRootAssembly Include="System.Private.CoreLib;@(StudentLibrary)" RootMode="All" />
   </ItemGroup>
-  <Target Name="EmbedReferences" BeforeTargets="AssignTargetPaths" DependsOnTargets="ResolveTargetingPackAssets">
+  <Target Name="CopyReferences" AfterTargets="Publish" DependsOnTargets="ResolveTargetingPackAssets">
     <ItemGroup>
       <_Ref Include="@(Reference)" Condition="'%(Reference.FrameworkReferenceName)' == 'Microsoft.NETCore.App'" />
       <_Wanted Include="@(_Ref->'%(Filename)')" FullPathToRef="%(_Ref.FullPath)" />
       <_Unwanted Include="@(_Wanted)" Exclude="@(StudentLibrary)" />
       <_Wanted Remove="@(_Unwanted)" />
-      <EmbeddedResource Include="%(_Wanted.FullPathToRef)" LogicalName="ref/%(_Wanted.Identity).dll" WithCulture="false" />
     </ItemGroup>
-    <Message Importance="high" Text="Embedded references: @(_Wanted)" />
+    <Copy SourceFiles="%(_Wanted.FullPathToRef)" DestinationFolder="$(PublishDir)references" />
   </Target>
 </Project>

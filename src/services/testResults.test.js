@@ -20,8 +20,8 @@ test("a wrong answer fails and shows the actual value", async () => {
 });
 
 test("an exception fails with its message", async () => {
-  const result = await readOne({ args: [1], expected: 7 }, "START\nhi\n\nERRORFormatException: Wrong format.\n");
-  expect(result).toMatchObject({ passed: false, error: "FormatException: Wrong format.", printed: "hi" });
+  const result = await readOne({ args: [1], expected: 7 }, "START\nhi\n\nERRORTimeoutException: Too slow.\n");
+  expect(result).toMatchObject({ passed: false, error: "TimeoutException: Too slow.", printed: "hi" });
 });
 
 test("a missing result fails", async () => {

@@ -24,7 +24,7 @@ A practice site with 100 beginner C# challenges. Code compiles, runs and is chec
   - The `solutions` folder holds the readable answers. It is never committed, so keep your own copy.
 - Level rules: `src/services/progress.js`
 - Logo: replace the files in `public/logo/`, keeping the same names.
-- C# compiler: `runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`.
+- C# compiler: `runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`. It writes `public/csharp/`.
 
 Don't edit `docs` by hand, because each build replaces it. Files in `public` are copied there as they are.
 

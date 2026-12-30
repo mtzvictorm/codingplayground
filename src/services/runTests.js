@@ -7,7 +7,8 @@ const OUT_OF_MEMORY = "OutOfMemoryException";
 
 /**
  * Runs the student's code against every test of a challenge.
- * The returned status is "passed", "failed", "compile-error", "timeout", "memory" or "crash".
+ * The returned status is "passed", "wrong-answer", "runtime-error", "compile-error",
+ * "timeout", "memory" or "crash".
  */
 export async function runTests(challenge, editorCode) {
   const studentCode = editorCode.replaceAll("\r\n", "\n");
@@ -30,6 +31,12 @@ export async function runTests(challenge, editorCode) {
     return { status: "memory" };
   }
 
-  const hasPassed = tests.every((test) => test.passed);
-  return { status: hasPassed ? "passed" : "failed", tests };
+  return { status: getStatus(tests), tests };
+}
+
+function getStatus(tests) {
+  if (tests.some((test) => test.error)) {
+    return "runtime-error";
+  }
+  return tests.every((test) => test.passed) ? "passed" : "wrong-answer";
 }

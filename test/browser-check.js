@@ -48,7 +48,7 @@ const everyChallenge = ({ id }) => async () => {
   const s = await open(), list = challenges.filter((c) => c.category === id);
   for (const c of list) {
     await s.visit(c);
-    assert.equal(await s.run(), "failed", `${c.id}: starter should not pass`);
+    assert.equal(await s.run(), "wrong-answer", `${c.id}: starter should not pass`);
     assert.equal(await s.solve(c), "passed", `${c.id}: solution should pass: ${await s.page.innerText("#results")}`);
     assert.equal(await s.solve(c, c.starterCode.replace("public ", "public static ")), "passed", `${c.id}: static solution should pass`);
   }
@@ -85,7 +85,7 @@ async function pages() {
 
   await s.visit(challenges.find((c) => c.id === "last-digit"));
   await s.type(almost.code); // passes the examples but not a hidden test
-  assert.equal(await s.run(), "failed", "a wrong hidden answer fails");
+  assert.equal(await s.run(), "wrong-answer", "a wrong hidden answer fails");
   const text = await page.innerText("#results");
   assert.match(text, /5 of 6/); assert.match(text, /hidden test doesn't/); assert.ok(!text.includes(almost.hiddenInput), "hidden inputs are not shown");
 
@@ -122,11 +122,29 @@ async function studentFixes() {
   assert.equal(csharpFiles.filter((f) => f.includes("csharpWorker.js")).length, 1, "C# loads once");
   await s.visit(challenge);
   const results = async (body, name) => { await write(body, name); await s.run(); return page.innerText("#results"); };
-  assert.match(await results("return years"), /Line 3: ; expected/);
+  assert.match(await results("return years"), /Line 3: Check for a missing semicolon \(;\)\. C# says: ; expected/);
   assert.match(await results("return 1;", "Wrong"), /couldn't find a method called DogYears.*C# says: .*name 'DogYears' does not exist/);
   assert.match(await results("return 1; }"), /matching }\. C# says: /);
   assert.match(await results("int zero = 0; return years / zero;"), /divided by zero\. C# says: DivideByZeroException: /);
   await s.shot("errors");
+  assert.equal(await page.getAttribute("#results", "data-status"), "runtime-error");
+  assert.match(await page.innerText("#results"), /stopped with an error in 6 tests[^]*0 of 6 tests passed[^]*⚠ Error/);
+  assert.match(await results("return 7 * years / (years == 3 ? 0 : 1);"), /error in 1 test\n/);
+  await s.shot("mixed");
+  const mistakes = { // each mistake, and part of the advice it should get
+    "retrun 1;": /.*/, "int x = \"a\"; return x;": /different type/, "return total;": /doesn't know this name/, "return;": /Write the value after return/,
+    "int years = 2; return years;": /already a variable/, "int x = 1; int x = 2; return x;": /already a variable/, "if (years > 1) return 1;": /every path/,
+    "int x; return x;": /might not have a value/, "years + 1; return 1;": /doesn't do anything/, "strin x = null; return 1;": /doesn't know this type/,
+    "return years * 1.5;": /might not fit/, "return \"a\".IndexOf;": /add parentheses/, "string x = \"a; return 1;": /missing quotation mark/,
+    "string x = 'abc'; return 1;": /double quotation marks/, "return (1 + 2;": /closing parenthesis/, "return \"a\".length;": /method or property/,
+    "return 1 + ;": /didn't expect this/, "return \"a\".Length();": /leave out the parentheses/, "return true - 1;": /operator doesn't work/,
+    "if (years = 1) return 1; return 2;": /use == instead of =/, "for (;;) { return 1;": /./,
+  };
+  for (const [body, advice] of Object.entries(mistakes)) {
+    const text = await results(body);
+    assert.equal(await page.getAttribute("#results", "data-status"), "compile-error", body);
+    assert.match(text, advice, body); if (process.env.SHOW) console.log(body, "=>", text.replace(/\s+/g, " "));
+  }
   await s.type("int calls = 0;\npublic int DogYears(int years)\n{\n    calls++;\n    return calls == 1 ? 7 * years : 0;\n}\n");
   assert.equal(await s.run(), "passed", "every test starts fresh");
   await write("while (true) { }"); const started = Date.now();
