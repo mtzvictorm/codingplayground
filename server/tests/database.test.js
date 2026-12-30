@@ -1,0 +1,78 @@
+import { beforeAll, describe, expect, test } from "vitest";
+import { START_LIMIT_MS, runServerCommand, startServer, stopServer } from "./serverProgram.js";
+import { eraseTestDatabase, runSql, testDatabaseArguments } from "./testDatabase.js";
+
+const SERVER_ADDRESS = "http://localhost:5082";
+const ADD_MADE_UP_CLASSES = "add-made-up-classes";
+const COUNT_ROWS = `
+  SELECT (SELECT count(*) FROM classes), (SELECT count(*) FROM seats), (SELECT count(*) FROM progress)`;
+
+beforeAll(async () => {
+  await eraseTestDatabase();
+  await startAndStopServer();
+  await runServerCommand(ADD_MADE_UP_CLASSES, testDatabaseArguments);
+}, START_LIMIT_MS);
+
+test("starting creates the five tables and the list of finished migrations", async () => {
+  const tables = await runSql("SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename");
+
+  expect(tables.split("\n")).toEqual([
+    "challenges", "classes", "progress", "schema_migrations", "seats", "teachers",
+  ]);
+});
+
+test("starting again keeps the data and runs no migration twice", async () => {
+  const rowsBefore = await runSql(COUNT_ROWS);
+
+  await startAndStopServer();
+
+  expect(await runSql(COUNT_ROWS)).toBe(rowsBefore);
+  expect(await runSql("SELECT version FROM schema_migrations")).toBe("1");
+}, START_LIMIT_MS);
+
+test("adding the made-up classes twice doesn't make duplicates", async () => {
+  const exitCode = await runServerCommand(ADD_MADE_UP_CLASSES, testDatabaseArguments);
+
+  expect(exitCode).toBe(0);
+  expect(await runSql(COUNT_ROWS)).toBe("2|60|290"); // 58 seats have tried 5 challenges, and 2 have tried none
+}, START_LIMIT_MS);
+
+test("made-up classes are refused outside development", async () => {
+  const exitCode = await runServerCommand(ADD_MADE_UP_CLASSES, [...testDatabaseArguments, "--environment", "Production"]);
+
+  expect(exitCode).toBe(1);
+}, START_LIMIT_MS);
+
+describe("the database refuses", () => {
+  const aClass = "(SELECT min(class_id) FROM classes)";
+  const aSeat = "(SELECT min(seat_id) FROM seats)"; // seat 1, which has no progress
+  const aTeacher = "(SELECT min(teacher_id) FROM teachers)";
+  const aHash = "sha256('new')";
+
+  test.each([
+    ["a class without a teacher", `INSERT INTO classes (teacher_id, name, delete_on) VALUES (0, 'A', '2030-01-01')`, "foreign key constraint"],
+    ["a class with an empty name", `INSERT INTO classes (teacher_id, name, delete_on) VALUES (${aTeacher}, '', '2030-01-01')`, "classes_name_check"],
+    ["a class name over 40 letters", `INSERT INTO classes (teacher_id, name, delete_on) VALUES (${aTeacher}, repeat('a', 41), '2030-01-01')`, "classes_name_check"],
+    ["the same seat number twice in a class", `INSERT INTO seats (class_id, seat_number, code_hash) VALUES (${aClass}, 1, ${aHash})`, "seats_class_id_seat_number_key"],
+    ["seat number 61", `INSERT INTO seats (class_id, seat_number, code_hash) VALUES (${aClass}, 61, ${aHash})`, "seats_seat_number_check"],
+    ["the same code for two seats", `INSERT INTO seats (class_id, seat_number, code_hash) SELECT ${aClass}, 31, min(code_hash::text)::bytea FROM seats`, "seats_code_hash_key"],
+    ["a code that isn't scrambled", `INSERT INTO seats (class_id, seat_number, code_hash) VALUES (${aClass}, 31, 'K7M4Q-9XTRW')`, "seats_code_hash_check"],
+    ["progress for an unknown challenge", `INSERT INTO progress VALUES (${aSeat}, 'not-a-challenge', 1, NULL)`, "foreign key constraint"],
+    ["a number of tries below 0", `INSERT INTO progress VALUES (${aSeat}, 'dog-years', -1, NULL)`, "progress_tries_check"],
+    ["a date that doesn't exist", `INSERT INTO progress VALUES (${aSeat}, 'dog-years', 1, '2027-02-30')`, "out of range"],
+    ["the same challenge twice for a seat", `INSERT INTO progress SELECT * FROM progress LIMIT 1`, "progress_pkey"],
+  ])("%s", async (_description, sql, brokenRule) => {
+    await expect(runSql(sql)).rejects.toThrow(brokenRule);
+  });
+});
+
+test("deleting a teacher deletes their classes, seats and progress", async () => {
+  await runSql("DELETE FROM teachers");
+
+  expect(await runSql(COUNT_ROWS)).toBe("0|0|0");
+});
+
+async function startAndStopServer() {
+  const serverProcess = await startServer(SERVER_ADDRESS, testDatabaseArguments);
+  await stopServer(serverProcess);
+}
