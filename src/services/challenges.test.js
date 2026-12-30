@@ -33,6 +33,7 @@ test.each(allChallenges)("$id shows three tests and hides the other answers", (c
 
   expect(challenge).not.toHaveProperty("solution");
   expect(challenge.starterCode).toContain(` ${challenge.methodName}(`);
+  expect(challenge.starterCode).not.toContain("static");
   expect(visibleTests.every((visibleTest) => "expected" in visibleTest)).toBe(true);
   expect(hiddenTests.length).toBeGreaterThan(0);
   for (const hiddenTest of hiddenTests) {

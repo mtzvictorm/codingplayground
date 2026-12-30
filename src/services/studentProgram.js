@@ -15,8 +15,22 @@ export function createMarkers() {
 
 /** Returns the program's source and the position where the student's code starts in it. */
 export function buildProgram(challenge, studentCode, markers) {
-  const testRuns = challenge.tests.map((test) => writeTestRun(challenge.methodName, getArgs(test), markers));
-  const beforeStudentCode = `${USINGS}${testRuns.join("\n")}\nstatic class Solution {\n`;
+  const testMethods = challenge.tests.map((test, index) => {
+    const call = writeCall(challenge.methodName, getArgs(test));
+    return writeTestMethod(getTestMethodName(index), call, markers);
+  });
+  // Every test gets a new Solution, so nothing one test changes can affect the next.
+  const testRuns = challenge.tests.map((test, index) => `new Solution().${getTestMethodName(index)}();`);
+
+  const beforeStudentCode = [
+    USINGS,
+    ...testRuns,
+    "partial class Solution {",
+    ...testMethods,
+    "}",
+    "partial class Solution {",
+    "",
+  ].join("\n");
 
   return {
     source: `${beforeStudentCode}${studentCode}\n}\n${harness}`,
@@ -29,9 +43,17 @@ export function getArgs(test) {
   return test.args ?? unscramble(test.hidden);
 }
 
-function writeTestRun(method, args, markers) {
-  const call = `Solution.${method}(${args.map(writeLiteral).join(", ")})`;
-  return `{
+function getTestMethodName(index) {
+  return `RunHarnessTest${index}`;
+}
+
+function writeCall(methodName, args) {
+  return `${methodName}(${args.map(writeLiteral).join(", ")})`;
+}
+
+// The test is in the same class as the student's method, so it can call it with or without "static".
+function writeTestMethod(testMethodName, call, markers) {
+  return `public void ${testMethodName}() {
   try {
     Console.WriteLine("${markers.start}");
     var result = ${call};

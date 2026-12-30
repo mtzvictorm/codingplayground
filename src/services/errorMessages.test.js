@@ -20,7 +20,7 @@ test("the same error on the same line appears once", () => {
 });
 
 test.each([
-  ["CS0117", /couldn't find a method called DogYears/],
+  ["CS0103", /couldn't find a method called DogYears/],
   ["CS1513", /every { has a matching }/],
   ["CS0000", /first line of the method/],
 ])("error %s outside the student's code gets advice and keeps the original message", (id, advice) => {

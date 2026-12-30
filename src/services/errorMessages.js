@@ -1,6 +1,6 @@
 // Explains C# errors in plain language and keeps C#'s own messages, so students learn to read them.
 
-const MISSING_METHOD = "CS0117";
+const MISSING_METHOD = "CS0103";
 const UNMATCHED_BRACE = ["CS1513", "CS1022", "CS8803"];
 
 const EXCEPTION_EXPLANATIONS = {

@@ -11,14 +11,14 @@ test("the program calls the student's method with every test's input", () => {
   };
   const { source } = buildProgram(challenge, "", markers);
 
-  expect(source).toContain('Solution.Repeat("say \\"hi\\"", 2)');
-  expect(source).toContain("Solution.Repeat([1, 2], true)");
-  expect(source).toContain('Solution.Repeat(["a"], -1.5)');
+  expect(source).toContain('var result = Repeat("say \\"hi\\"", 2)');
+  expect(source).toContain("var result = Repeat([1, 2], true)");
+  expect(source).toContain('var result = Repeat(["a"], -1.5)');
 });
 
 test("the start position points to the student's code", () => {
-  const studentCode = "public static int One() { return 1; }";
+  const studentCode = "public int One() { return 1; }";
   const { source, studentCodeStart } = buildProgram({ methodName: "One", tests: [] }, studentCode, markers);
 
-  expect(source.slice(studentCodeStart)).toMatch(/^public static int One/);
+  expect(source.slice(studentCodeStart)).toMatch(/^public int One/);
 });

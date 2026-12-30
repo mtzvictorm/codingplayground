@@ -7,7 +7,7 @@
     "description": "People often say one human year equals seven dog years. Turn human years into dog years.",
     "hint": "Multiply by 7.",
     "methodName": "DogYears",
-    "starterCode": "public static int DogYears(int years)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int DogYears(int years)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[1],"expected":7},
       {"args":[3],"expected":21},
@@ -25,7 +25,7 @@
     "description": "A timer app stores time in seconds. Turn a number of minutes into seconds and return it.",
     "hint": "There are 60 seconds in a minute. Use * to multiply.",
     "methodName": "MinutesToSeconds",
-    "starterCode": "public static int MinutesToSeconds(int minutes)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int MinutesToSeconds(int minutes)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[1],"expected":60},
       {"args":[5],"expected":300},
@@ -43,7 +43,7 @@
     "description": "You pay for something and get change. Return how much you get back.",
     "hint": "Subtract the cost from what was paid.",
     "methodName": "ChangeBack",
-    "starterCode": "public static int ChangeBack(int paid, int cost)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int ChangeBack(int paid, int cost)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[20,15],"expected":5},
       {"args":[10,10],"expected":0},
@@ -61,7 +61,7 @@
     "description": "Return the area of a rectangular poster.",
     "hint": "Area is width times height.",
     "methodName": "PosterArea",
-    "starterCode": "public static int PosterArea(int width, int height)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int PosterArea(int width, int height)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[3,4],"expected":12},
       {"args":[10,2],"expected":20},
@@ -79,7 +79,7 @@
     "description": "A rectangular garden needs a fence all the way around it. Return how long the fence must be.",
     "hint": "Add all four sides. Use parentheses if you add first and multiply second.",
     "methodName": "FenceLength",
-    "starterCode": "public static int FenceLength(int width, int height)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int FenceLength(int width, int height)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[3,4],"expected":14},
       {"args":[10,2],"expected":24},
@@ -97,7 +97,7 @@
     "description": "Someone has already had their birthday this year. Use the current year and their age to return the year they were born.",
     "hint": "Subtract the age from the current year.",
     "methodName": "BirthYear",
-    "starterCode": "public static int BirthYear(int currentYear, int age)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int BirthYear(int currentYear, int age)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[2026,12],"expected":2014},
       {"args":[2026,17],"expected":2009},
@@ -115,7 +115,7 @@
     "description": "A movie's length is given in hours and minutes. Return the length in minutes.",
     "hint": "Turn the hours into minutes first, then add the rest.",
     "methodName": "MovieMinutes",
-    "starterCode": "public static int MovieMinutes(int hours, int minutes)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int MovieMinutes(int hours, int minutes)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[2,5],"expected":125},
       {"args":[1,30],"expected":90},
@@ -133,7 +133,7 @@
     "description": "You buy some snacks that all cost the same, then use a coupon that takes money off the total. Return what you pay.",
     "hint": "Work out price times count first, then subtract the coupon.",
     "methodName": "SnackTotal",
-    "starterCode": "public static int SnackTotal(int price, int count, int coupon)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int SnackTotal(int price, int count, int coupon)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[3,4,2],"expected":10},
       {"args":[5,1,0],"expected":5},
@@ -151,7 +151,7 @@
     "description": "Every pizza is cut into 8 slices. Return how many slices are left after some are eaten.",
     "hint": "Work out the total number of slices first.",
     "methodName": "SlicesLeft",
-    "starterCode": "public static int SlicesLeft(int pizzas, int eaten)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int SlicesLeft(int pizzas, int eaten)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[2,5],"expected":11},
       {"args":[1,8],"expected":0},
@@ -169,7 +169,7 @@
     "description": "Return the value in cents of a handful of coins. A quarter is 25 cents, a dime is 10, a nickel is 5 and a penny is 1.",
     "hint": "Multiply each kind of coin by its value, then add them all up.",
     "methodName": "CoinValue",
-    "starterCode": "public static int CoinValue(int quarters, int dimes, int nickels, int pennies)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int CoinValue(int quarters, int dimes, int nickels, int pennies)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[1,1,1,1],"expected":41},
       {"args":[4,0,0,0],"expected":100},
@@ -187,7 +187,7 @@
     "description": "Everything in the shop is half price today. Return the new price, including any part of a dollar.",
     "hint": "Dividing by 2 drops the decimal part. Dividing by 2.0 keeps it.",
     "methodName": "HalfPrice",
-    "starterCode": "public static double HalfPrice(int price)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public double HalfPrice(int price)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[10],"expected":5},
       {"args":[15],"expected":7.5},
@@ -205,7 +205,7 @@
     "description": "Return the average of two test scores. Keep the decimal part.",
     "hint": "Add the scores inside parentheses, then divide by 2.0.",
     "methodName": "AverageOfTwo",
-    "starterCode": "public static double AverageOfTwo(int a, int b)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public double AverageOfTwo(int a, int b)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[80,90],"expected":85},
       {"args":[7,8],"expected":7.5},
@@ -223,7 +223,7 @@
     "description": "Change a temperature from Celsius to Fahrenheit. Multiply by 9, divide by 5, then add 32.",
     "hint": "Follow the steps in order: celsius * 9 / 5 + 32.",
     "methodName": "ToFahrenheit",
-    "starterCode": "public static double ToFahrenheit(double celsius)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public double ToFahrenheit(double celsius)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[0],"expected":32},
       {"args":[100],"expected":212},
@@ -241,7 +241,7 @@
     "description": "Friends share some candy equally, and nobody gets a broken piece. Return how many whole pieces each friend gets.",
     "hint": "When you divide two int values, C# drops the decimal part.",
     "methodName": "CandyEach",
-    "starterCode": "public static int CandyEach(int candy, int friends)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int CandyEach(int candy, int friends)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[12,4],"expected":3},
       {"args":[13,4],"expected":3},
@@ -259,7 +259,7 @@
     "description": "Friends share some candy equally. Return how many pieces are left over.",
     "hint": "The % operator gives the remainder after dividing.",
     "methodName": "CandyLeft",
-    "starterCode": "public static int CandyLeft(int candy, int friends)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int CandyLeft(int candy, int friends)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[13,4],"expected":1},
       {"args":[12,4],"expected":0},
@@ -277,7 +277,7 @@
     "description": "Return the last digit of a number. The number is never negative.",
     "hint": "The % operator gives the remainder after dividing. What is the remainder when you divide by 10?",
     "methodName": "LastDigit",
-    "starterCode": "public static int LastDigit(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int LastDigit(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[27],"expected":7},
       {"args":[140],"expected":0},
@@ -295,7 +295,7 @@
     "description": "Return the tens digit of a number. For 472 that is 7. The number is never negative, and if it is less than 10 the answer is 0.",
     "hint": "Divide by 10 to drop the last digit, then find the last digit of what is left.",
     "methodName": "TensDigit",
-    "starterCode": "public static int TensDigit(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int TensDigit(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[472],"expected":7},
       {"args":[35],"expected":3},
@@ -313,7 +313,7 @@
     "description": "You are given a number from 10 to 99. Add its two digits together.",
     "hint": "Use / 10 to get the first digit and % 10 to get the second.",
     "methodName": "AddTheDigits",
-    "starterCode": "public static int AddTheDigits(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int AddTheDigits(int number)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[25],"expected":7},
       {"args":[40],"expected":4},
@@ -331,7 +331,7 @@
     "description": "Each box holds 12 eggs. Return how many boxes you need so that every egg is in a box.",
     "hint": "One leftover egg still needs a box. What happens if you add 11 before dividing by 12?",
     "methodName": "EggBoxes",
-    "starterCode": "public static int EggBoxes(int eggs)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int EggBoxes(int eggs)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[12],"expected":1},
       {"args":[13],"expected":2},
@@ -349,7 +349,7 @@
     "description": "A clock shows an hour from 1 to 12. Return the hour it shows after some more hours pass.",
     "hint": "Use % 12 to wrap around. Subtract 1 before the % and add 1 after it, so you get 12 and not 0.",
     "methodName": "ClockHour",
-    "starterCode": "public static int ClockHour(int hour, int hoursLater)\n{\n    // Write your code here\n    return 0;\n}\n",
+    "starterCode": "public int ClockHour(int hour, int hoursLater)\n{\n    // Write your code here\n    return 0;\n}\n",
     "tests": [
       {"args":[3,4],"expected":7},
       {"args":[10,5],"expected":3},
