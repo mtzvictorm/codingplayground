@@ -4,13 +4,13 @@ import { createLevelSteps } from "../components/levelSteps.js";
 import { createResetProgress } from "../components/resetProgress.js";
 import { createTopicSection } from "../components/topicSection.js";
 import { createElement } from "../createElement.js";
-import { nextLevel, solvedCount } from "../progress.js";
+import { countSolved, getNextLevel } from "../services/progress.js";
 
 const topics = [...new Set(challenges.map((challenge) => challenge.topic))];
 
 /** Shows the student's level and every challenge, grouped by topic. */
 export function showHomePage(container) {
-  const totalSolved = solvedCount(challenges);
+  const totalSolved = countSolved(challenges);
 
   const progressBar = createElement("progress", {
     max: challenges.length,
@@ -36,7 +36,7 @@ export function showHomePage(container) {
 }
 
 function describeNextLevel(totalSolved) {
-  const next = nextLevel(totalSolved);
+  const next = getNextLevel(totalSolved);
   if (!next) {
     return "You reached Diamond. You solved every challenge!";
   }

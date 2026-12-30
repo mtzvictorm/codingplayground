@@ -24,7 +24,7 @@ test("solved challenges and code are still there after reopening the site", asyn
 
   const secondVisit = await openSite();
   expect(secondVisit.isSolved("dog-years")).toBe(true);
-  expect(secondVisit.savedCode("dog-years")).toBe("return 7 * years;");
+  expect(secondVisit.getSavedCode("dog-years")).toBe("return 7 * years;");
 });
 
 test("solving a challenge twice counts once", async () => {
@@ -32,7 +32,7 @@ test("solving a challenge twice counts once", async () => {
   progress.markSolved("dog-years");
   progress.markSolved("dog-years");
 
-  expect(progress.solvedCount([{ id: "dog-years" }, { id: "greeting" }])).toBe(1);
+  expect(progress.countSolved([{ id: "dog-years" }, { id: "greeting" }])).toBe(1);
   expect(JSON.parse(storedItems.get(STORAGE_KEY)).solved).toEqual(["dog-years"]);
 });
 
@@ -52,7 +52,7 @@ test("the site knows when the browser blocks saving", async () => {
   progress.markSolved("dog-years");
 
   expect(progress.isSolved("dog-years")).toBe(true);
-  expect(progress.isSaved()).toBe(false);
+  expect(progress.isProgressSaved()).toBe(false);
 });
 
 test.each([
@@ -63,6 +63,6 @@ test.each([
 ])("%i solved challenges: level is %s and next is %s", async (solvedCount, level, nextLevel) => {
   const progress = await openSite();
 
-  expect(progress.levelFor(solvedCount)?.name).toBe(level);
-  expect(progress.nextLevel(solvedCount)?.name).toBe(nextLevel);
+  expect(progress.getLevel(solvedCount)?.name).toBe(level);
+  expect(progress.getNextLevel(solvedCount)?.name).toBe(nextLevel);
 });

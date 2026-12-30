@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { challenges, solutions } from "../private/challenges.js";
 import { almost } from "../private/solutions.js";
 import { challenges as published } from "../src/challenges.js";
-import { levels } from "../src/progress.js";
+import { levels } from "../src/services/progress.js";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "playwright");
 const url = process.env.URL ?? "http://localhost:8080", shots = process.env.SHOTS;
 const browser = await chromium.launch(), problems = [];
@@ -115,7 +115,7 @@ async function studentFixes() {
   await s.visit(challenge); await write("return 7 * years;"); // typed while C# may still be loading
   assert.equal(await s.run(), "passed"); assert.ok(csharpFiles.length > 0);
   await page.click("text=← All challenges"); await s.visit(challenges[1]);
-  assert.equal(csharpFiles.filter((f) => f.includes("worker.js")).length, 1, "C# loads once");
+  assert.equal(csharpFiles.filter((f) => f.includes("csharpWorker.js")).length, 1, "C# loads once");
   await s.visit(challenge);
   const results = async (body, name) => { await write(body, name); await s.run(); return page.innerText("#results"); };
   assert.match(await results("return years"), /Line 3: ; expected/);

@@ -1,14 +1,14 @@
 import { challenges } from "../challenges.js";
-import { levelFor, solvedCount } from "../progress.js";
+import { countSolved, getLevel } from "../services/progress.js";
 import { createLevelBadge } from "./levelBadge.js";
 
 /** Updates the level and the number of solved challenges at the top of every page. */
 export function updateHeaderLevel() {
-  const totalSolved = solvedCount(challenges);
+  const totalSolved = countSolved(challenges);
   const headerLevel = document.getElementById("level");
 
   headerLevel.replaceChildren(
-    createLevelBadge(levelFor(totalSolved)),
+    createLevelBadge(getLevel(totalSolved)),
     ` ${totalSolved} of ${challenges.length} solved`,
   );
 }

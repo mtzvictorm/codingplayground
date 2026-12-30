@@ -1,6 +1,6 @@
 import { challenges } from "../challenges.js";
 import { createElement } from "../createElement.js";
-import { isSolved, solvedCount } from "../progress.js";
+import { countSolved, isSolved } from "../services/progress.js";
 
 // Remembers which topics are open while the site is open. It starts with the first unfinished one.
 const firstUnsolved = challenges.find((challenge) => !isSolved(challenge.id)) ?? challenges[0];
@@ -35,7 +35,7 @@ export function createTopicSection(topic) {
 }
 
 function createSolvedCount(topicChallenges) {
-  const solved = solvedCount(topicChallenges);
+  const solved = countSolved(topicChallenges);
   if (solved === topicChallenges.length) {
     return createElement("span", { className: "good", textContent: `✓ All ${solved} solved` });
   }

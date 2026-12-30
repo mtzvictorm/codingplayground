@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { challenges } from "./challenges.js";
-import { fingerprint, scramble, unscramble } from "./hidden.js";
+import { createFingerprint, scramble, unscramble } from "./services/hiddenTests.js";
 
 const VISIBLE_TEST_COUNT = 3;
 
@@ -26,8 +26,8 @@ test("scrambled inputs can be read back", () => {
 });
 
 test("only the right answer matches a hidden test's fingerprint", async () => {
-  const rightAnswer = await fingerprint("dog-years", [4], 28);
+  const rightAnswer = await createFingerprint("dog-years", [4], 28);
 
-  expect(await fingerprint("dog-years", [4], 28)).toBe(rightAnswer);
-  expect(await fingerprint("dog-years", [4], 27)).not.toBe(rightAnswer);
+  expect(await createFingerprint("dog-years", [4], 28)).toBe(rightAnswer);
+  expect(await createFingerprint("dog-years", [4], 27)).not.toBe(rightAnswer);
 });

@@ -1,5 +1,5 @@
 import { createElement } from "../createElement.js";
-import { levels } from "../progress.js";
+import { levels } from "../services/progress.js";
 import { createLevelBadge } from "./levelBadge.js";
 
 /** Creates the row of levels, from Bronze to Diamond, and marks the ones already reached. */

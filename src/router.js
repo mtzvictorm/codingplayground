@@ -3,8 +3,8 @@ import { updateHeaderLevel } from "./components/headerLevel.js";
 import { showAboutPage } from "./pages/aboutPage.js";
 import { isCodeRunning, showChallengePage } from "./pages/challengePage.js";
 import { showHomePage } from "./pages/homePage.js";
-import { isSaved } from "./progress.js";
-import { checkForUpdate } from "./update.js";
+import { isProgressSaved } from "./services/progress.js";
+import { checkForUpdate } from "./services/siteUpdate.js";
 
 const SITE_NAME = "Coding Playground";
 const ABOUT_ADDRESS = "#/about";
@@ -71,5 +71,5 @@ function showCurrentPage() {
 
 // The site refreshes itself only on the challenge list, where it can't interrupt anyone's code.
 function canRefreshSafely() {
-  return currentPageName === "home" && !isCodeRunning() && isSaved();
+  return currentPageName === "home" && !isCodeRunning() && isProgressSaved();
 }

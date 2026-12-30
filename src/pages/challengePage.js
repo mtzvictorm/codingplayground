@@ -5,8 +5,9 @@ import { updateHeaderLevel } from "../components/headerLevel.js";
 import { showResults } from "../components/results.js";
 import { openTopic } from "../components/topicSection.js";
 import { createElement } from "../createElement.js";
-import { loadCsharp, onStatus, runChallenge } from "../csharp.js";
-import { levelFor, markSolved, saveCode, savedCode, solvedCount } from "../progress.js";
+import { loadCsharp, watchCsharpStatus } from "../services/csharpRunner.js";
+import { countSolved, getLevel, getSavedCode, markSolved, saveCode } from "../services/progress.js";
+import { runTests } from "../services/runTests.js";
 
 const EXAMPLE_COUNT = 3;
 
@@ -14,7 +15,7 @@ let csharpStatus = { name: "loading" };
 let isRunning = false;
 let refreshOpenPage; // updates the Run button of the challenge page that is open, if there is one
 
-onStatus((newStatus) => {
+watchCsharpStatus((newStatus) => {
   csharpStatus = newStatus;
   document.body.dataset.runtime = newStatus.name;
   refreshOpenPage?.();
@@ -32,7 +33,7 @@ export function showChallengePage(container, challenge) {
 
   const editorBox = createElement("div", { id: "editor" });
   const editor = createCodeEditor(editorBox, {
-    code: savedCode(challenge.id) ?? challenge.starter,
+    code: getSavedCode(challenge.id) ?? challenge.starter,
     onChange: (code) => saveCode(challenge.id, code),
   });
 
@@ -79,14 +80,14 @@ export function showChallengePage(container, challenge) {
 async function runAndSaveProgress(challenge, code) {
   isRunning = true;
   refreshOpenPage?.();
-  const result = await runChallenge(challenge, code);
+  const result = await runTests(challenge, code);
   isRunning = false;
 
-  const levelBefore = levelFor(solvedCount(challenges));
+  const levelBefore = getLevel(countSolved(challenges));
   if (result.status === "passed") {
     markSolved(challenge.id);
   }
-  const levelAfter = levelFor(solvedCount(challenges));
+  const levelAfter = getLevel(countSolved(challenges));
 
   updateHeaderLevel();
   refreshOpenPage?.();
