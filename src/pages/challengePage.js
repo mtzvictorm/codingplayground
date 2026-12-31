@@ -2,7 +2,7 @@ import { isButtonOff, setButtonOff } from "../components/buttonState.js";
 import { openCategory } from "../components/categorySection.js";
 import { formatCall, formatValue } from "../components/formatCall.js";
 import { updateHeaderLevel } from "../components/headerLevel.js";
-import { describeResults, showResults } from "../components/results.js";
+import { describeResults, showResults, showWaitingRobot } from "../components/results.js";
 import { createElement } from "../createElement.js";
 import { loadCsharp, watchCsharpStatus } from "../services/csharpRunner.js";
 import { getCategoryName, getChallenges } from "../services/challenges.js";
@@ -53,6 +53,7 @@ export function showChallengePage(container, challenge) {
     runButton.textContent = isRunning ? "Running…" : "Run";
     showText(statusText, describeCsharpStatus(csharpStatus));
     percentText.textContent = describePercentLoaded(csharpStatus);
+    showWaitingRobot(results, csharpStatus.name);
   }
 
   async function showEditor() {
@@ -150,7 +151,7 @@ function createInstructions(challenge) {
     createElement("li", { textContent: `${formatCall(challenge, args)} → ${formatValue(expected)}` }),
   );
 
-  return createElement("section", {},
+  return createElement("section", { className: "board" },
     createElement("a", { href: "#/", textContent: "← All challenges" }),
     createElement("div", { className: "mute category", textContent: getCategoryName(challenge.category) }),
     createElement("h1", { textContent: challenge.title }),

@@ -27,8 +27,9 @@
 <header><a class="logo" href="#/"><img src="/logo/logo.svg" alt="Coding Playground" width="162" height="44"></a><nav id="menu" aria-label="Main"><a href="#/">Challenges</a><a href="#/about">About</a></nav><div class="header-side"><div id="level"></div><button id="theme-button"></button></div></header>
 <main id="app"><p class="home">Loading challenges…</p></main>
 <footer id="footer"><a href="#/about">For parents and teachers</a><a href="https://ko-fi.com/codingplayground" target="_blank" rel="noopener noreferrer">Support this site</a></footer>
-<!-- The robot teacher. Its colors are in main.css. The logo's curly braces are its arms, and its left eye is the > symbol. -->
+<!-- The robot teacher. Its colors are in main.css, and src/components/robot.js picks one of its faces. The logo's curly braces are its arms. -->
 <template id="robot"><svg viewBox="8 0 284 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g class="robot-body">
 <ellipse class="robot-shadow" cx="115" cy="290" rx="74" ry="8"/>
 <path class="robot-joint" d="M92 232V276M138 232V276" stroke-width="14"/>
 <path class="robot-shell" d="M70 286Q72 268 92 268H104V286ZM160 286Q158 268 138 268H126V286Z"/>
@@ -39,13 +40,17 @@
 <rect class="robot-shell" x="62" y="154" width="106" height="88" rx="26"/>
 <rect class="robot-screen" x="84" y="176" width="62" height="40" rx="10"/>
 <path class="robot-light" stroke-width="4" d="M107 187a10 10 0 1 0 0 18M122 185V207M131 185V207M116 191.5H137M116 200.5H137"/>
+</g>
 <path class="robot-joint" d="M115 34V18" stroke-width="8"/>
 <circle class="robot-lamp" cx="115" cy="13" r="10"/>
 <rect class="robot-shell" x="38" y="32" width="154" height="112" rx="38"/>
 <rect class="robot-screen" x="52" y="45" width="126" height="86" rx="27"/>
-<path class="robot-light" stroke-width="10" d="M78 66L92 78L78 90"/>
-<path stroke="#fff" stroke-width="9" d="M94 106Q115 122 136 106"/>
-<circle fill="#fff" cx="142" cy="78" r="9"/>
+<g data-face="hello"><path class="robot-light" stroke-width="10" d="M78 66L92 78L78 90"/><path stroke="#fff" stroke-width="9" d="M94 106Q115 122 136 106"/><circle fill="#fff" cx="142" cy="78" r="9"/></g>
+<g data-face="loading" class="robot-dots"><circle cx="84" cy="86" r="8"/><circle cx="115" cy="86" r="8"/><circle cx="146" cy="86" r="8"/></g>
+<g data-face="happy"><path class="robot-light" stroke-width="10" d="M74 86L86 70L98 86M132 86L144 70L156 86"/><path fill="#fff" d="M92 101H138Q134 123 115 123Q96 123 92 101Z"/></g>
+<g data-face="thinking"><g class="robot-dots"><circle cx="88" cy="78" r="9"/><circle cx="142" cy="78" r="9"/></g><path stroke="#fff" stroke-width="7" d="M130 60L152 64M98 110H132"/></g>
+<g data-face="confused"><path class="robot-light" stroke-width="9" d="M77 71Q78 61 88 61Q99 61 99 70Q99 78 88 81"/><circle class="robot-dots" cx="88" cy="95" r="5.5"/><circle fill="#fff" cx="142" cy="78" r="9"/><path stroke="#fff" stroke-width="8" d="M96 113Q106 104 115 112Q124 120 134 111"/></g>
+<g data-face="endless"><path class="robot-light" stroke-width="10" d="M115 84C100 62 74 66 74 84C74 102 100 106 115 84C130 62 156 66 156 84C156 102 130 106 115 84Z"/></g>
 </svg></template>
 <template id="about"><div class="home">
 <h1>For parents and teachers</h1>
