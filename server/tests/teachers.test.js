@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from "vitest";
+import { Browser } from "./browser.js";
 import { START_LIMIT_MS, runServerCommand, startServer, stopServer } from "./serverProgram.js";
 import { standInGoogleArguments, startStandInGoogle } from "./standInGoogle.js";
 import { eraseTestDatabase, runSql, testDatabaseArguments } from "./testDatabase.js";
@@ -33,7 +34,7 @@ test("nobody is signed in at first", async () => {
 test("a teacher signs in, enters the invite code and signs out", async () => {
   const browser = new Browser();
 
-  const lastAddress = await browser.signIn();
+  const lastAddress = await browser.signIn(SERVER_ADDRESS);
   expect(lastAddress).toBe(`${SERVER_ADDRESS}/teacher`);
   expect(await getTeacher(browser)).toEqual({ isSignedIn: true, isInvited: false });
 
@@ -45,7 +46,7 @@ test("a teacher signs in, enters the invite code and signs out", async () => {
 });
 
 test("the server asks Google only for the ID number, and lets the teacher pick an account", async () => {
-  await new Browser().signIn();
+  await new Browser().signIn(SERVER_ADDRESS);
 
   const settings = standInGoogle.signInAddress.searchParams;
   expect(settings.get("scope")).toBe("openid");
@@ -55,7 +56,7 @@ test("the server asks Google only for the ID number, and lets the teacher pick a
 
 test("signing in saves nothing in the database", async () => {
   const browser = new Browser();
-  await browser.signIn();
+  await browser.signIn(SERVER_ADDRESS);
   await sendInviteCode(browser, INVITE_CODE);
 
   expect(await runSql("SELECT count(*) FROM teachers")).toBe("0");
@@ -66,7 +67,7 @@ test("a teacher who already has a class doesn't need the invite code", async () 
   standInGoogle.googleId = "2002";
   const browser = new Browser();
 
-  await browser.signIn();
+  await browser.signIn(SERVER_ADDRESS);
   const teacher = await getTeacher(browser);
   await runSql("DELETE FROM teachers");
 
@@ -77,7 +78,7 @@ test("a teacher who presses Cancel at Google comes back without signing in", asy
   standInGoogle.googleId = null;
   const browser = new Browser();
 
-  const lastAddress = await browser.signIn();
+  const lastAddress = await browser.signIn(SERVER_ADDRESS);
 
   expect(lastAddress).toBe(`${SERVER_ADDRESS}/teacher`);
   expect(await getTeacher(browser)).toEqual({ isSignedIn: false, isInvited: false });
@@ -93,7 +94,7 @@ test("a return from Google that this browser didn't ask for is refused", async (
 
 test("a changed cookie doesn't sign anyone in", async () => {
   const browser = new Browser();
-  await browser.signIn();
+  await browser.signIn(SERVER_ADDRESS);
 
   browser.cookies.set("Teacher", `${browser.cookies.get("Teacher").slice(0, -8)}AAAAAAAA`);
 
@@ -106,7 +107,7 @@ test("the invite code needs a sign-in first", async () => {
 
 test("a wrong invite code is refused, and too many make the address wait", async () => {
   const browser = new Browser();
-  await browser.signIn();
+  await browser.signIn(SERVER_ADDRESS);
   const guesser = { "CF-Connecting-IP": "203.0.113.1" };
 
   for (let count = 0; count < MAX_WRONG_CODES; count += 1) {
@@ -119,7 +120,7 @@ test("a wrong invite code is refused, and too many make the address wait", async
 
 test("page scripts can't read the sign-in cookie", async () => {
   const browser = new Browser();
-  await browser.signIn();
+  await browser.signIn(SERVER_ADDRESS);
 
   expect(browser.lastCookieText).toMatch(/^Teacher=.*samesite=lax.*httponly/i);
 });
@@ -132,52 +133,11 @@ test("the server doesn't start with half of the sign-in settings", async () => {
   expect(await runServerCommand("start", withoutSecret)).toBe(1);
 }, START_LIMIT_MS);
 
-/** Keeps cookies and follows redirects, the way a real browser does. */
-class Browser {
-  cookies = new Map();
-  lastCookieText = "";
-
-  async fetch(address, options = {}) {
-    const cookieText = [...this.cookies].map(([name, value]) => `${name}=${value}`).join("; ");
-    const response = await fetch(address, {
-      ...options,
-      headers: { ...options.headers, Cookie: cookieText },
-      redirect: "manual",
-    });
-
-    for (const newCookie of response.headers.getSetCookie()) {
-      const [, name, value] = newCookie.match(/^([^=]+)=([^;]*)/);
-      this.lastCookieText = newCookie;
-      if (value === "") {
-        this.cookies.delete(name); // an empty value is how a server removes a cookie
-      } else {
-        this.cookies.set(name, value);
-      }
-    }
-    return response;
-  }
-
-  /** Opens an address and follows every redirect. Returns the last address. */
-  async follow(address) {
-    const response = await this.fetch(address);
-    const nextAddress = response.headers.get("Location");
-    return nextAddress ? this.follow(new URL(nextAddress, address).href) : address;
-  }
-
-  signIn() {
-    return this.follow(`${SERVER_ADDRESS}/teacher/sign-in`);
-  }
-}
-
 async function getTeacher(browser) {
   const response = await browser.fetch(`${SERVER_ADDRESS}/teacher`);
   return response.json();
 }
 
 function sendInviteCode(browser, inviteCode, extraHeaders = {}) {
-  return browser.fetch(`${SERVER_ADDRESS}/teacher/invite`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...extraHeaders },
-    body: JSON.stringify({ inviteCode }),
-  });
+  return browser.send("POST", `${SERVER_ADDRESS}/teacher/invite`, { inviteCode }, extraHeaders);
 }
