@@ -362,13 +362,13 @@ td:last-child:not([colspan]) {
 summary {
   cursor: pointer;
 }
-.teacher-form {
+.form {
   display: grid;
   gap: 12px;
   justify-items: start;
   max-width: 360px;
 }
-.teacher-form p {
+.form p {
   margin: 0;
 }
 .field {
@@ -384,6 +384,14 @@ input {
   background: var(--surface);
   border: 1px solid var(--mute);
   border-radius: 6px;
+}
+.checkbox {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.checkbox input {
+  width: auto;
 }
 .class-list a {
   flex-wrap: wrap;

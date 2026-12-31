@@ -4,7 +4,9 @@ import { createLevelSteps } from "../components/levelSteps.js";
 import { createResetProgress } from "../components/resetProgress.js";
 import { createElement } from "../createElement.js";
 import { categories, getChallenges } from "../services/challenges.js";
+import { hasClassServer } from "../services/classServer.js";
 import { countSolved, getNextLevel } from "../services/progress.js";
+import { getSendingStatus, isInClass } from "../services/studentClass.js";
 
 /** Shows the student's level and every challenge, grouped by category. */
 export function showHomePage(container) {
@@ -29,9 +31,22 @@ export function showHomePage(container) {
       progressBar,
       createLevelSteps(totalSolved),
       ...categories.map(createCategorySection),
+      ...(hasClassServer ? [createClassLink()] : []),
       resetProgress,
     ),
   );
+}
+
+function createClassLink() {
+  const link = createElement("a", { href: "#/join", textContent: describeClassLink() });
+  return createElement("p", {}, link);
+}
+
+function describeClassLink() {
+  if (!isInClass()) {
+    return "Join a class";
+  }
+  return getSendingStatus() === "code-stopped" ? "Your class code stopped working" : "You're in a class";
 }
 
 function describeNextLevel(totalSolved) {

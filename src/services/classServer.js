@@ -1,6 +1,6 @@
 // Talks to the class server, which is optional. Students never need it to practice.
 
-// The published site has no class server yet, so the teacher page appears only while developing.
+// The published site has no class server yet, so the teacher pages and joining a class appear only while developing.
 const SERVER_ADDRESS = import.meta.env.DEV ? "http://localhost:5080" : null;
 const CONNECTION_ERROR = "The class server didn't answer. Check that it is running, then try again.";
 const UNKNOWN_ERROR = "Something went wrong on the class server. Please try again.";
@@ -67,24 +67,45 @@ export function deleteSeat(classId, seatNumber) {
   return send("DELETE", `/teacher/classes/${classId}/seats/${seatNumber}`);
 }
 
-/** Sends a request and returns the answer. Every error it throws has a message that a page can show. */
-async function send(method, path, content) {
-  const response = await fetchFromServer(method, path, content);
+/** Returns the progress saved for the seat this class code belongs to. */
+export function getStudentProgress(classCode) {
+  return send("GET", "/progress", undefined, classCode);
+}
+
+/** Saves a student's totals. The answer lists the ids of challenges the server doesn't know yet. */
+export function saveStudentProgress(classCode, progress) {
+  return send("PUT", "/progress", { progress }, classCode);
+}
+
+/**
+ * Sends a request and returns the answer. Students send their class code, and teachers send their sign-in cookie.
+ * Every error it throws has a message that a page can show, and the server's status number if there is one.
+ */
+async function send(method, path, content, classCode) {
+  const response = await fetchFromServer(method, path, content, classCode);
   if (response.status === 204) {
     return null; // it worked, and there is nothing to return
   }
   if (response.ok) {
     return response.json();
   }
-  throw new Error(await readErrorMessage(response));
+  throw Object.assign(new Error(await readErrorMessage(response)), { status: response.status });
 }
 
-async function fetchFromServer(method, path, content) {
+async function fetchFromServer(method, path, content, classCode) {
+  const headers = {};
+  if (content) {
+    headers["Content-Type"] = "application/json";
+  }
+  if (classCode) {
+    headers["Student-Code"] = classCode;
+  }
+
   try {
     return await fetch(SERVER_ADDRESS + path, {
       method,
-      credentials: "include", // sends the sign-in cookie
-      headers: content ? { "Content-Type": "application/json" } : {},
+      credentials: classCode ? "omit" : "include", // whether to send the sign-in cookie
+      headers,
       body: content ? JSON.stringify(content) : undefined,
     });
   } catch (error) {

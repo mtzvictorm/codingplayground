@@ -84,6 +84,7 @@ Teachers sign in with Google. This needs a free key from Google. Without it, the
 - Logo: replace the files in `public/logo/`, keeping the same names. The night theme makes the lettering light by itself.
 - C# compiler: `runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`. It writes `public/csharp/`.
 - Class server: `server/`. This needs the .NET 10 SDK. It is the start of an optional class dashboard, and the published website doesn't use it yet. The teacher pages are `teacherPage.js`, `classPage.js` and `seatPage.js` in `src/pages/`, and `src/services/classServer.js` sends its requests.
+  - Joining a class: `src/pages/joinPage.js`. `src/services/studentClass.js` counts tries and sends them, only for students who joined.
   - The tables are in `server/Database/migrations/`. To change them, add a new numbered file, because each file runs only once.
   - `server/Progress/` checks student codes and answers the browser. The SQL for it is in `server/Database/`.
   - `server/Teachers/` signs teachers in, checks the invite code, and creates, changes and deletes classes.

@@ -2,7 +2,7 @@ import { createClassTable } from "../components/classTable.js";
 import { createConfirmButton } from "../components/confirmButton.js";
 import { formatDate } from "../components/formatDate.js";
 import { openTeacherPage, showLoadError, showStep } from "../components/pageStep.js";
-import { createField, createForm } from "../components/teacherForm.js";
+import { createField, createForm } from "../components/form.js";
 import { createElement } from "../createElement.js";
 import { deleteClass, getClass, setDeleteDate } from "../services/classServer.js";
 

@@ -1,4 +1,5 @@
-// Levels and saved progress. Progress stays in this browser: there are no accounts, and nothing is sent anywhere.
+// Levels and saved progress. Progress stays in this browser, and nothing here is sent anywhere.
+// For students who join a class, studentClass.js counts tries and sends them.
 
 const STORAGE_KEY = "coding-playground"; // changing this would lose every student's progress
 

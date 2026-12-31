@@ -1,7 +1,7 @@
 import { formatDate } from "../components/formatDate.js";
 import { openTeacherPage, showLoadError, showStep } from "../components/pageStep.js";
 import { createStudentCodes } from "../components/studentCodes.js";
-import { createField, createForm } from "../components/teacherForm.js";
+import { createField, createForm } from "../components/form.js";
 import { createElement } from "../createElement.js";
 import { createClass, getClasses, getTeacher, sendInviteCode, signInAddress, signOut } from "../services/classServer.js";
 
