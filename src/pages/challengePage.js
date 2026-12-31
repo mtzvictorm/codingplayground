@@ -8,6 +8,7 @@ import { loadCsharp, watchCsharpStatus } from "../services/csharpRunner.js";
 import { getCategoryName, getChallenges } from "../services/challenges.js";
 import { countSolved, getLevel, getSavedCode, markSolved, saveCode } from "../services/progress.js";
 import { runTests } from "../services/runTests.js";
+import { countRun } from "../services/studentClass.js";
 
 const EXAMPLE_COUNT = 3;
 
@@ -84,9 +85,11 @@ async function runAndSaveProgress(challenge, code) {
   isRunning = false;
 
   const levelBefore = getLevel(countSolved(getChallenges()));
-  if (result.status === "passed") {
+  const hasPassed = result.status === "passed";
+  if (hasPassed) {
     markSolved(challenge.id);
   }
+  countRun(challenge.id, hasPassed); // does nothing for students who aren't in a class
   const levelAfter = getLevel(countSolved(getChallenges()));
 
   updateHeaderLevel();

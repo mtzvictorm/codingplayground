@@ -12,7 +12,7 @@ export function createField(label, inputProperties) {
 export function createForm(fields, buttonText, onSubmit) {
   const button = createElement("button", { className: "button", textContent: buttonText });
   const errorMessage = createElement("p", { className: "bad", role: "alert" });
-  const form = createElement("form", { className: "teacher-form" }, ...fields, button, errorMessage);
+  const form = createElement("form", { className: "form" }, ...fields, button, errorMessage);
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();

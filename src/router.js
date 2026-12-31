@@ -3,6 +3,7 @@ import { showAboutPage } from "./pages/aboutPage.js";
 import { showHomePage } from "./pages/homePage.js";
 import { showClassPage } from "./pages/classPage.js";
 import { isCodeRunning, showChallengePage } from "./pages/challengePage.js";
+import { showJoinPage } from "./pages/joinPage.js";
 import { showSeatPage } from "./pages/seatPage.js";
 import { showTeacherPage } from "./pages/teacherPage.js";
 import { findChallenge } from "./services/challenges.js";
@@ -12,6 +13,7 @@ import { checkForUpdate } from "./services/siteUpdate.js";
 
 const SITE_NAME = "Coding Playground";
 const ABOUT_ADDRESS = "#/about";
+const JOIN_ADDRESS = "#/join";
 const TEACHER_ADDRESS = "#/teacher";
 const CLASS_ADDRESS = /^#\/teacher\/class\/(\d+)$/;
 const SEAT_ADDRESS = /^#\/teacher\/class\/(\d+)\/seat\/(\d+)$/;
@@ -45,6 +47,10 @@ export function startRouter() {
 export function findPage(address) {
   if (address === ABOUT_ADDRESS) {
     return { name: "about", title: `About | ${SITE_NAME}` };
+  }
+
+  if (address === JOIN_ADDRESS && hasClassServer) {
+    return { name: "join", title: `Join a class | ${SITE_NAME}` };
   }
 
   const teacherPage = hasClassServer ? findTeacherPage(address) : null;
@@ -94,6 +100,8 @@ function showCurrentPage() {
     closeCurrentPage = showChallengePage(pageContainer, page.challenge);
   } else if (page.name === "about") {
     showAboutPage(pageContainer);
+  } else if (page.name === "join") {
+    showJoinPage(pageContainer);
   } else if (page.name === "teacher") {
     showTeacherPage(pageContainer);
   } else if (page.name === "class") {
