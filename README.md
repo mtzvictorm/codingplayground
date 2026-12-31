@@ -88,6 +88,7 @@ Teachers sign in with Google. This needs a free key from Google. Without it, the
   - The tables are in `server/Database/migrations/`. To change them, add a new numbered file, because each file runs only once.
   - `server/Progress/` checks student codes and answers the browser. The SQL for it is in `server/Database/`.
   - `server/Teachers/` signs teachers in, checks the invite code, and creates, changes and deletes classes.
+  - Every hour, it deletes the classes whose date has passed. See `server/Database/ExpiredClasses.cs`.
   - It copies the challenge ids from `public/challenges/` into the database each time it starts.
 
 Don't edit `docs` by hand, because each build replaces it. Files in `public` are copied there as they are.

@@ -4,6 +4,7 @@ using Npgsql;
 
 const string LocalAddress = "http://localhost:5080";
 const string MadeUpClassesCommand = "add-made-up-classes";
+const double HoursBetweenDeletions = 1;
 const int MaxRequestBytes = 100_000; // progress for all 100 challenges needs less than 10,000
 
 var builder = WebApplication.CreateBuilder(args);
@@ -78,7 +79,15 @@ try
         Console.WriteLine("Teacher sign-in is off, because no Google key is set.");
     }
 
+    var expiredClasses = new ExpiredClasses(database, app.Logger);
+    await expiredClasses.Delete();
+
+    // The tests use this setting to wait less than an hour.
+    var hoursBetween = app.Configuration.GetValue("HoursBetweenDeletions", HoursBetweenDeletions);
+    var regularDeletion = expiredClasses.DeleteRegularly(TimeSpan.FromHours(hoursBetween), app.Lifetime.ApplicationStopping);
+
     await app.RunAsync();
+    await regularDeletion; // lets a deletion that already started finish
     return 0;
 }
 catch (NpgsqlException error)
