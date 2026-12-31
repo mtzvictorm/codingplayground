@@ -46,7 +46,10 @@ function showSignIn(page) {
 }
 
 function showInviteForm(page) {
-  const inviteField = createField("Invite code", { name: "inviteCode", required: true, autocomplete: "off" });
+  const inviteField = createField("Invite code", {
+    // Capital and small letters matter in this code, so a tablet must not change them.
+    name: "inviteCode", required: true, autocomplete: "off", autocapitalize: "none", autocorrect: false, spellcheck: false,
+  });
 
   showStep(page,
     createElement("h1", { textContent: "Enter your invite code" }),

@@ -1,14 +1,14 @@
 import { createElement } from "../createElement.js";
 import { formatCall, formatValue } from "./formatCall.js";
 
-const COLUMN_TITLES = ["Test", "Expected", "Your result", ""];
+const COLUMN_TITLES = ["Test", "Expected", "Your result", "Passed?"];
 
 /** Creates the table of tests. Hidden tests show only whether they passed, and any error. */
 export function createResultsTable(tests, challenge) {
   const visibleTests = tests.filter((test) => !test.hidden);
   const hiddenTests = tests.filter((test) => test.hidden);
 
-  const titleCells = COLUMN_TITLES.map((textContent) => createElement("th", { textContent }));
+  const titleCells = COLUMN_TITLES.map((textContent) => createElement("th", { scope: "col", textContent }));
   const rows = [
     ...visibleTests.flatMap((test) => createVisibleRows(test, challenge)),
     ...hiddenTests.map((test, index) => createHiddenRow(test, index + 1)),

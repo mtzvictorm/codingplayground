@@ -1,3 +1,7 @@
+/*
+ * Text sizes use rem, so they follow the text size a student chose in the browser's settings. 1rem is usually 16px.
+ */
+
 /* Every color on the site is here. Each one has a day value and a night value. */
 :root {
   color-scheme: light;
@@ -12,6 +16,8 @@
   --good: #14713d;
   --bad: #b3261e;
   --unreached: #9aa6b5;
+
+  --code-type: #007a4d; /* the editor's other day colors are its own */
 }
 :root[data-theme="night"] {
   color-scheme: dark;
@@ -42,7 +48,7 @@
 body {
   margin: 0;
   font:
-    16px/1.5 system-ui,
+    1rem/1.5 system-ui,
     sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -82,6 +88,22 @@ header img {
   clip-path: inset(0 0 0 var(--robot-width));
   mask: url("/logo/logo.svg") 0 0 / 100% 100% no-repeat;
 }
+/* High-contrast mode picks its own background, so there the lettering uses the system's text color in both themes. */
+@media (forced-colors: active) {
+  .logo img {
+    clip-path: inset(0 calc(100% - var(--robot-width)) 0 0);
+  }
+  .logo::after,
+  :root[data-theme="night"] .logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: CanvasText;
+    clip-path: inset(0 0 0 var(--robot-width));
+    mask: url("/logo/logo.svg") 0 0 / 100% 100% no-repeat;
+    forced-color-adjust: none;
+  }
+}
 .header-side {
   display: flex;
   align-items: center;
@@ -90,22 +112,22 @@ header img {
 #theme-button {
   padding: 4px 12px;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .mission {
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1.45;
 }
 #level,
 .mute {
   color: var(--mute);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 a {
   color: var(--accent);
 }
 .home {
-  max-width: 760px;
+  max-width: 47.5rem;
   margin: 32px auto;
   padding: 0 24px;
 }
@@ -113,17 +135,17 @@ a {
   display: grid;
   grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
   gap: 24px;
-  max-width: 1200px;
+  max-width: 75rem;
   margin: 24px auto;
   padding: 0 24px;
 }
 h1 {
   margin: 0 0 8px;
-  font-size: 26px;
+  font-size: 1.625rem;
   line-height: 1.25;
 }
 h2 {
-  font-size: 16px;
+  font-size: 1rem;
   margin: 24px 0 6px;
 }
 .category {
@@ -145,7 +167,7 @@ ul {
   gap: 8px;
   padding: 0;
   margin: 12px 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--mute);
 }
 .levels li {
@@ -157,7 +179,7 @@ ul {
   display: inline-block;
   padding: 2px 10px;
   border-radius: 12px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #1c2430; /* badges are light in both themes, so their text stays dark */
   border: 1px solid transparent;
@@ -203,7 +225,7 @@ ul {
   margin: 0 10px 0 4px;
 }
 .category-box summary span {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .category-box .list {
   margin: 0;
@@ -233,13 +255,13 @@ ul {
   background: var(--hover);
 }
 .list span + span {
-  font-size: 14px;
+  font-size: 0.875rem;
   white-space: nowrap;
 }
 .code,
 .code li {
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 #editor {
   background: var(--surface);
@@ -253,7 +275,7 @@ ul {
 }
 .cm-editor {
   min-height: 240px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 :root[data-theme="night"] #editor .cm-gutters {
   border-color: var(--line);
@@ -298,7 +320,7 @@ footer {
   justify-content: center;
   padding: 20px 24px;
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 footer[hidden] {
   display: none;
@@ -340,7 +362,7 @@ footer[hidden] {
   white-space: nowrap;
 }
 .levelup {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 .next {
@@ -361,7 +383,7 @@ td {
   border-bottom: 1px solid var(--line);
 }
 th {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--mute);
 }
 th,
@@ -370,7 +392,7 @@ td:last-child:not([colspan]) {
 }
 .printed {
   color: var(--mute);
-  font-size: 14px;
+  font-size: 0.875rem;
   white-space: pre-wrap;
 }
 summary {
@@ -413,7 +435,7 @@ input {
   overflow-wrap: anywhere;
 }
 .class-list span {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .wide-table {
   overflow-x: auto;
@@ -421,6 +443,31 @@ input {
 .wide-table th,
 .wide-table td {
   white-space: nowrap;
+}
+/* In the class table, the headings and the seat numbers stay in view while the teacher scrolls. */
+.class-table {
+  overflow: visible;
+}
+.class-table table {
+  border-collapse: separate; /* sticky cells lose their borders when borders are collapsed */
+  border-spacing: 0;
+}
+.class-table th {
+  position: sticky;
+  background: var(--surface);
+}
+.class-table thead th {
+  top: 0;
+  z-index: 1;
+}
+.class-table th:first-child {
+  left: 0;
+}
+.class-table thead th:first-child {
+  z-index: 2; /* the corner stays above both */
+}
+.class-table a {
+  scroll-margin-top: 5rem; /* so the headings don't cover a seat reached with the Tab key */
 }
 .out-of {
   display: block;
@@ -430,7 +477,7 @@ input {
   margin: 12px 0;
 }
 .new-code {
-  font-size: 20px;
+  font-size: 1.25rem;
   white-space: nowrap;
 }
 [tabindex="-1"]:focus {
@@ -453,7 +500,7 @@ input {
     break-inside: avoid;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   header img {
     height: 36px;
   }
@@ -468,7 +515,12 @@ input {
     grid-template-columns: minmax(0, 1fr);
   }
   .levels {
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+  }
+  /* The class table is wider than a phone, so it scrolls inside its own box. */
+  .class-table {
+    max-height: 80dvh;
+    overflow: auto;
   }
   .home,
   .challenge,
