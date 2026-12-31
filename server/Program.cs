@@ -60,7 +60,9 @@ try
     if (isTeacherSignInOn)
     {
         TeacherSignIn.CheckSettings(app.Configuration);
-        TeacherEndpoints.Map(app, new TeacherTable(database), new InviteCode(app.Configuration["TeacherInviteCode"]));
+        var teacherAccess = new TeacherAccess(new TeacherTable(database));
+        TeacherEndpoints.Map(app, teacherAccess, new InviteCode(app.Configuration["TeacherInviteCode"]));
+        ClassEndpoints.Map(app, new ClassTable(database), teacherAccess, studentCodes);
     }
     else
     {

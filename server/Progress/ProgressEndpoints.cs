@@ -33,14 +33,14 @@ static partial class ProgressEndpoints
         {
             if (wrongCodeLimit.MustWait(request))
             {
-                return Refuse(StatusCodes.Status429TooManyRequests, "Too many wrong codes. Wait 10 minutes and try again.");
+                return Answers.Refuse(StatusCodes.Status429TooManyRequests, "Too many wrong codes. Wait 10 minutes and try again.");
             }
 
             var codeHash = studentCodes.Hash(request.Headers[CodeHeader].ToString());
             if (!await progressTable.HasSeat(codeHash))
             {
                 wrongCodeLimit.CountWrongCode(request);
-                return Refuse(StatusCodes.Status401Unauthorized, "This code doesn't work. Check it, or ask your teacher for a new one.");
+                return Answers.Refuse(StatusCodes.Status401Unauthorized, "This code doesn't work. Check it, or ask your teacher for a new one.");
             }
 
             return await action(codeHash);
@@ -74,8 +74,6 @@ static partial class ProgressEndpoints
         }
         return null;
     }
-
-    static IResult Refuse(int statusCode, string message) => Results.Json(new { message }, statusCode: statusCode);
 
     // Small letters, digits and dashes, such as "dog-years".
     [GeneratedRegex(@"^[a-z0-9-]{1,50}\z")]

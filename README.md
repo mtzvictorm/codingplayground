@@ -86,7 +86,7 @@ Teachers sign in with Google. This needs a free key from Google. Without it, the
 - Class server: `server/`. This needs the .NET 10 SDK. It is the start of an optional class dashboard, and the website doesn't use it yet.
   - The tables are in `server/Database/migrations/`. To change them, add a new numbered file, because each file runs only once.
   - `server/Progress/` checks student codes and answers the browser. The SQL for it is in `server/Database/`.
-  - `server/Teachers/` signs teachers in and checks the invite code.
+  - `server/Teachers/` signs teachers in, checks the invite code, and creates, changes and deletes classes.
   - It copies the challenge ids from `public/challenges/` into the database each time it starts.
 
 Don't edit `docs` by hand, because each build replaces it. Files in `public` are copied there as they are.
