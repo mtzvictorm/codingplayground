@@ -738,7 +738,7 @@ legend,
 /* A page with short notes beside its main part. */
 .with-notes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 18.75rem;
+  grid-template-columns: minmax(0, 1fr) 20rem;
   align-items: start;
   gap: 48px;
 }
