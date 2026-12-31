@@ -1,6 +1,7 @@
 import { createConfirmButton } from "../components/confirmButton.js";
 import { formatDate } from "../components/formatDate.js";
 import { openTeacherPage, showLoadError, showStep } from "../components/pageStep.js";
+import { createRobotMessage } from "../components/robotMessage.js";
 import { createElement } from "../createElement.js";
 import { getCategoryName, getChallenges } from "../services/challenges.js";
 import { deleteSeat, getSeat, replaceCode } from "../services/classServer.js";
@@ -27,10 +28,12 @@ function showSeat(page, classId, seatNumber, { unsolved, solved }) {
 
   showStep(page,
     createElement("p", {}, createElement("a", { href: classAddress, textContent: "← Back to the class" })),
-    createElement("h1", { textContent: `Seat ${seatNumber}` }),
-    createElement("p", {
-      textContent: `${solved.length} of ${totalChallenges} solved, ${unsolved.length} tried but not solved, ${notStarted} not started.`,
-    }),
+    createRobotMessage("hello",
+      createElement("h1", { textContent: `Seat ${seatNumber}` }),
+      createElement("p", {
+        textContent: `${solved.length} of ${totalChallenges} solved, ${unsolved.length} tried but not solved, ${notStarted} not started.`,
+      }),
+    ),
     createElement("h2", { textContent: "Not solved yet" }),
     createProgressTable(unsolved, "No unsolved challenges."),
     createElement("h2", { textContent: "Solved" }),
