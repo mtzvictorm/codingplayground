@@ -1,16 +1,19 @@
+import { isButtonOff, setButtonOff } from "../components/buttonState.js";
 import { openCategory } from "../components/categorySection.js";
-import { createCodeEditor } from "../components/codeEditor.js";
 import { formatCall, formatValue } from "../components/formatCall.js";
 import { updateHeaderLevel } from "../components/headerLevel.js";
-import { showResults } from "../components/results.js";
+import { describeResults, showResults } from "../components/results.js";
 import { createElement } from "../createElement.js";
 import { loadCsharp, watchCsharpStatus } from "../services/csharpRunner.js";
 import { getCategoryName, getChallenges } from "../services/challenges.js";
-import { countSolved, getLevel, getSavedCode, markSolved, saveCode } from "../services/progress.js";
+import { countSolved, getLevel, getSavedCode, isProgressSaved, markSolved, saveCode } from "../services/progress.js";
 import { runTests } from "../services/runTests.js";
+import { checkForUpdate } from "../services/siteUpdate.js";
 import { countRun } from "../services/studentClass.js";
+import { isNightTheme, watchTheme } from "../services/theme.js";
 
 const EXAMPLE_COUNT = 3;
+const EDITOR_ERROR = "The editor couldn't load. Check your internet connection, then refresh the page.";
 
 let csharpStatus = { name: "loading" };
 let isRunning = false;
@@ -32,31 +35,60 @@ export function showChallengePage(container, challenge) {
   openCategory(challenge.category); // so the student comes back to the same category
   loadCsharp(); // only here, so the other pages stay light
 
-  const editorBox = createElement("div", { id: "editor" });
-  const editor = createCodeEditor(editorBox, {
-    code: getSavedCode(challenge.id) ?? challenge.starterCode,
-    onChange: (code) => saveCode(challenge.id, code),
-  });
+  let editor; // appears when its download finishes
+  const editorBox = createElement("div", { id: "editor" },
+    createElement("p", { className: "mute", textContent: "Loading the editor…" }),
+  );
 
   const runButton = createElement("button", { id: "run" });
   const resetButton = createElement("button", { textContent: "Start over" });
   const statusText = createElement("span", { id: "status", className: "mute", role: "status" });
-  const results = createElement("div", { id: "results", ariaLive: "polite" });
+  const percentText = createElement("span", { className: "mute" }); // outside the status, so screen readers don't read every number
+  const results = createElement("div", { id: "results" });
+  const resultsAnnouncement = createElement("p", { className: "visually-hidden", role: "status" });
 
   function refresh() {
-    runButton.disabled = isRunning || csharpStatus.name !== "ready";
+    setButtonOff(runButton, isRunning || !editor || csharpStatus.name !== "ready");
+    setButtonOff(resetButton, !editor);
     runButton.textContent = isRunning ? "Running…" : "Run";
-    statusText.textContent = describeCsharpStatus(csharpStatus);
+    showText(statusText, describeCsharpStatus(csharpStatus));
+    percentText.textContent = describePercentLoaded(csharpStatus);
+  }
+
+  async function showEditor() {
+    const createCodeEditor = await loadCodeEditor();
+    if (refreshOpenPage !== refresh) {
+      return; // the student has already left this page
+    }
+    if (!createCodeEditor) {
+      editorBox.replaceChildren(createElement("p", { className: "bad", role: "alert", textContent: EDITOR_ERROR }));
+      return;
+    }
+
+    editorBox.replaceChildren();
+    editor = createCodeEditor(editorBox, {
+      code: getSavedCode(challenge.id) ?? challenge.starterCode,
+      isNight: isNightTheme(),
+      onChange: (code) => saveCode(challenge.id, code),
+    });
+    refresh();
   }
 
   runButton.addEventListener("click", async () => {
+    if (isButtonOff(runButton)) {
+      return;
+    }
+
+    resultsAnnouncement.textContent = ""; // so the same result twice in a row is still read aloud
     const { result, newLevel } = await runAndSaveProgress(challenge, editor.getCode());
     const isStillOpen = refreshOpenPage === refresh;
     if (isStillOpen) {
       showResults(results, { result, challenge, newLevel });
+      resultsAnnouncement.textContent = describeResults(results);
     }
   });
-  resetButton.addEventListener("click", () => editor.setCode(challenge.starterCode));
+  resetButton.addEventListener("click", () => editor?.setCode(challenge.starterCode));
+  const stopWatchingTheme = watchTheme(() => editor?.setNight(isNightTheme()));
 
   container.replaceChildren(
     createElement("div", { className: "challenge" },
@@ -64,18 +96,34 @@ export function showChallengePage(container, challenge) {
       createElement("section", {},
         editorBox,
         createKeyboardTip(),
-        createElement("div", { className: "bar" }, runButton, resetButton, statusText),
+        createElement("div", { className: "bar" }, runButton, resetButton, statusText, percentText),
+        resultsAnnouncement,
         results,
       ),
     ),
   );
   refreshOpenPage = refresh;
   refresh();
+  showEditor();
 
   return () => {
     refreshOpenPage = undefined;
-    editor.close();
+    stopWatchingTheme();
+    editor?.close();
   };
+}
+
+/** Downloads the code editor the first time it is needed. Returns null if that fails. */
+async function loadCodeEditor() {
+  try {
+    const { createCodeEditor } = await import("../components/codeEditor.js");
+    return createCodeEditor;
+  } catch (error) {
+    console.error(error);
+    // A page that stayed open during an update asks for an editor file that is gone. Refreshing gets the new one.
+    await checkForUpdate(() => isProgressSaved() && !isRunning);
+    return null;
+  }
 }
 
 async function runAndSaveProgress(challenge, code) {
@@ -124,17 +172,28 @@ function createKeyboardTip() {
   });
 }
 
-function describeCsharpStatus({ name, loaded, total }) {
+// Changing the text only when it is different stops screen readers from repeating it.
+function showText(element, text) {
+  if (element.textContent !== text) {
+    element.textContent = text;
+  }
+}
+
+function describeCsharpStatus({ name }) {
   if (name === "ready") {
     return "C# is ready";
   }
   if (name === "failed") {
     return "C# couldn't load. Refresh the page to try again.";
   }
-  if (!total) {
-    return "Getting C# ready…";
+  return "Getting C# ready…";
+}
+
+function describePercentLoaded({ name, loaded, total }) {
+  if (name !== "loading" || !total) {
+    return "";
   }
 
   const percentLoaded = Math.min(100, Math.round((100 * loaded) / total));
-  return `Getting C# ready (${percentLoaded}%)…`;
+  return `${percentLoaded}%`;
 }

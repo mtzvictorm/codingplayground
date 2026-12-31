@@ -1,4 +1,5 @@
 import { updateHeaderLevel } from "./components/headerLevel.js";
+import { focusHeading } from "./components/pageStep.js";
 import { showAboutPage } from "./pages/aboutPage.js";
 import { showHomePage } from "./pages/homePage.js";
 import { showClassPage } from "./pages/classPage.js";
@@ -33,6 +34,7 @@ export function startRouter() {
 
   window.addEventListener("hashchange", () => {
     showCurrentPage();
+    focusHeading(pageContainer); // tells screen readers that the page changed
     checkForUpdate(canRefreshSafely);
   });
 

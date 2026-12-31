@@ -1,6 +1,7 @@
 import { createCategorySection } from "../components/categorySection.js";
 import { updateHeaderLevel } from "../components/headerLevel.js";
 import { createLevelSteps } from "../components/levelSteps.js";
+import { focusHeading } from "../components/pageStep.js";
 import { createResetProgress } from "../components/resetProgress.js";
 import { createElement } from "../createElement.js";
 import { categories, getChallenges } from "../services/challenges.js";
@@ -21,6 +22,7 @@ export function showHomePage(container) {
   const resetProgress = createResetProgress(() => {
     updateHeaderLevel();
     showHomePage(container);
+    focusHeading(container);
     window.scrollTo(0, 0);
   });
 

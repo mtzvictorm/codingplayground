@@ -156,6 +156,55 @@ async function studentFixes() {
   assert.equal(await page.evaluate(() => document.activeElement.id), "run");
 }
 
+// The keyboard focus follows the student, screen readers hear the important parts, and only challenge pages load the editor.
+async function keyboardAndScreenReaders() {
+  const s = await open(), { page } = s, editorFiles = [];
+  page.on("request", (r) => { if (r.url().includes("codeEditor")) editorFiles.push(r.url()); });
+  await page.reload(); await page.waitForSelector(".home");
+  const focused = () => page.evaluate(() => document.activeElement.textContent);
+  const press = async (selector) => { await page.focus(selector); await page.keyboard.press("Enter"); };
+
+  await press("text=Erase my progress"); assert.match(await focused(), /^Erase all your solved/);
+  await press("text=Keep it"); assert.equal(await focused(), "Erase my progress");
+  await press("footer a"); await page.waitForSelector("text=What we save"); assert.equal(await focused(), "For parents and teachers");
+  assert.deepEqual(editorFiles, [], "the list and About page don't load the editor");
+
+  await page.evaluate(() => {
+    window.statusTexts = [];
+    new MutationObserver(() => { const text = document.querySelector("#status")?.textContent; if (text && text !== window.statusTexts.at(-1)) window.statusTexts.push(text); })
+      .observe(document.body, { subtree: true, childList: true, characterData: true });
+  });
+  await s.visit(challenges[0]); assert.equal(await focused(), challenges[0].title, "opening a challenge moves the focus to its title");
+  await s.ready(); await page.waitForSelector(".cm-content");
+  assert.deepEqual(await page.evaluate(() => window.statusTexts), ["Getting C# ready…", "C# is ready"], "the percentage isn't read aloud");
+  assert.equal(editorFiles.length, 1, "the editor loads once");
+
+  const announcement = () => page.innerText("p[role=status]");
+  for (let i = 0; i < 2; i++) { // the second time, the focus has to still be on the button
+    if (i === 0) await page.focus("#run");
+    await page.evaluate(() => document.querySelector("#results").replaceChildren());
+    await page.keyboard.press("Enter"); await page.waitForSelector("#results .summary");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "run", "Run keeps the focus");
+    assert.match(await announcement(), /^\d of \d tests passed$/, "the table isn't read aloud");
+  }
+}
+
+// If the editor can't load, the student sees what to do. After an update, the page refreshes to get the new editor.
+async function editorLoadError() {
+  const s = await open(), { page } = s; let loads = 0;
+  await page.route("**/codeEditor*", (r) => r.fulfill({ status: 404, body: "Not found" }));
+  page.on("load", () => loads++);
+  await page.goto(`${url}/#/challenge/${challenges[0].id}`);
+  assert.match(await page.innerText("#editor [role=alert]"), /couldn't load.*refresh the page/); assert.equal(loads, 0);
+  await page.goto(url + "/#/"); await page.waitForSelector(".home");
+  await page.route((u) => u.pathname === new URL(url + "/").pathname, async (r) => {
+    const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace(/\?v=\w+/, "?v=cccc3333") });
+  });
+  await page.evaluate((id) => { location.hash = `#/challenge/${id}`; }, challenges[1].id);
+  await page.waitForFunction(() => document.querySelector("script[src*=cccc3333]"));
+  assert.ok(page.url().endsWith(challenges[1].id), "the student stays on the same challenge");
+}
+
 // The night theme is readable, starts with the device's setting, and remembers the student's choice.
 async function nightTheme() {
   const context = await browser.newContext({ colorScheme: "dark", viewport: { width: 1200, height: 860 } }), page = await context.newPage();
@@ -170,7 +219,7 @@ async function nightTheme() {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), found = new Set();
     while (walker.nextNode()) {
       const element = walker.currentNode.parentElement;
-      if (!walker.currentNode.data.trim() || !element.checkVisibility() || element.closest("script, button:disabled")) continue;
+      if (!walker.currentNode.data.trim() || !element.checkVisibility() || element.closest("script, button[aria-disabled=true]")) continue;
       const backgrounds = []; for (let e = element; e; e = e.parentElement) backgrounds.unshift(getComputedStyle(e).backgroundColor);
       const a = light(paint(backgrounds)), b = light(paint([...backgrounds, getComputedStyle(element).color]));
       const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
@@ -238,7 +287,7 @@ async function updates() {
   assert.equal(loads, 2, "at most one refresh for each version");
 }
 
-const jobs = [levelUps, pages, updates, studentFixes, loadError, nightTheme, ...categories.map(everyChallenge)];
+const jobs = [levelUps, pages, updates, studentFixes, keyboardAndScreenReaders, editorLoadError, loadError, nightTheme, ...categories.map(everyChallenge)];
 await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); })); // four tabs at a time
 assert.deepEqual(pageErrors, []);
 await browser.close();

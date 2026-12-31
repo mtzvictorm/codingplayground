@@ -1,4 +1,5 @@
 import { createElement } from "../createElement.js";
+import { isButtonOff, setButtonOff } from "./buttonState.js";
 
 /** Creates a label with its text box. */
 export function createField(label, inputProperties) {
@@ -16,7 +17,11 @@ export function createForm(fields, buttonText, onSubmit) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    button.disabled = true;
+    if (isButtonOff(button)) {
+      return;
+    }
+
+    setButtonOff(button, true);
     errorMessage.textContent = "";
 
     try {
@@ -25,7 +30,7 @@ export function createForm(fields, buttonText, onSubmit) {
       console.error(error);
       errorMessage.textContent = error.message;
     } finally {
-      button.disabled = false;
+      setButtonOff(button, false);
     }
   });
 
