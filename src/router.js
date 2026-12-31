@@ -20,8 +20,12 @@ const CLASS_ADDRESS = /^#\/teacher\/class\/(\d+)$/;
 const SEAT_ADDRESS = /^#\/teacher\/class\/(\d+)\/seat\/(\d+)$/;
 const CHALLENGE_ADDRESS = /^#\/challenge\/([\w-]+)$/;
 
+// The address of the menu link for each page that has one.
+const MENU_ADDRESSES = { home: "#/", about: ABOUT_ADDRESS };
+
 const pageContainer = document.getElementById("app");
 const headerLevel = document.getElementById("level");
+const menu = document.getElementById("menu");
 const footer = document.getElementById("footer");
 
 let currentPageName;
@@ -95,6 +99,8 @@ function showCurrentPage() {
   currentPageName = page.name;
   document.title = page.title;
   footer.hidden = page.name === "challenge"; // no donation link next to the challenges
+  menu.hidden = page.name === "challenge"; // so students can focus on the challenge
+  markCurrentMenuLink(page.name);
   headerLevel.hidden = page.isForTeachers === true; // levels are for students
   updateHeaderLevel();
 
@@ -115,6 +121,17 @@ function showCurrentPage() {
   }
 
   window.scrollTo(0, 0);
+}
+
+// Underlines the menu link of the open page, and tells screen readers which one it is.
+function markCurrentMenuLink(pageName) {
+  for (const link of menu.querySelectorAll("a")) {
+    if (link.getAttribute("href") === MENU_ADDRESSES[pageName]) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
 }
 
 // The site refreshes itself only on the challenge list, where it can't interrupt anyone's code.

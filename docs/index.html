@@ -6,6 +6,7 @@
 <link rel="icon" href="./logo/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="./logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./logo/icon-180.png">
+<link rel="preload" href="./fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 // Picks the theme before the page appears, so it never flashes bright at night.
 // src/services/theme.js uses the same storage key.
@@ -20,13 +21,33 @@
   document.documentElement.dataset.theme = savedTheme ?? deviceTheme;
 })();
 </script>
-  <script type="module" crossorigin src="./main.js?v=1986227cc5"></script>
-  <link rel="stylesheet" crossorigin href="./main.css?v=1986227cc5">
+  <script type="module" crossorigin src="./main.js?v=dcd519aca3"></script>
+  <link rel="stylesheet" crossorigin href="./main.css?v=dcd519aca3">
 </head>
 <body>
-<header><a class="logo" href="#/"><img src="./logo/logo.svg" alt="Coding Playground" width="162" height="44"></a><div class="header-side"><div id="level"></div><button id="theme-button"></button></div></header>
+<header><a class="logo" href="#/"><img src="./logo/logo.svg" alt="Coding Playground" width="162" height="44"></a><nav id="menu" aria-label="Main"><a href="#/">Challenges</a><a href="#/about">About</a></nav><div class="header-side"><div id="level"></div><button id="theme-button"></button></div></header>
 <main id="app"><p class="home">Loading challenges…</p></main>
 <footer id="footer"><a href="#/about">For parents and teachers</a><a href="https://ko-fi.com/codingplayground" target="_blank" rel="noopener noreferrer">Support this site</a></footer>
+<!-- The robot teacher. Its colors are in main.css. The logo's curly braces are its arms, and its left eye is the > symbol. -->
+<template id="robot"><svg viewBox="8 0 284 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<ellipse class="robot-shadow" cx="115" cy="290" rx="74" ry="8"/>
+<path class="robot-joint" d="M92 232V276M138 232V276" stroke-width="14"/>
+<path class="robot-shell" d="M70 286Q72 268 92 268H104V286ZM160 286Q158 268 138 268H126V286Z"/>
+<path class="robot-joint" d="M115 140V160" stroke-width="28" stroke-linecap="butt"/>
+<path class="robot-arm" transform="translate(31 200)" d="M26 -44 C6 -44 12 -22 12 -12 C12 -4 6 0 -4 0 C6 0 12 4 12 12 C12 22 6 44 26 44"/>
+<path class="robot-pointer" d="M206 200L286 128"/>
+<path class="robot-arm" transform="translate(199 200) scale(-1 1)" d="M26 -44 C6 -44 12 -22 12 -12 C12 -4 6 0 -4 0 C6 0 12 4 12 12 C12 22 6 44 26 44"/>
+<rect class="robot-shell" x="62" y="154" width="106" height="88" rx="26"/>
+<rect class="robot-screen" x="84" y="176" width="62" height="40" rx="10"/>
+<path class="robot-light" stroke-width="4" d="M107 187a10 10 0 1 0 0 18M122 185V207M131 185V207M116 191.5H137M116 200.5H137"/>
+<path class="robot-joint" d="M115 34V18" stroke-width="8"/>
+<circle class="robot-lamp" cx="115" cy="13" r="10"/>
+<rect class="robot-shell" x="38" y="32" width="154" height="112" rx="38"/>
+<rect class="robot-screen" x="52" y="45" width="126" height="86" rx="27"/>
+<path class="robot-light" stroke-width="10" d="M78 66L92 78L78 90"/>
+<path stroke="#fff" stroke-width="9" d="M94 106Q115 122 136 106"/>
+<circle fill="#fff" cx="142" cy="78" r="9"/>
+</svg></template>
 <template id="about"><div class="home">
 <h1>For parents and teachers</h1>
 <p class="mission">Coding Playground gives every middle and high school student a free, welcoming place to learn to code by doing. Through short challenges, instant feedback and levels to climb, we help beginners build real skills and the confidence to keep going.</p>

@@ -5,33 +5,71 @@
 /* Every color on the site is here. Each one has a day value and a night value. */
 :root {
   color-scheme: light;
-  --ink: #1c2430;
-  --mute: #566173;
-  --line: #d5dbe3;
-  --bg: #f5f7fa;
+  --ink: #1b2030;
+  --mute: #4f5b6e;
+  --line: #c9d6d8;
+  --bg: #e6f2ef;
   --surface: #fff;
-  --hover: #eef3fa;
-  --accent: #1f5fbf;
-  --button: #1f5fbf;
+  --hover: #f0f8f6;
+  --accent: #0a6455;
+  --button: #0b7060;
+  --button-ink: #fff;
   --good: #14713d;
   --bad: #b3261e;
-  --unreached: #9aa6b5;
+  --unreached: #74828f;
+  --reached: #0fa58a;
+  --focus: #1b2030;
+
+  --board: #fff;
+  --board-ink: #1b2030;
+  --board-accent: #0a6455;
+  --board-button: #0b7060;
+  --board-button-ink: #fff;
+  --board-frame: #8e9dab;
+  --board-tray: #b9c4ce;
+
+  --robot-shell: #0fa58a;
+  --robot-edge: #0b7f6b;
+  --robot-joint: #1b2030;
+  --robot-arm: #1b2030;
+  --robot-lamp: #ffc21f;
+  --robot-pointer: #c98a1b;
+  --robot-shadow: #1b203022;
 
   --code-type: #007a4d; /* the editor's other day colors are its own */
 }
 :root[data-theme="night"] {
   color-scheme: dark;
-  --ink: #e4e9f0;
+  --ink: #e8edf4;
   --mute: #a3afbf;
-  --line: #364152;
-  --bg: #12161d;
-  --surface: #1b212b;
-  --hover: #252e3b;
-  --accent: #8ab8ff;
-  --button: #2b68c5;
-  --good: #6fd296;
+  --line: #36425a;
+  --bg: #151a29;
+  --surface: #1f2638;
+  --hover: #29324a;
+  --accent: #5fdcc3;
+  --button: #5fdcc3;
+  --button-ink: #10231f;
+  --good: #74dc9c;
   --bad: #ff9b92;
   --unreached: #7d8a9c;
+  --reached: #ffd24a;
+  --focus: #ffd24a;
+
+  --board: #17403a;
+  --board-ink: #f3f7f2;
+  --board-accent: #ffd978;
+  --board-button: #ffd24a;
+  --board-button-ink: #1b2030;
+  --board-frame: #7a5b3a;
+  --board-tray: #966f45;
+
+  --robot-shell: #2c7f78;
+  --robot-edge: #5fdcc3;
+  --robot-joint: #5f6e8a;
+  --robot-arm: #c5d0e0;
+  --robot-lamp: #ffe28a;
+  --robot-pointer: #e0b45c;
+  --robot-shadow: #0006;
 
   --code-keyword: #d3a4ff;
   --code-type: #6fd6b4;
@@ -41,6 +79,13 @@
   --code-constant: #b3b5ff;
   --code-comment: #c9a77a;
   --code-other: #b4bfcc;
+}
+/* The headings use the same lettering as the logo. Until it loads, they use the device's own font. */
+@font-face {
+  font-family: "Baloo 2";
+  src: url("/fonts/baloo-2.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
 }
 * {
   box-sizing: border-box;
@@ -53,11 +98,21 @@ body {
   color: var(--ink);
   background: var(--bg);
 }
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+h1,
+h2,
+#menu,
+.button,
+.levels strong {
+  font-family: "Baloo 2", system-ui, sans-serif;
+}
 header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 12px 24px;
   flex-wrap: wrap;
   padding: 12px 24px;
   background: var(--surface);
@@ -104,8 +159,31 @@ header img {
     forced-color-adjust: none;
   }
 }
+#menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+#menu[hidden] {
+  display: none;
+}
+#menu a {
+  padding: 4px 0;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+#menu a:hover {
+  border-color: var(--line);
+}
+#menu a[aria-current] {
+  border-color: var(--reached);
+}
 .header-side {
   display: flex;
+  margin-left: auto;
   align-items: center;
   gap: 16px;
 }
@@ -131,6 +209,96 @@ a {
   margin: 32px auto;
   padding: 0 24px;
 }
+.challenge-list {
+  max-width: 67.5rem;
+}
+/* The robot teacher and its board. */
+.lesson {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  align-items: end;
+  margin-bottom: 44px;
+}
+.robot {
+  position: relative; /* so the pointer is in front of the board */
+  z-index: 1;
+  width: 17.5rem;
+  margin-bottom: -22px; /* the robot stands on the floor, below the board */
+}
+.robot svg {
+  display: block;
+  overflow: visible; /* so the lamp's glow isn't cut off */
+}
+.robot-shell {
+  fill: var(--robot-shell);
+  stroke: var(--robot-edge);
+  stroke-width: 4;
+}
+.robot-screen {
+  fill: #1b2030;
+}
+.robot-light {
+  stroke: #ffd24a;
+}
+.robot-joint {
+  stroke: var(--robot-joint);
+}
+.robot-arm {
+  stroke: var(--robot-arm);
+  stroke-width: 13;
+}
+.robot-pointer {
+  stroke: var(--robot-pointer);
+  stroke-width: 6;
+}
+.robot-shadow {
+  fill: var(--robot-shadow);
+}
+.robot-lamp {
+  fill: var(--robot-lamp);
+}
+:root[data-theme="night"] .robot-lamp {
+  filter: drop-shadow(0 0 7px #ffd24a);
+}
+.board {
+  /* Text, links and buttons on the board use the board's own colors. */
+  --ink: var(--board-ink);
+  --accent: var(--board-accent);
+  --button: var(--board-button);
+  --button-ink: var(--board-button-ink);
+  --focus: var(--board-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  position: relative;
+  min-height: 14.75rem;
+  padding: 24px 32px;
+  color: var(--ink);
+  background: var(--board);
+  border: 9px solid var(--board-frame);
+  border-radius: 12px;
+}
+.board::after {
+  content: ""; /* the tray for markers and chalk */
+  position: absolute;
+  inset: auto 12% -19px;
+  height: 11px;
+  background: var(--board-tray);
+  border-radius: 0 0 6px 6px;
+}
+.board h1 {
+  max-width: 22ch;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.board p {
+  margin: 0 0 12px;
+}
+.board p:last-child {
+  margin: 4px 0 0;
+}
 .challenge {
   display: grid;
   grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
@@ -145,16 +313,12 @@ h1 {
   line-height: 1.25;
 }
 h2 {
-  font-size: 1rem;
+  font-size: 1.1875rem;
+  line-height: 1.25;
   margin: 24px 0 6px;
 }
 .category {
   margin-top: 16px;
-}
-progress {
-  width: 100%;
-  height: 12px;
-  accent-color: var(--accent);
 }
 ul {
   padding-left: 20px;
@@ -163,17 +327,49 @@ ul {
 .levels {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 0;
-  margin: 12px 0;
+  margin: 0 0 24px;
   font-size: 0.875rem;
   color: var(--mute);
 }
 .levels li {
+  --line-height: 6px;
+  --dot-size: 20px;
   display: grid;
-  gap: 4px;
-  justify-items: start;
+  position: relative;
+  padding-top: 26px;
+  text-align: right;
+}
+.levels li::before {
+  content: "";
+  position: absolute;
+  top: calc((var(--dot-size) - var(--line-height)) / 2);
+  left: 0;
+  right: 0;
+  height: var(--line-height);
+  background: linear-gradient(90deg, var(--reached) var(--filled), var(--line) var(--filled));
+}
+.levels li::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border: 3px solid var(--unreached);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.levels .reached::after {
+  border-color: var(--reached);
+  background: var(--reached);
+}
+.levels strong {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.2;
 }
 .badge {
   display: inline-block;
@@ -205,12 +401,6 @@ ul {
 .diamond {
   background: #a8d1fa;
 }
-.levels li:not(.reached) .badge {
-  color: var(--ink);
-  background: var(--surface);
-  border-color: var(--unreached);
-  border-style: dashed;
-}
 .category-box {
   margin: 12px 0;
   background: var(--surface);
@@ -232,6 +422,22 @@ ul {
   border: 0;
   border-top: 1px solid var(--line);
   border-radius: 0 0 6px 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.category-box .list li {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+.category-box .list li:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+.category-box .list li:nth-last-child(-n + 2) {
+  border-bottom: 0; /* the last row, because every category has an even number of challenges */
+}
+.category-box .list a,
+.category-box summary {
+  outline-offset: -3px; /* inside the box, so the next row doesn't cover it */
 }
 .list {
   list-style: none;
@@ -283,7 +489,7 @@ ul {
   background: var(--bg);
 }
 :root[data-theme="night"] #editor :is(.cm-activeLine, .cm-activeLineGutter) {
-  background: #8ab8ff1a;
+  background: #5fdcc31a;
 }
 #keyboard-tip {
   margin: 6px 0 0;
@@ -306,7 +512,7 @@ button {
 #run {
   background: var(--button);
   border-color: var(--button);
-  color: #fff;
+  color: var(--button-ink);
   font-weight: 600;
 }
 button[aria-disabled="true"] {
@@ -330,7 +536,7 @@ footer[hidden] {
   padding: 8px 18px;
   border-radius: 6px;
   background: var(--button);
-  color: #fff;
+  color: var(--button-ink);
   font-weight: 600;
   text-decoration: none;
 }
@@ -514,8 +720,45 @@ input {
   .challenge {
     grid-template-columns: minmax(0, 1fr);
   }
+  #menu {
+    order: 1; /* its own row, below the logo and the theme button */
+    width: 100%;
+  }
+  .lesson {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* On a small screen, only the robot's head shows, looking over the top of the board. */
+  .robot {
+    z-index: 0;
+    width: 11rem;
+    height: 5rem;
+    margin: 0 0 0 8px;
+  }
+  .robot-pointer {
+    display: none;
+  }
+  .board {
+    z-index: 1;
+    min-height: 0;
+    padding: 20px;
+  }
+  .board h1 {
+    font-size: 1.75rem;
+  }
   .levels {
-    grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+    font-size: 0.75rem;
+  }
+  .levels strong {
+    font-size: 0.875rem;
+  }
+  .category-box .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .category-box .list li:nth-child(odd) {
+    border-right: 0;
+  }
+  .category-box .list li:nth-last-child(2) {
+    border-bottom: 1px solid var(--line);
   }
   /* The class table is wider than a phone, so it scrolls inside its own box. */
   .class-table {

@@ -77,6 +77,11 @@ async function pages() {
   for (const href of await page.$$eval("link[rel*=icon]", (l) => l.map((x) => x.href))) assert.ok((await page.request.get(href)).ok(), href);
   const opened = () => page.$$eval(".category-box[open] h2", (h) => h.map((x) => x.textContent).join());
   assert.equal(await opened(), "Strings", "the first unfinished category starts open");
+  const next = challenges[23];
+  assert.equal(await page.innerText(".board a"), `Start: ${next.title}`, "the board offers the first unsolved challenge");
+  assert.equal(await page.getAttribute(".board a", "href"), `#/challenge/${next.id}`);
+  assert.equal(await page.innerText("#menu [aria-current]"), "Challenges");
+  assert.deepEqual(await page.$$eval(".levels li", (l) => l.map((x) => x.style.getPropertyValue("--filled"))), ["100%", "100%", "15%", "0%", "0%"], "the level line");
   await s.shot("home", { fullPage: true });
   await page.click(".category-box summary:has-text('Strings')"); await page.click(".category-box summary:has-text('Loops')");
   assert.equal(await opened(), "Loops");
@@ -99,7 +104,7 @@ async function pages() {
   assert.equal(await page.getAttribute("text=Donate on Ko-fi", "href"), "https://ko-fi.com/codingplayground");
   assert.ok(await page.isVisible("#footer"));
   await s.visit(challenges.find((c) => c.id === "greeting"));
-  assert.ok(!await page.isVisible("#footer"), "no donation link on challenge pages");
+  assert.ok(!await page.isVisible("#footer"), "no donation link on challenge pages"); assert.ok(!await page.isVisible("#menu"), "no menu on challenge pages");
   await page.setViewportSize({ width: 390, height: 800 });
   for (const id of ["", "about", "letter-grade", "warm-days", "rock-paper-scissors", "swap-word", "longest-word"]) {
     const c = challenges.find((x) => x.id === id);
