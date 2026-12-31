@@ -1,6 +1,7 @@
 import { updateHeaderLevel } from "./components/headerLevel.js";
 import { focusHeading } from "./components/pageStep.js";
 import { showAboutPage } from "./pages/aboutPage.js";
+import { showDonatePage } from "./pages/donatePage.js";
 import { showHomePage } from "./pages/homePage.js";
 import { showClassPage } from "./pages/classPage.js";
 import { isCodeRunning, showChallengePage } from "./pages/challengePage.js";
@@ -16,6 +17,7 @@ import { checkForUpdate } from "./services/siteUpdate.js";
 const SITE_NAME = "Coding Playground";
 const ABOUT_ADDRESS = "#/about";
 const PARENTS_ADDRESS = "#/parents-and-teachers";
+const DONATE_ADDRESS = "#/donate";
 const JOIN_ADDRESS = "#/join";
 const TEACHER_ADDRESS = "#/teacher";
 const CLASS_ADDRESS = /^#\/teacher\/class\/(\d+)$/;
@@ -23,7 +25,7 @@ const SEAT_ADDRESS = /^#\/teacher\/class\/(\d+)\/seat\/(\d+)$/;
 const CHALLENGE_ADDRESS = /^#\/challenge\/([\w-]+)$/;
 
 // The address of the menu link for each page that has one.
-const MENU_ADDRESSES = { home: "#/", about: ABOUT_ADDRESS };
+const MENU_ADDRESSES = { home: "#/", about: ABOUT_ADDRESS, donate: DONATE_ADDRESS };
 
 const pageContainer = document.getElementById("app");
 const headerLevel = document.getElementById("level");
@@ -59,6 +61,10 @@ export function findPage(address) {
 
   if (address === PARENTS_ADDRESS) {
     return { name: "parents", title: `For parents and teachers | ${SITE_NAME}` };
+  }
+
+  if (address === DONATE_ADDRESS) {
+    return { name: "donate", title: `Donate | ${SITE_NAME}` };
   }
 
   if (address === JOIN_ADDRESS && hasClassServer) {
@@ -116,6 +122,8 @@ function showCurrentPage() {
     showAboutPage(pageContainer);
   } else if (page.name === "parents") {
     showParentsPage(pageContainer);
+  } else if (page.name === "donate") {
+    showDonatePage(pageContainer);
   } else if (page.name === "join") {
     showJoinPage(pageContainer);
   } else if (page.name === "teacher") {
