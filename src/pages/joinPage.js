@@ -32,7 +32,7 @@ function showJoinOrClass(page) {
 
 function showJoinForm(page) {
   const codeField = createField("Class code", {
-    name: "classCode", required: true, autocomplete: "off", autocapitalize: "characters", spellcheck: false,
+    name: "classCode", required: true, autocomplete: "off", autocapitalize: "characters", autocorrect: false, spellcheck: false,
   });
   const earlierSolvedIds = getChallenges().map(({ id }) => id).filter(isSolved);
   const fields = earlierSolvedIds.length > 0 ? [codeField, createShareCheckbox(earlierSolvedIds.length)] : [codeField];

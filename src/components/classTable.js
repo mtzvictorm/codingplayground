@@ -11,7 +11,7 @@ export function createClassTable({ classId, challengesByCategory, seats }) {
   ];
 
   // On a phone the table is wider than the screen. tabIndex lets keyboard users scroll it sideways.
-  return createElement("div", { className: "wide-table", tabIndex: 0, role: "group", ariaLabel: "Solved challenges" },
+  return createElement("div", { className: "wide-table class-table", tabIndex: 0, role: "group", ariaLabel: "Solved challenges" },
     createElement("table", {},
       createElement("thead", {}, createElement("tr", {}, ...headings)),
       createElement("tbody", {}, ...seats.map((seat) => createSeatRow(classId, seat))),

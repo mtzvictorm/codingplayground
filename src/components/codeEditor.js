@@ -20,10 +20,11 @@ const NIGHT_CODE_COLORS = {
   "#940": "var(--code-comment)",
   "#404740": "var(--code-other)",
 };
-const nightCodeStyle = HighlightStyle.define(
-  defaultHighlightStyle.specs.map((style) => ({ ...style, color: NIGHT_CODE_COLORS[style.color] ?? style.color })),
-  { themeType: "dark" },
-);
+// By day, only the green for types is too pale on the line the student is typing on.
+const DAY_CODE_COLORS = { "#085": "var(--code-type)" };
+
+const nightCodeStyle = replaceColors(NIGHT_CODE_COLORS, "dark");
+const dayCodeStyle = replaceColors(DAY_CODE_COLORS, "light");
 
 // This file is big, so it is a separate download that only the challenge page asks for.
 // Don't import the site's own files here. The build stops if you do, because the site would then start twice.
@@ -46,6 +47,7 @@ export function createCodeEditor(parent, { code, isNight, onChange }) {
       StreamLanguage.define(csharp),
       indentUnit.of(INDENT),
       EditorView.contentAttributes.of({ "aria-label": "Your C# code", "aria-describedby": "keyboard-tip" }),
+      syntaxHighlighting(dayCodeStyle),
       syntaxHighlighting(nightCodeStyle),
       nightMode.of(EditorView.darkTheme.of(isNight)),
       reportChanges,
@@ -63,4 +65,10 @@ export function createCodeEditor(parent, { code, isNight, onChange }) {
     },
     close: () => editor.destroy(),
   };
+}
+
+/** Copies the editor's own code colors, with some of them replaced. */
+function replaceColors(newColors, themeType) {
+  const styles = defaultHighlightStyle.specs.map((style) => ({ ...style, color: newColors[style.color] ?? style.color }));
+  return HighlightStyle.define(styles, { themeType });
 }

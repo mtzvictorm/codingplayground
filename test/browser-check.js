@@ -205,13 +205,23 @@ async function editorLoadError() {
   assert.ok(page.url().endsWith(challenges[1].id), "the student stays on the same challenge");
 }
 
+// Text follows the size chosen in the browser's settings, and nothing runs off the screen when it is twice as big.
+async function bigText() {
+  const s = await open(), { page } = s, session = await page.context().newCDPSession(page);
+  await session.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 26 } });
+  for (const address of ["#/", "#/about", "#/challenge/dog-years"]) {
+    await page.goto(`${url}/${address}`); await page.reload(); await page.waitForSelector("main h1");
+    assert.equal(await page.evaluate(() => getComputedStyle(document.body).fontSize), "32px", "text follows the browser's setting");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${address} fits with big text`);
+  }
+}
+
 // The night theme is readable, starts with the device's setting, and remembers the student's choice.
 async function nightTheme() {
   const context = await browser.newContext({ colorScheme: "dark", viewport: { width: 1200, height: 860 } }), page = await context.newPage();
   page.on("pageerror", (e) => pageErrors.push(e.message));
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
   // Lists text whose contrast with its background is below 4.5 to 1, the usual accessibility limit.
-  // The editor's own green for types is 4.27 in the day theme.
   const hardToRead = (limit) => page.evaluate((limit) => {
     const canvas = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
     const paint = (colors) => { canvas.fillStyle = "#fff"; canvas.fillRect(0, 0, 1, 1); for (const c of colors) { canvas.fillStyle = c; canvas.fillRect(0, 0, 1, 1); } return canvas.getImageData(0, 0, 1, 1).data; };
@@ -242,7 +252,7 @@ async function nightTheme() {
       if (address.includes("challenge")) {
         await page.waitForSelector("body[data-runtime=ready]"); await page.click("#run"); await page.waitForSelector("#results .summary"); await page.click(".cm-content");
       }
-      assert.deepEqual(await hardToRead(name === "night" ? 4.5 : 4.2), [], `${name} ${address}`);
+      assert.deepEqual(await hardToRead(4.5), [], `${name} ${address}`);
       if (shots) await page.screenshot({ path: `${shots}/${name}-${address.split("/").pop() || "home"}.png`, fullPage: true });
     }
     await page.click("#theme-button"); // on an open challenge, so the editor has to change too
@@ -287,7 +297,7 @@ async function updates() {
   assert.equal(loads, 2, "at most one refresh for each version");
 }
 
-const jobs = [levelUps, pages, updates, studentFixes, keyboardAndScreenReaders, editorLoadError, loadError, nightTheme, ...categories.map(everyChallenge)];
+const jobs = [levelUps, pages, updates, studentFixes, keyboardAndScreenReaders, editorLoadError, bigText, loadError, nightTheme, ...categories.map(everyChallenge)];
 await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); })); // four tabs at a time
 assert.deepEqual(pageErrors, []);
 await browser.close();
