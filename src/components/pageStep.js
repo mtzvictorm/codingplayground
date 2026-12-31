@@ -1,4 +1,5 @@
 import { createElement } from "../createElement.js";
+import { createRobotMessage } from "./robotMessage.js";
 
 /**
  * Replaces what a teacher page shows. The content needs an h1.
@@ -28,8 +29,10 @@ export function showLoadError(page, error, onRetry) {
   retryButton.addEventListener("click", onRetry);
 
   showStep(page,
-    createElement("h1", { textContent: "This page couldn't load" }),
-    createElement("p", { textContent: error.message }),
+    createRobotMessage("confused",
+      createElement("h1", { textContent: "This page couldn't load" }),
+      createElement("p", { textContent: error.message }),
+    ),
     createElement("p", { className: "bar" }, retryButton, createElement("a", { href: "#/teacher", textContent: "All classes" })),
   );
 }
@@ -37,7 +40,7 @@ export function showLoadError(page, error, onRetry) {
 /** Creates an empty teacher page and puts it on the screen. */
 export function openTeacherPage(container) {
   // Later answers change only this element, so they can't replace another page the teacher has moved on to.
-  const page = createElement("div", { className: "home" }, createElement("p", { textContent: "Loading…" }));
+  const page = createElement("div", { className: "home wide" }, createElement("p", { textContent: "Loading…" }));
   container.replaceChildren(page);
   return page;
 }
