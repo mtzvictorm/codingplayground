@@ -211,7 +211,7 @@ a {
   margin: 32px auto;
   padding: 0 24px;
 }
-.challenge-list {
+.wide {
   max-width: 67.5rem;
 }
 /* The robot teacher and its board. */
@@ -680,6 +680,36 @@ input {
   border: 1px solid var(--mute);
   border-radius: 6px;
 }
+/* A page with short notes beside its main part. */
+.with-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18.75rem;
+  align-items: start;
+  gap: 48px;
+}
+.story > :first-child {
+  margin-top: 0;
+}
+.story p {
+  max-width: 66ch;
+  margin: 0 0 12px;
+}
+.notes {
+  padding: 18px 22px;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.notes h2 {
+  margin-top: 0;
+}
+.notes p {
+  margin: 0 0 12px;
+}
+.notes p:last-child {
+  margin: 0;
+}
 .checkbox {
   display: flex;
   align-items: baseline;
@@ -801,6 +831,10 @@ input {
   }
   .board h1 {
     font-size: 1.75rem;
+  }
+  .with-notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
   .levels {
     font-size: 0.75rem;

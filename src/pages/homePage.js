@@ -23,7 +23,7 @@ export function showHomePage(container) {
   });
 
   container.replaceChildren(
-    createElement("div", { className: "home challenge-list" },
+    createElement("div", { className: "home wide" },
       createWelcomeBoard(challenges, totalSolved),
       createLevelSteps(totalSolved),
       ...categories.map(createCategorySection),
