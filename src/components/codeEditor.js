@@ -4,7 +4,6 @@ import { csharp } from "@codemirror/legacy-modes/mode/clike";
 import { Compartment } from "@codemirror/state";
 import { keymap } from "@codemirror/view";
 import { EditorView, basicSetup } from "codemirror";
-import { isNightTheme, watchTheme } from "../services/theme.js";
 
 const INDENT = "    ";
 
@@ -26,8 +25,11 @@ const nightCodeStyle = HighlightStyle.define(
   { themeType: "dark" },
 );
 
+// This file is big, so it is a separate download that only the challenge page asks for.
+// Don't import the site's own files here. The build stops if you do, because the site would then start twice.
+
 /** Puts a C# editor inside an element and calls onChange with the new code after every edit. */
-export function createCodeEditor(parent, { code, onChange }) {
+export function createCodeEditor(parent, { code, isNight, onChange }) {
   const reportChanges = EditorView.updateListener.of((update) => {
     if (update.docChanged) {
       onChange(update.state.doc.toString());
@@ -45,12 +47,9 @@ export function createCodeEditor(parent, { code, onChange }) {
       indentUnit.of(INDENT),
       EditorView.contentAttributes.of({ "aria-label": "Your C# code", "aria-describedby": "keyboard-tip" }),
       syntaxHighlighting(nightCodeStyle),
-      nightMode.of(EditorView.darkTheme.of(isNightTheme())),
+      nightMode.of(EditorView.darkTheme.of(isNight)),
       reportChanges,
     ],
-  });
-  const stopWatchingTheme = watchTheme(() => {
-    editor.dispatch({ effects: nightMode.reconfigure(EditorView.darkTheme.of(isNightTheme())) });
   });
 
   return {
@@ -59,9 +58,9 @@ export function createCodeEditor(parent, { code, onChange }) {
       const wholeDocument = { from: 0, to: editor.state.doc.length };
       editor.dispatch({ changes: { ...wholeDocument, insert: newCode } });
     },
-    close: () => {
-      stopWatchingTheme();
-      editor.destroy();
+    setNight: (isNightNow) => {
+      editor.dispatch({ effects: nightMode.reconfigure(EditorView.darkTheme.of(isNightNow)) });
     },
+    close: () => editor.destroy(),
   };
 }

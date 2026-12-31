@@ -1,4 +1,5 @@
 import { createElement } from "../createElement.js";
+import { isButtonOff, setButtonOff } from "./buttonState.js";
 
 /**
  * Creates a button that asks a question before it does something that can't be undone.
@@ -16,13 +17,17 @@ export function createConfirmButton({ buttonText, question, confirmText, onConfi
   function showQuestion() {
     const errorMessage = createElement("span", { className: "bad", role: "alert" });
     const confirmButton = createButton(confirmText, async () => {
-      confirmButton.disabled = true;
+      if (isButtonOff(confirmButton)) {
+        return;
+      }
+
+      setButtonOff(confirmButton, true);
       try {
         await onConfirm();
       } catch (error) {
         console.error(error);
         errorMessage.textContent = error.message;
-        confirmButton.disabled = false;
+        setButtonOff(confirmButton, false);
       }
     });
     confirmButton.classList.add("bad");

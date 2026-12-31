@@ -246,6 +246,10 @@ ul {
   border: 1px solid var(--line);
   border-radius: 6px;
   overflow: hidden;
+  min-height: 242px; /* the editor and its border, so the page doesn't jump when the editor appears */
+}
+#editor > p {
+  margin: 12px 14px;
 }
 .cm-editor {
   min-height: 240px;
@@ -283,7 +287,7 @@ button {
   color: #fff;
   font-weight: 600;
 }
-button:disabled {
+button[aria-disabled="true"] {
   opacity: 0.55;
   cursor: default;
 }
@@ -324,6 +328,16 @@ footer[hidden] {
 }
 .bad {
   color: var(--bad);
+}
+/* Text that only screen readers say. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .levelup {
   font-size: 18px;

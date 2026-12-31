@@ -6,10 +6,19 @@ import { createElement } from "../createElement.js";
  */
 export function showStep(page, ...content) {
   page.replaceChildren(...content);
+  focusHeading(page);
+  window.scrollTo(0, 0);
+}
+
+/** Moves the focus to the page's h1. Does nothing while a page is loading and has no h1 yet. */
+export function focusHeading(page) {
   const heading = page.querySelector("h1");
+  if (!heading) {
+    return;
+  }
+
   heading.tabIndex = -1; // lets the page move the focus here, without adding a stop for the Tab key
   heading.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
 }
 
 /** Says why a teacher page couldn't load, and offers to try again. */

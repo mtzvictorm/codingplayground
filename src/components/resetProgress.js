@@ -7,10 +7,12 @@ export function createResetProgress(onErased) {
   const area = createElement("p", { className: "mute" });
 
   function showEraseButton() {
+    const eraseButton = createLinkButton("Erase my progress", showConfirmation);
     area.replaceChildren(
       isInClass() ? "Your progress is saved in this browser and shared with your teacher. " : "Your progress is saved in this browser only. ",
-      createLinkButton("Erase my progress", showConfirmation),
+      eraseButton,
     );
+    return eraseButton;
   }
 
   function showConfirmation() {
@@ -21,13 +23,17 @@ export function createResetProgress(onErased) {
     });
     confirmButton.classList.add("bad");
 
-    area.replaceChildren(
+    const question = createElement("span", { tabIndex: -1 },
       "Erase all your solved challenges and code? ",
       isInClass() ? "You will also leave your class, but your teacher keeps what was already sent. " : "",
+    );
+    area.replaceChildren(
+      question,
       confirmButton,
       " ",
-      createLinkButton("Keep it", showEraseButton),
+      createLinkButton("Keep it", () => showEraseButton().focus()),
     );
+    question.focus();
   }
 
   showEraseButton();

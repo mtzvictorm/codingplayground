@@ -18,6 +18,12 @@ export function showResults(container, { result, challenge, newLevel }) {
   container.replaceChildren(...createResults(result, challenge, newLevel));
 }
 
+/** Returns what a screen reader should say about the results: everything except the table, which is long. */
+export function describeResults(container) {
+  const parts = [...container.children].filter((part) => part.tagName !== "TABLE");
+  return parts.map((part) => part.textContent).join(" ");
+}
+
 function createResults(result, challenge, newLevel) {
   const stoppedMessage = STOPPED_MESSAGES[result.status];
   if (stoppedMessage) {
