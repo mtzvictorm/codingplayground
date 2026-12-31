@@ -107,10 +107,11 @@ async function pages() {
   assert.ok(await page.isVisible("#footer"));
   await page.click("#menu a:text-is('About')"); await page.waitForSelector("h1:text-is('About Coding Playground')");
   assert.equal(await page.title(), "About | Coding Playground");
+  await page.click("text=send feedback"); await page.waitForSelector("h1:text-is('Tell us what would help')");
   await s.visit(challenges.find((c) => c.id === "greeting"));
   assert.ok(!await page.isVisible("#footer"), "no donation link on challenge pages"); assert.ok(!await page.isVisible("#menu"), "no menu on challenge pages");
   await page.setViewportSize({ width: 390, height: 800 });
-  for (const id of ["", "about", "parents-and-teachers", "donate", "letter-grade", "warm-days", "rock-paper-scissors", "swap-word", "longest-word"]) {
+  for (const id of ["", "about", "parents-and-teachers", "feedback", "donate", "letter-grade", "warm-days", "rock-paper-scissors", "swap-word", "longest-word"]) {
     const c = challenges.find((x) => x.id === id);
     if (c) { await s.visit(c); await s.ready(); await s.run(); } else { await page.goto(`${url}/#/${id}`); await page.waitForSelector(".home"); }
     await s.shot(`phone-${id}`);
@@ -222,7 +223,7 @@ async function editorLoadError() {
 async function bigText() {
   const s = await open(), { page } = s, session = await page.context().newCDPSession(page);
   await session.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 26 } });
-  for (const address of ["#/", "#/about", "#/parents-and-teachers", "#/donate", "#/challenge/dog-years"]) {
+  for (const address of ["#/", "#/about", "#/parents-and-teachers", "#/feedback", "#/donate", "#/challenge/dog-years"]) {
     await page.goto(`${url}/${address}`); await page.reload(); await page.waitForSelector("main h1");
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).fontSize), "32px", "text follows the browser's setting");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${address} fits with big text`);
@@ -260,7 +261,7 @@ async function nightTheme() {
   await page.reload(); await page.waitForSelector("#level .badge");
   for (const name of ["night", "day"]) {
     assert.equal(await theme(), name);
-    for (const address of ["#/", "#/about", "#/parents-and-teachers", "#/donate", "#/challenge/dog-years", "#/challenge/change-back"]) {
+    for (const address of ["#/", "#/about", "#/parents-and-teachers", "#/feedback", "#/donate", "#/challenge/dog-years", "#/challenge/change-back"]) {
       await page.goto(`${url}/${address}`);
       if (address.includes("challenge")) {
         await page.waitForSelector("body[data-runtime=ready]"); await page.click("#run"); await page.waitForSelector("#results .summary"); await page.click(".cm-content");
@@ -275,6 +276,25 @@ async function nightTheme() {
   await page.reload(); assert.equal(await theme(), "day", "the choice is remembered, even on a device in night mode");
   await page.emulateMedia({ colorScheme: "light" }); await page.emulateMedia({ colorScheme: "dark" }); await page.waitForTimeout(200);
   assert.equal(await theme(), "day", "the device doesn't override the choice");
+}
+
+// The Feedback page puts the answers into a message, and never sends anything itself.
+async function feedbackPage() {
+  const context = await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] }), page = await context.newPage();
+  page.on("pageerror", (e) => pageErrors.push(e.message));
+  await page.goto(`${url}/#/`); await page.click("#menu a:text-is('Feedback')"); await page.waitForSelector("h1:text-is('Tell us what would help')");
+  assert.equal(await page.title(), "Feedback | Coding Playground"); assert.equal(await page.innerText("#menu [aria-current]"), "Feedback");
+  const requests = []; page.on("request", (r) => requests.push(r.url()));
+  const status = () => page.innerText("form [role=status]");
+  await page.click("text=Copy the message"); assert.match(await status(), /at least one/);
+  assert.equal(await page.evaluate(() => document.activeElement.name), "worksWell", "the focus moves to the first question");
+  await page.check("text=Club leader"); await page.check("text=9 to 12"); await page.fill("[name=worksWell]", "Hints <b>&</b> levels");
+  await page.click("text=Copy the message"); await page.waitForSelector("form [role=status]:has-text('Copied')");
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^I am: Club leader\nGrades I work with: 9 to 12\n[^]*Hints <b>&<\/b> levels/);
+  await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error("blocked")); });
+  await page.click("text=Copy the message"); assert.match(await page.inputValue("textarea[readonly]"), /Club leader/, "without copying, the message appears");
+  await page.fill("[name=getsInTheWay]", "a".repeat(2000)); await page.click("text=Open in my email app"); assert.match(await status(), /too long/);
+  assert.deepEqual(requests.filter((r) => r.startsWith("http")), [], "nothing is sent");
 }
 
 // Without the challenge files, students see what to do instead of an empty page.
@@ -310,7 +330,7 @@ async function updates() {
   assert.equal(loads, 2, "at most one refresh for each version");
 }
 
-const jobs = [levelUps, pages, updates, studentFixes, keyboardAndScreenReaders, editorLoadError, bigText, loadError, nightTheme, ...categories.map(everyChallenge)];
+const jobs = [levelUps, pages, updates, studentFixes, keyboardAndScreenReaders, editorLoadError, bigText, feedbackPage, loadError, nightTheme, ...categories.map(everyChallenge)];
 await Promise.all([0, 1, 2, 3].map(async () => { while (jobs.length) await jobs.shift()(); })); // four tabs at a time
 assert.deepEqual(pageErrors, []);
 await browser.close();

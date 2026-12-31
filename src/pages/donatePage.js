@@ -37,6 +37,11 @@ function createDetails() {
 
     createHeading("Other ways to help"),
     createParagraph("Tell a teacher, a parent or a friend about the site. It costs nothing, and it helps more students start coding."),
+    createElement("p", {},
+      "If you're a teacher or a parent, you can also ",
+      createElement("a", { href: "#/feedback", textContent: "tell us what would help" }),
+      ".",
+    ),
   );
 }
 

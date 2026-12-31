@@ -28,6 +28,13 @@ function createStory() {
 
     createHeading("Meet the robot"),
     createParagraph("The robot teacher is a drawing, not an AI. It shows messages prepared ahead of time. It can't chat, and it doesn't send your code anywhere."),
+
+    createHeading("Get in touch"),
+    createElement("p", {},
+      "Teachers and parents can ",
+      createElement("a", { href: "#/feedback", textContent: "send feedback" }),
+      ".",
+    ),
   );
 }
 
