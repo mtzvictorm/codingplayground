@@ -21,13 +21,13 @@
   document.documentElement.dataset.theme = savedTheme ?? deviceTheme;
 })();
 </script>
-  <script type="module" crossorigin src="./main.js?v=4d46ac7986"></script>
-  <link rel="stylesheet" crossorigin href="./main.css?v=4d46ac7986">
+  <script type="module" crossorigin src="./main.js?v=0f36325a1c"></script>
+  <link rel="stylesheet" crossorigin href="./main.css?v=0f36325a1c">
 </head>
 <body>
 <header><a class="logo" href="#/"><img src="./logo/logo.svg" alt="Coding Playground" width="162" height="44"></a><nav id="menu" aria-label="Main"><a href="#/">Challenges</a><a href="#/about">About</a></nav><div class="header-side"><div id="level"></div><button id="theme-button"></button></div></header>
 <main id="app"><p class="home">Loading challenges…</p></main>
-<footer id="footer"><a href="#/about">For parents and teachers</a><a href="https://ko-fi.com/codingplayground" target="_blank" rel="noopener noreferrer">Support this site</a></footer>
+<footer id="footer"><a href="#/parents-and-teachers">For parents and teachers</a><a href="https://ko-fi.com/codingplayground" target="_blank" rel="noopener noreferrer">Support this site</a></footer>
 <!-- The robot teacher. Its colors are in main.css, and src/components/robot.js picks one of its faces. The logo's curly braces are its arms. -->
 <template id="robot"><svg viewBox="8 0 284 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <g class="robot-body">
@@ -53,7 +53,7 @@
 <g data-face="confused"><path class="robot-light" stroke-width="9" d="M77 71Q78 61 88 61Q99 61 99 70Q99 78 88 81"/><circle class="robot-dots" cx="88" cy="95" r="5.5"/><circle fill="#fff" cx="142" cy="78" r="9"/><path stroke="#fff" stroke-width="8" d="M96 113Q106 104 115 112Q124 120 134 111"/></g>
 <g data-face="endless"><path class="robot-light" stroke-width="10" d="M115 84C100 62 74 66 74 84C74 102 100 106 115 84C130 62 156 66 156 84C156 102 130 106 115 84Z"/></g>
 </svg></template>
-<template id="about"><div class="home">
+<template id="parents-and-teachers"><div class="home">
 <h1>For parents and teachers</h1>
 <p class="mission">Coding Playground gives every middle and high school student a free, welcoming place to learn to code by doing. Through short challenges, instant feedback and levels to climb, we help beginners build real skills and the confidence to keep going.</p>
 <p>The challenges use C# for now, and we plan to add more languages.</p>
