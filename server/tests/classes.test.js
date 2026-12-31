@@ -19,7 +19,7 @@ beforeAll(async () => {
   await eraseTestDatabase();
   standInGoogle = await startStandInGoogle();
   serverProcess = await startServer(SERVER_ADDRESS, [
-    ...testDatabaseArguments, ...standInGoogleArguments, "--TeacherInviteCode", INVITE_CODE,
+    ...testDatabaseArguments, ...standInGoogleArguments, "--TeacherInviteCode", INVITE_CODE, "--WebsiteAddress", SERVER_ADDRESS,
   ]);
   teacher = await signInInvitedTeacher("1001");
   otherTeacher = await signInInvitedTeacher("2002");

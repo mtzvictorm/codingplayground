@@ -8,9 +8,6 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 /// </summary>
 static class TeacherSignIn
 {
-    /// <summary>Where Google sends the teacher after sign-in, whether it worked or not.</summary>
-    public const string AfterSignInPath = "/teacher";
-
     const string GoogleSettings = "Google";
     static readonly TimeSpan SignInTime = TimeSpan.FromHours(8); // one school day
 
@@ -18,12 +15,19 @@ static class TeacherSignIn
     public static bool IsSet(IConfiguration configuration) =>
         !string.IsNullOrEmpty(configuration[$"{GoogleSettings}:ClientId"]);
 
-    /// <summary>Stops the server from starting with half a Google key.</summary>
+    /// <summary>Returns the teacher page, where a teacher goes after signing in, whether it worked or not.</summary>
+    public static string GetTeacherPage(IConfiguration configuration) => $"{configuration["WebsiteAddress"]}/#/teacher";
+
+    /// <summary>Stops the server from starting with only some of the sign-in settings.</summary>
     public static void CheckSettings(IConfiguration configuration)
     {
         if (string.IsNullOrEmpty(configuration[$"{GoogleSettings}:ClientSecret"]))
         {
             throw new ArgumentException("Google:ClientId is set, but Google:ClientSecret is missing.");
+        }
+        if (string.IsNullOrEmpty(configuration["WebsiteAddress"]))
+        {
+            throw new ArgumentException("WebsiteAddress is missing. Without it, teachers can't return to the website after they sign in.");
         }
     }
 
@@ -65,7 +69,8 @@ static class TeacherSignIn
         var logger = context.HttpContext.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("TeacherSignIn");
         logger.LogWarning("A teacher didn't finish signing in: {Reason}", context.Failure?.Message);
 
-        context.Response.Redirect(AfterSignInPath);
+        var configuration = context.HttpContext.RequestServices.GetRequiredService<IConfiguration>();
+        context.Response.Redirect(GetTeacherPage(configuration));
         context.HandleResponse();
         return Task.CompletedTask;
     }

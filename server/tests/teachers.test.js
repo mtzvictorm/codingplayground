@@ -7,7 +7,7 @@ import { eraseTestDatabase, runSql, testDatabaseArguments } from "./testDatabase
 const SERVER_ADDRESS = "http://localhost:5084";
 const INVITE_CODE = "test-invite-code";
 const MAX_WRONG_CODES = 100;
-const signInArguments = [...testDatabaseArguments, ...standInGoogleArguments, "--TeacherInviteCode", INVITE_CODE];
+const signInArguments = [...testDatabaseArguments, ...standInGoogleArguments, "--TeacherInviteCode", INVITE_CODE, "--WebsiteAddress", SERVER_ADDRESS];
 
 let standInGoogle;
 let serverProcess;
@@ -35,7 +35,7 @@ test("a teacher signs in, enters the invite code and signs out", async () => {
   const browser = new Browser();
 
   const lastAddress = await browser.signIn(SERVER_ADDRESS);
-  expect(lastAddress).toBe(`${SERVER_ADDRESS}/teacher`);
+  expect(lastAddress).toBe(`${SERVER_ADDRESS}/#/teacher`);
   expect(await getTeacher(browser)).toEqual({ isSignedIn: true, isInvited: false });
 
   expect((await sendInviteCode(browser, INVITE_CODE)).status).toBe(204);
@@ -80,7 +80,7 @@ test("a teacher who presses Cancel at Google comes back without signing in", asy
 
   const lastAddress = await browser.signIn(SERVER_ADDRESS);
 
-  expect(lastAddress).toBe(`${SERVER_ADDRESS}/teacher`);
+  expect(lastAddress).toBe(`${SERVER_ADDRESS}/#/teacher`);
   expect(await getTeacher(browser)).toEqual({ isSignedIn: false, isInvited: false });
 });
 
@@ -125,12 +125,21 @@ test("page scripts can't read the sign-in cookie", async () => {
   expect(browser.lastCookieText).toMatch(/^Teacher=.*samesite=lax.*httponly/i);
 });
 
+test("only the website's own pages can read the answers", async () => {
+  const askFrom = (pageAddress) => fetch(`${SERVER_ADDRESS}/teacher`, { headers: { Origin: pageAddress } });
+
+  expect((await askFrom(SERVER_ADDRESS)).headers.get("Access-Control-Allow-Origin")).toBe(SERVER_ADDRESS);
+  expect((await askFrom("https://example.com")).headers.get("Access-Control-Allow-Origin")).toBeNull();
+});
+
 test("the server doesn't start with half of the sign-in settings", async () => {
   const withoutInviteCode = [...testDatabaseArguments, ...standInGoogleArguments, "--TeacherInviteCode", ""];
+  const withoutWebsite = [...signInArguments, "--WebsiteAddress", ""];
   const withoutSecret = [...signInArguments, "--Google:ClientSecret", ""];
 
   expect(await runServerCommand("start", withoutInviteCode)).toBe(1);
   expect(await runServerCommand("start", withoutSecret)).toBe(1);
+  expect(await runServerCommand("start", withoutWebsite)).toBe(1);
 }, START_LIMIT_MS);
 
 async function getTeacher(browser) {

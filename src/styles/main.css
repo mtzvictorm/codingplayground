@@ -362,6 +362,60 @@ td:last-child:not([colspan]) {
 summary {
   cursor: pointer;
 }
+.teacher-form {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  max-width: 360px;
+}
+.teacher-form p {
+  margin: 0;
+}
+.field {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+}
+input {
+  font: inherit;
+  width: 100%;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--mute);
+  border-radius: 6px;
+}
+.class-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+.class-list span {
+  white-space: normal;
+}
+h1:focus {
+  outline: none; /* the page moves the focus here for screen readers, and nobody can type in a heading */
+}
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none;
+  }
+  /* Paper is white, so a page printed at night needs dark ink too. */
+  body:has(.codes),
+  .codes,
+  .codes th {
+    color: #000;
+    background: #fff;
+  }
+  .codes tr {
+    break-inside: avoid;
+  }
+}
 @media (max-width: 760px) {
   header img {
     height: 36px;

@@ -1,0 +1,73 @@
+// Talks to the class server, which is optional. Students never need it to practice.
+
+// The published site has no class server yet, so the teacher page appears only while developing.
+const SERVER_ADDRESS = import.meta.env.DEV ? "http://localhost:5080" : null;
+const CONNECTION_ERROR = "The class server didn't answer. Check that it is running, then try again.";
+const UNKNOWN_ERROR = "Something went wrong on the class server. Please try again.";
+
+/** Says whether this version of the site has a class server. */
+export const hasClassServer = SERVER_ADDRESS !== null;
+
+/** Where the "Sign in with Google" button goes. */
+export const signInAddress = `${SERVER_ADDRESS}/teacher/sign-in`;
+
+/** Returns whether the teacher is signed in, and whether they may create classes. */
+export function getTeacher() {
+  return send("GET", "/teacher");
+}
+
+/** Sends the invite code. Throws an error with a message for the teacher if it is wrong. */
+export function sendInviteCode(inviteCode) {
+  return send("POST", "/teacher/invite", { inviteCode });
+}
+
+/** Signs the teacher out. */
+export function signOut() {
+  return send("POST", "/teacher/sign-out");
+}
+
+/** Returns the teacher's classes. */
+export async function getClasses() {
+  const { classes } = await send("GET", "/teacher/classes");
+  return classes;
+}
+
+/** Creates a class. The answer includes the student codes, which the server can't show again. */
+export function createClass(name, seatCount) {
+  return send("POST", "/teacher/classes", { name, seatCount });
+}
+
+/** Sends a request and returns the answer. Every error it throws has a message that a page can show. */
+async function send(method, path, content) {
+  const response = await fetchFromServer(method, path, content);
+  if (response.status === 204) {
+    return null; // it worked, and there is nothing to return
+  }
+  if (response.ok) {
+    return response.json();
+  }
+  throw new Error(await readErrorMessage(response));
+}
+
+async function fetchFromServer(method, path, content) {
+  try {
+    return await fetch(SERVER_ADDRESS + path, {
+      method,
+      credentials: "include", // sends the sign-in cookie
+      headers: content ? { "Content-Type": "application/json" } : {},
+      body: content ? JSON.stringify(content) : undefined,
+    });
+  } catch (error) {
+    throw new Error(CONNECTION_ERROR, { cause: error });
+  }
+}
+
+async function readErrorMessage(response) {
+  try {
+    const { message } = await response.json();
+    return message ?? UNKNOWN_ERROR;
+  } catch (error) {
+    console.error(`The class server answered ${response.status} without a message.`, error);
+    return UNKNOWN_ERROR;
+  }
+}
