@@ -742,6 +742,13 @@ legend,
   align-items: start;
   gap: 48px;
 }
+.story > :first-child {
+  margin-top: 0;
+}
+.story p {
+  max-width: 66ch;
+  margin: 0 0 12px;
+}
 .notes {
   padding: 18px 22px;
   overflow-wrap: anywhere;
@@ -749,7 +756,7 @@ legend,
   border: 1px solid var(--line);
   border-radius: 9px;
 }
-.notes h2 {
+.notes h2:first-child {
   margin-top: 0;
 }
 .notes p {

@@ -1,7 +1,7 @@
 // Turns the answers on the Feedback page into an email. Nothing here is saved or sent.
 
 /** Where feedback goes. Everyone who visits the site can see this address. To change it, change only this line. */
-export const FEEDBACK_ADDRESS = "ADDRESS-NOT-CHOSEN-YET@example.com";
+export const FEEDBACK_ADDRESS = "familymartinezconcha@gmail.com";
 
 const SUBJECT = "Coding Playground feedback";
 const NO_ANSWER = "(no answer)";

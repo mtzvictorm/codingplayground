@@ -100,13 +100,18 @@ async function pages() {
   await page.evaluate(() => localStorage.setItem("coding-playground", "{broken")); await page.reload();
   assert.match(await s.level(), /0 of/, "damaged save starts fresh");
   await page.click("text=For parents and teachers"); await page.waitForSelector("text=What we save");
-  assert.equal(await page.title(), "About | Coding Playground");
+  assert.equal(await page.title(), "For parents and teachers | Coding Playground");
+  await page.click("text=Support this site"); await page.waitForSelector("h1:text-is('Help keep Coding Playground free')");
+  assert.equal(await page.title(), "Donate | Coding Playground"); assert.equal(await page.innerText("#menu [aria-current]"), "Donate");
   assert.equal(await page.getAttribute("text=Donate on Ko-fi", "href"), "https://ko-fi.com/codingplayground");
   assert.ok(await page.isVisible("#footer"));
+  await page.click("#menu a:text-is('About')"); await page.waitForSelector("h1:text-is('About Coding Playground')");
+  assert.equal(await page.title(), "About | Coding Playground");
+  await page.click("text=send feedback"); await page.waitForSelector("h1:text-is('Tell us what would help')");
   await s.visit(challenges.find((c) => c.id === "greeting"));
   assert.ok(!await page.isVisible("#footer"), "no donation link on challenge pages"); assert.ok(!await page.isVisible("#menu"), "no menu on challenge pages");
   await page.setViewportSize({ width: 390, height: 800 });
-  for (const id of ["", "about", "feedback", "letter-grade", "warm-days", "rock-paper-scissors", "swap-word", "longest-word"]) {
+  for (const id of ["", "about", "parents-and-teachers", "feedback", "donate", "letter-grade", "warm-days", "rock-paper-scissors", "swap-word", "longest-word"]) {
     const c = challenges.find((x) => x.id === id);
     if (c) { await s.visit(c); await s.ready(); await s.run(); } else { await page.goto(`${url}/#/${id}`); await page.waitForSelector(".home"); }
     await s.shot(`phone-${id}`);
@@ -218,7 +223,7 @@ async function editorLoadError() {
 async function bigText() {
   const s = await open(), { page } = s, session = await page.context().newCDPSession(page);
   await session.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 26 } });
-  for (const address of ["#/", "#/about", "#/feedback", "#/challenge/dog-years"]) {
+  for (const address of ["#/", "#/about", "#/parents-and-teachers", "#/feedback", "#/donate", "#/challenge/dog-years"]) {
     await page.goto(`${url}/${address}`); await page.reload(); await page.waitForSelector("main h1");
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).fontSize), "32px", "text follows the browser's setting");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${address} fits with big text`);
@@ -256,7 +261,7 @@ async function nightTheme() {
   await page.reload(); await page.waitForSelector("#level .badge");
   for (const name of ["night", "day"]) {
     assert.equal(await theme(), name);
-    for (const address of ["#/", "#/about", "#/feedback", "#/challenge/dog-years", "#/challenge/change-back"]) {
+    for (const address of ["#/", "#/about", "#/parents-and-teachers", "#/feedback", "#/donate", "#/challenge/dog-years", "#/challenge/change-back"]) {
       await page.goto(`${url}/${address}`);
       if (address.includes("challenge")) {
         await page.waitForSelector("body[data-runtime=ready]"); await page.click("#run"); await page.waitForSelector("#results .summary"); await page.click(".cm-content");
