@@ -8,12 +8,11 @@ static class MadeUpClasses
 
     const string SetCodeSql = """
         UPDATE seats SET code_hash = @hash
-        WHERE seat_number = @seat AND class_id = (
-          SELECT class_id FROM classes JOIN teachers USING (teacher_id)
-          WHERE google_subject = 'made-up-teacher' AND name = 'Period 3')
+        WHERE seat_number = @seat
+          AND class_id = (SELECT class_id FROM classes WHERE name = 'Made-up period 3')
         """;
 
-    /// <summary>Adds two classes, replacing the ones from last time, and gives two seats in Period 3 an easy code.</summary>
+    /// <summary>Adds two classes, replacing the ones from last time, and gives two seats in the first class an easy code.</summary>
     public static async Task Add(NpgsqlDataSource database, StudentCodes studentCodes)
     {
         var sqlFile = Path.Combine(AppContext.BaseDirectory, "Database", "made-up-classes.sql");
@@ -27,7 +26,7 @@ static class MadeUpClasses
             setCode.Parameters.AddWithValue("hash", studentCodes.Hash(code));
             setCode.Parameters.AddWithValue("seat", seatNumber);
             await setCode.ExecuteNonQueryAsync();
-            Console.WriteLine($"Student code for Period 3, seat {seatNumber}: {code}");
+            Console.WriteLine($"Student code for Made-up period 3, seat {seatNumber}: {code}");
         }
     }
 }

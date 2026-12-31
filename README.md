@@ -14,7 +14,7 @@ A practice site with 100 beginner C# challenges. Code compiles, runs and is chec
 - `npm run preview` shows the finished site at http://localhost:8080.
 - `npm run test:browser` checks every challenge in a real browser. Start `npm run preview` first. This needs Playwright and the `solutions` folder.
 - `npm run server` starts the class server on your computer. Do "Set up the database" first. Open http://localhost:5080/status to see it answer, and press Ctrl+C to stop it.
-- `npm run server:made-up` fills your database with two made-up classes. Run it again to start fresh.
+- `npm run server:made-up` fills your database with two made-up classes. Run it again to start fresh. If you have created a class as a teacher, they are added to your classes.
 - `npm run test:server` checks the class server. This needs the database too.
 
 ## Set up the database
