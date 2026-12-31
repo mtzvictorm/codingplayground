@@ -1,6 +1,7 @@
 import { updateHeaderLevel } from "./components/headerLevel.js";
 import { focusHeading } from "./components/pageStep.js";
 import { showAboutPage } from "./pages/aboutPage.js";
+import { showFeedbackPage } from "./pages/feedbackPage.js";
 import { showHomePage } from "./pages/homePage.js";
 import { showClassPage } from "./pages/classPage.js";
 import { isCodeRunning, showChallengePage } from "./pages/challengePage.js";
@@ -14,6 +15,7 @@ import { checkForUpdate } from "./services/siteUpdate.js";
 
 const SITE_NAME = "Coding Playground";
 const ABOUT_ADDRESS = "#/about";
+const FEEDBACK_PAGE_ADDRESS = "#/feedback";
 const JOIN_ADDRESS = "#/join";
 const TEACHER_ADDRESS = "#/teacher";
 const CLASS_ADDRESS = /^#\/teacher\/class\/(\d+)$/;
@@ -21,7 +23,7 @@ const SEAT_ADDRESS = /^#\/teacher\/class\/(\d+)\/seat\/(\d+)$/;
 const CHALLENGE_ADDRESS = /^#\/challenge\/([\w-]+)$/;
 
 // The address of the menu link for each page that has one.
-const MENU_ADDRESSES = { home: "#/", about: ABOUT_ADDRESS };
+const MENU_ADDRESSES = { home: "#/", about: ABOUT_ADDRESS, feedback: FEEDBACK_PAGE_ADDRESS };
 
 const pageContainer = document.getElementById("app");
 const headerLevel = document.getElementById("level");
@@ -53,6 +55,10 @@ export function startRouter() {
 export function findPage(address) {
   if (address === ABOUT_ADDRESS) {
     return { name: "about", title: `About | ${SITE_NAME}` };
+  }
+
+  if (address === FEEDBACK_PAGE_ADDRESS) {
+    return { name: "feedback", title: `Feedback | ${SITE_NAME}` };
   }
 
   if (address === JOIN_ADDRESS && hasClassServer) {
@@ -108,6 +114,8 @@ function showCurrentPage() {
     closeCurrentPage = showChallengePage(pageContainer, page.challenge);
   } else if (page.name === "about") {
     showAboutPage(pageContainer);
+  } else if (page.name === "feedback") {
+    showFeedbackPage(pageContainer);
   } else if (page.name === "join") {
     showJoinPage(pageContainer);
   } else if (page.name === "teacher") {

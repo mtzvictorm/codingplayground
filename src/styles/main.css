@@ -211,7 +211,7 @@ a {
   margin: 32px auto;
   padding: 0 24px;
 }
-.challenge-list {
+.wide {
   max-width: 67.5rem;
 }
 /* The robot teacher and its board. */
@@ -680,6 +680,84 @@ input {
   border: 1px solid var(--mute);
   border-radius: 6px;
 }
+textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--mute);
+  border-radius: 6px;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend,
+.question {
+  padding: 0;
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--mute);
+  border-radius: 8px;
+}
+.choice:has(:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent); /* a thicker border, without moving anything */
+}
+.choice input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.feedback-form {
+  display: grid;
+  gap: 20px;
+}
+.feedback-form p {
+  margin: 0;
+}
+/* A page with short notes beside its main part. */
+.with-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18.75rem;
+  align-items: start;
+  gap: 48px;
+}
+.notes {
+  padding: 18px 22px;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.notes h2 {
+  margin-top: 0;
+}
+.notes p {
+  margin: 0 0 12px;
+}
+.notes p:last-child {
+  margin: 0;
+}
 .checkbox {
   display: flex;
   align-items: baseline;
@@ -801,6 +879,10 @@ input {
   }
   .board h1 {
     font-size: 1.75rem;
+  }
+  .with-notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
   .levels {
     font-size: 0.75rem;
