@@ -10,6 +10,7 @@ export const testDatabaseArguments = [
   "--environment", "Development",
   "--ConnectionStrings:ClassDatabase", `Host=localhost;Database=${TEST_DATABASE};Username=classserver`,
   "--StudentCodeKey", "a-secret-that-only-the-tests-use-123",
+  "--Google:ClientId", "", // the tests never use your own Google key
 ];
 
 /** Runs SQL and returns the answer as text. Throws PostgreSQL's error message if the SQL is refused. */

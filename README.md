@@ -20,7 +20,7 @@ A practice site with 100 beginner C# challenges. Code compiles, runs and is chec
 ## Set up the database
 Only the class server needs this. It keeps its data in [PostgreSQL](https://www.postgresql.org), a separate program. These steps are for Windows, and you do them once.
 
-1. **Check if you already have PostgreSQL.** In PowerShell, run `Get-Service postgresql*`. If it lists nothing, install version 16 from [postgresql.org](https://www.postgresql.org/download/windows/), and write down the password it asks you to choose.
+1. **Check if you already have PostgreSQL.** In PowerShell, run `Get-Service postgresql*`. You need version 15 or newer. If it lists nothing, install version 16 from [postgresql.org](https://www.postgresql.org/download/windows/), and write down the password it asks you to choose.
 2. **Open "SQL Shell (psql)"** from the Start menu. Press Enter to accept each suggestion, then type the password from when PostgreSQL was installed. Nothing shows while you type it.
 3. **Create a user and two databases.** The second database is only for tests, which erase it every time. The `\password` line asks you to choose a password for the new user. Don't use `:` or `\` in it, because they have a special meaning in step 4.
    ```sql
@@ -52,6 +52,25 @@ Only the class server needs this. It keeps its data in [PostgreSQL](https://www.
    (Invoke-RestMethod http://localhost:5080/progress -Headers @{ "Student-Code" = "PRACTICE-2" }).progress
    ```
 
+## Set up teacher sign-in
+Teachers sign in with Google. This needs a free key from Google. Without it, the class server still works, but nobody can sign in as a teacher. Google changes its pages from time to time, so a button may have a slightly different name.
+
+1. **Start a project.** Open [Google Auth Platform](https://console.cloud.google.com/auth/overview), sign in, create a project, and click **Get started**.
+2. **Describe the site.** Enter "Coding Playground" as the app name, and choose your email. Teachers can see this email. Under **Audience**, choose **External**, so teachers from any school can sign in.
+3. **Create the key.** Open **Clients**, click **Create client**, and choose **Web application**. Under **Authorized redirect URIs**, add this address:
+   ```text
+   http://localhost:5080/signin-google
+   ```
+   Leave the other boxes empty.
+4. **Save the key on your computer.** Google shows the client secret only once, so keep that page open. Choose an invite code of at least 12 characters, which new teachers will need. In PowerShell, run these with your own values:
+   ```powershell
+   dotnet user-secrets --project server set "Google:ClientId" "YOUR-CLIENT-ID"
+   dotnet user-secrets --project server set "Google:ClientSecret" "YOUR-CLIENT-SECRET"
+   dotnet user-secrets --project server set "TeacherInviteCode" "YOUR-INVITE-CODE"
+   ```
+   They are saved in your Windows user folder, outside this project, so they can't end up on GitHub.
+5. **Try it.** Run `npm run server` and open http://localhost:5080/teacher/sign-in. After you sign in, you should see `"isSignedIn":true`. There is no teacher page yet, so you see plain text.
+
 ## Change it
 - Pages: `src/pages/`, one file per page. `src/router.js` picks the page for each address, and the text for parents and teachers is in `index.html`.
 - Parts of a page, such as the editor and the results table: `src/components/`
@@ -67,6 +86,7 @@ Only the class server needs this. It keeps its data in [PostgreSQL](https://www.
 - Class server: `server/`. This needs the .NET 10 SDK. It is the start of an optional class dashboard, and the website doesn't use it yet.
   - The tables are in `server/Database/migrations/`. To change them, add a new numbered file, because each file runs only once.
   - `server/Progress/` checks student codes and answers the browser. The SQL for it is in `server/Database/`.
+  - `server/Teachers/` signs teachers in and checks the invite code.
   - It copies the challenge ids from `public/challenges/` into the database each time it starts.
 
 Don't edit `docs` by hand, because each build replaces it. Files in `public` are copied there as they are.
