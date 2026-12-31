@@ -53,6 +53,55 @@ test("the list shows only the teacher's own classes, without codes", async () =>
   ]);
 });
 
+test("the class table counts solved challenges for every seat", async () => {
+  const { classId } = await createClass(teacher, "Period 3", 3);
+  await createClass(teacher, "Period 5", 1);
+  await runSql(`
+    INSERT INTO challenges VALUES ('left-the-site', 'loops', false) ON CONFLICT DO NOTHING;
+    INSERT INTO progress
+    SELECT seat_id, challenge_id, 2, solved_on
+    FROM seats
+    JOIN (VALUES
+      (1, 'dog-years', date '2026-12-20'), (1, 'can-vote', NULL), (1, 'left-the-site', date '2026-12-20'),
+      (2, 'can-vote', date '2026-12-21'), (2, 'dog-years', date '2026-12-22')
+    ) AS saved (seat_number, challenge_id, solved_on) USING (seat_number)
+    WHERE class_id = ${classId}`);
+
+  const classTable = await getJson(teacher, `${CLASSES_ADDRESS}/${classId}`);
+
+  const nothingSolved = { arrays: 0, conditionals: 0, loops: 0, strings: 0, variables: 0 };
+  expect(classTable).toEqual({
+    classId,
+    name: "Period 3",
+    deleteOn: getDateInMonths(12),
+    challengesByCategory: { arrays: 20, conditionals: 20, loops: 20, strings: 20, variables: 20 },
+    seats: [
+      { seatNumber: 1, solvedByCategory: { ...nothingSolved, variables: 1 } },
+      { seatNumber: 2, solvedByCategory: { ...nothingSolved, conditionals: 1, variables: 1 } },
+      { seatNumber: 3, solvedByCategory: nothingSolved },
+    ],
+  });
+  expect(await getJson(teacher, `${CLASSES_ADDRESS}/${classId}/seats/1`)).toEqual({
+    seatNumber: 1,
+    progress: [
+      { challengeId: "can-vote", tries: 2, solvedOn: null },
+      { challengeId: "dog-years", tries: 2, solvedOn: "2026-12-20" },
+    ],
+  });
+  expect(await getJson(teacher, `${CLASSES_ADDRESS}/${classId}/seats/3`)).toEqual({ seatNumber: 3, progress: [] });
+});
+
+test("a teacher can't see another teacher's class or seat", async () => {
+  const { classId } = await createClass(teacher, "Period 3", 2);
+  await createClass(otherTeacher, "Period 1", 2);
+
+  for (const address of [`${CLASSES_ADDRESS}/${classId}`, `${CLASSES_ADDRESS}/${classId}/seats/1`]) {
+    expect((await teacher.fetch(address)).status).toBe(200);
+    expect((await otherTeacher.fetch(address)).status).toBe(404);
+    expect((await new Browser().fetch(address)).status).toBe(401);
+  }
+});
+
 test("a teacher can't change anything in another teacher's class", async () => {
   const { classId, seats } = await createClass(teacher, "Period 3", 2);
   await createClass(otherTeacher, "Period 1", 2);
@@ -192,8 +241,12 @@ async function createClass(browser, name, seatCount) {
 }
 
 async function getClasses(browser) {
-  const response = await browser.fetch(CLASSES_ADDRESS);
-  return (await response.json()).classes;
+  return (await getJson(browser, CLASSES_ADDRESS)).classes;
+}
+
+async function getJson(browser, address) {
+  const response = await browser.fetch(address);
+  return response.json();
 }
 
 /** Every request that changes a class that already exists. */

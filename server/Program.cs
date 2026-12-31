@@ -62,7 +62,7 @@ try
         TeacherSignIn.CheckSettings(app.Configuration);
         var teacherAccess = new TeacherAccess(new TeacherTable(database));
         TeacherEndpoints.Map(app, teacherAccess, new InviteCode(app.Configuration["TeacherInviteCode"]));
-        ClassEndpoints.Map(app, new ClassTable(database), teacherAccess, studentCodes);
+        ClassEndpoints.Map(app, new ClassTable(database), new ClassProgress(database), teacherAccess, studentCodes);
     }
     else
     {

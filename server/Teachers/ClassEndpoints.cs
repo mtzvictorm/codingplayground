@@ -14,7 +14,8 @@ static class ClassEndpoints
     const int MaxClasses = 20;
     const int MaxMonthsKept = 12;
 
-    public static void Map(WebApplication app, ClassTable classTable, TeacherAccess teacherAccess, StudentCodes studentCodes)
+    public static void Map(
+        WebApplication app, ClassTable classTable, ClassProgress classProgress, TeacherAccess teacherAccess, StudentCodes studentCodes)
     {
         // Every address below needs a sign-in. The SQL also checks that the class belongs to this teacher.
         var classes = app.MapGroup("/teacher/classes").AddEndpointFilter(RequireSignIn);
@@ -51,6 +52,27 @@ static class ClassEndpoints
                 newClass.DeleteOn,
                 seats = codes.Select((code, index) => new { seatNumber = index + 1, code }),
             });
+        });
+
+        // The class table: a row for each seat, and a number of solved challenges for each category.
+        classes.MapGet("/{classId:int}", async (ClaimsPrincipal user, int classId) =>
+        {
+            var teacherClasses = await classTable.GetClasses(GetGoogleId(user));
+            var teacherClass = teacherClasses.Find(candidate => candidate.ClassId == classId);
+            if (teacherClass is null)
+            {
+                return NotFound();
+            }
+
+            var challengesByCategory = await classProgress.CountChallenges();
+            var seats = await classProgress.GetSeatSummaries(GetGoogleId(user), classId, challengesByCategory.Keys);
+            return Results.Ok(new { teacherClass.ClassId, teacherClass.Name, teacherClass.DeleteOn, challengesByCategory, seats });
+        });
+
+        classes.MapGet("/{classId:int}/seats/{seatNumber:int}", async (ClaimsPrincipal user, int classId, int seatNumber) =>
+        {
+            var progress = await classProgress.GetSeatProgress(GetGoogleId(user), classId, seatNumber);
+            return progress is null ? NotFound() : Results.Ok(new { seatNumber, progress });
         });
 
         classes.MapDelete("/{classId:int}", async (ClaimsPrincipal user, int classId) =>

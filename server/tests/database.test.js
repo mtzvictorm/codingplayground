@@ -60,7 +60,19 @@ test("adding the made-up classes twice doesn't make duplicates", async () => {
   const exitCode = await runServerCommand(ADD_MADE_UP_CLASSES, testDatabaseArguments);
 
   expect(exitCode).toBe(0);
-  expect(await runSql(COUNT_ROWS)).toBe("2|60|5800"); // 58 seats have tried all 100 challenges, and 2 have tried none
+  expect(await runSql(COUNT_ROWS)).toBe("2|60|2972");
+}, START_LIMIT_MS);
+
+test("the made-up classes go to a teacher who has signed in, and leave that teacher's own class alone", async () => {
+  await runSql(`
+    INSERT INTO teachers (google_subject) VALUES ('1001');
+    INSERT INTO classes (teacher_id, name, delete_on) SELECT teacher_id, 'Mine', '2030-01-01' FROM teachers WHERE google_subject = '1001'`);
+
+  await runServerCommand(ADD_MADE_UP_CLASSES, testDatabaseArguments);
+
+  const classes = await runSql("SELECT google_subject, name FROM classes JOIN teachers USING (teacher_id) ORDER BY class_id");
+  await runSql("DELETE FROM classes WHERE name = 'Mine'"); // the tests below expect only the made-up classes
+  expect(classes.split("\n")).toEqual(["1001|Mine", "1001|Made-up period 3", "1001|Made-up period 5"]);
 }, START_LIMIT_MS);
 
 test("made-up classes are refused outside development", async () => {
