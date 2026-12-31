@@ -1,0 +1,34 @@
+import { createElement } from "../createElement.js";
+
+/**
+ * Replaces what a teacher page shows. The content needs an h1.
+ * Moving the focus to the heading tells screen readers that the page changed.
+ */
+export function showStep(page, ...content) {
+  page.replaceChildren(...content);
+  const heading = page.querySelector("h1");
+  heading.tabIndex = -1; // lets the page move the focus here, without adding a stop for the Tab key
+  heading.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+/** Says why a teacher page couldn't load, and offers to try again. */
+export function showLoadError(page, error, onRetry) {
+  console.error(error);
+  const retryButton = createElement("button", { textContent: "Try again" });
+  retryButton.addEventListener("click", onRetry);
+
+  showStep(page,
+    createElement("h1", { textContent: "This page couldn't load" }),
+    createElement("p", { textContent: error.message }),
+    createElement("p", { className: "bar" }, retryButton, createElement("a", { href: "#/teacher", textContent: "All classes" })),
+  );
+}
+
+/** Creates an empty teacher page and puts it on the screen. */
+export function openTeacherPage(container) {
+  // Later answers change only this element, so they can't replace another page the teacher has moved on to.
+  const page = createElement("div", { className: "home" }, createElement("p", { textContent: "Loading…" }));
+  container.replaceChildren(page);
+  return page;
+}

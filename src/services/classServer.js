@@ -37,6 +37,36 @@ export function createClass(name, seatCount) {
   return send("POST", "/teacher/classes", { name, seatCount });
 }
 
+/** Returns a class, with the number of solved challenges for each seat and category. */
+export function getClass(classId) {
+  return send("GET", `/teacher/classes/${classId}`);
+}
+
+/** Changes the day a class is deleted. The date looks like "2027-06-30". */
+export function setDeleteDate(classId, deleteOn) {
+  return send("PUT", `/teacher/classes/${classId}/delete-date`, { deleteOn });
+}
+
+/** Deletes a class with its seats and progress. */
+export function deleteClass(classId) {
+  return send("DELETE", `/teacher/classes/${classId}`);
+}
+
+/** Returns every challenge a seat has tried. */
+export function getSeat(classId, seatNumber) {
+  return send("GET", `/teacher/classes/${classId}/seats/${seatNumber}`);
+}
+
+/** Gives a seat a new code. The answer includes the code, which the server can't show again. */
+export function replaceCode(classId, seatNumber) {
+  return send("POST", `/teacher/classes/${classId}/seats/${seatNumber}/code`);
+}
+
+/** Deletes a seat and its progress. */
+export function deleteSeat(classId, seatNumber) {
+  return send("DELETE", `/teacher/classes/${classId}/seats/${seatNumber}`);
+}
+
 /** Sends a request and returns the answer. Every error it throws has a message that a page can show. */
 async function send(method, path, content) {
   const response = await fetchFromServer(method, path, content);

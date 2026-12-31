@@ -9,7 +9,7 @@ export function createStudentCodes({ name, seats }, onDone) {
   doneButton.addEventListener("click", onDone);
 
   return createElement("div", {},
-    createElement("h1", { textContent: `Student codes for ${name}`, tabIndex: -1 }),
+    createElement("h1", { textContent: `Student codes for ${name}` }),
     createElement("p", { className: "no-print" },
       createElement("strong", { textContent: "Print or copy these codes now. " }),
       "They can't be shown again. If a student loses a code, you can give that seat a new one.",
