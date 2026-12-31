@@ -127,7 +127,10 @@ async function studentFixes() {
   assert.equal(csharpFiles.filter((f) => f.includes("csharpWorker.js")).length, 1, "C# loads once");
   await s.visit(challenge);
   const results = async (body, name) => { await write(body, name); await s.run(); return page.innerText("#results"); };
+  const face = () => page.getAttribute("#results [data-face]", "data-face");
+  await page.waitForSelector(".bubble:has-text('press Run')"); assert.equal(await face(), "hello");
   assert.match(await results("return years"), /Line 3: Check for a missing semicolon \(;\)\. C# says: ; expected/);
+  assert.equal(await face(), "confused");
   assert.match(await results("return 1;", "Wrong"), /couldn't find a method called DogYears.*C# says: .*name 'DogYears' does not exist/);
   assert.match(await results("return 1; }"), /matching }\. C# says: /);
   assert.match(await results("int zero = 0; return years / zero;"), /divided by zero\. C# says: DivideByZeroException: /);
@@ -135,6 +138,7 @@ async function studentFixes() {
   assert.equal(await page.getAttribute("#results", "data-status"), "runtime-error");
   assert.match(await page.innerText("#results"), /stopped with an error in 6 tests[^]*0 of 6 tests passed[^]*⚠ Error/);
   assert.match(await results("return 7 * years / (years == 3 ? 0 : 1);"), /error in 1 test\n/);
+  assert.equal(await face(), "thinking");
   await s.shot("mixed");
   const mistakes = { // each mistake, and part of the advice it should get
     "retrun 1;": /.*/, "int x = \"a\"; return x;": /different type/, "return total;": /doesn't know this name/, "return;": /Write the value after return/,
@@ -153,8 +157,8 @@ async function studentFixes() {
   await s.type("int calls = 0;\npublic int DogYears(int years)\n{\n    calls++;\n    return calls == 1 ? 7 * years : 0;\n}\n");
   assert.equal(await s.run(), "passed", "every test starts fresh");
   await write("while (true) { }"); const started = Date.now();
-  assert.equal(await s.run(), "timeout"); assert.ok(Date.now() - started >= 5000, "code gets 5 seconds");
-  await s.ready(); await write("return 7 * years;"); assert.equal(await s.run(), "passed", "works again after a timeout");
+  assert.equal(await s.run(), "timeout"); assert.equal(await face(), "endless"); assert.ok(Date.now() - started >= 5000, "code gets 5 seconds");
+  await s.ready(); await write("return 7 * years;"); assert.equal(await s.run(), "passed", "works again after a timeout"); assert.equal(await face(), "happy");
   const isInEditor = () => page.evaluate(() => Boolean(document.activeElement.closest(".cm-editor")));
   await page.click(".cm-content"); await page.keyboard.press("Tab"); assert.ok(await isInEditor(), "Tab indents");
   await page.keyboard.press("Escape"); await page.keyboard.press("Tab"); assert.ok(!await isInEditor(), "Esc then Tab leaves");
@@ -190,7 +194,7 @@ async function keyboardAndScreenReaders() {
     await page.evaluate(() => document.querySelector("#results").replaceChildren());
     await page.keyboard.press("Enter"); await page.waitForSelector("#results .summary");
     assert.equal(await page.evaluate(() => document.activeElement.id), "run", "Run keeps the focus");
-    assert.match(await announcement(), /^\d of \d tests passed$/, "the table isn't read aloud");
+    assert.match(await announcement(), /^\d of \d tests passed The table shows which tests to look at\.$/, "the table isn't read aloud");
   }
 }
 
