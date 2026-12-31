@@ -46,7 +46,7 @@ class ExpiredClasses(NpgsqlDataSource database, ILogger logger)
         await transaction.CommitAsync();
         if (deletedClasses > 0)
         {
-            logger.LogInformation("Deleted {Count} classes whose date has passed.", deletedClasses);
+            logger.LogInformation("Classes deleted because their date passed: {Count}", deletedClasses);
         }
     }
 
