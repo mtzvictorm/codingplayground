@@ -12,16 +12,16 @@ class WrongCodeLimit
 
     readonly ConcurrentDictionary<string, WrongCodes> wrongCodesByAddress = new();
 
-    public bool MustWait(string address) =>
-        wrongCodesByAddress.TryGetValue(address, out var wrongCodes)
+    public bool MustWait(HttpRequest request) =>
+        wrongCodesByAddress.TryGetValue(GetInternetAddress(request), out var wrongCodes)
         && !wrongCodes.IsOver
         && wrongCodes.Count >= MaxWrongCodes;
 
-    public void CountWrongCode(string address)
+    public void CountWrongCode(HttpRequest request)
     {
         ForgetOldAddresses();
         wrongCodesByAddress.AddOrUpdate(
-            address,
+            GetInternetAddress(request),
             _ => new WrongCodes(1, DateTime.UtcNow + CountingTime),
             (_, wrongCodes) => wrongCodes with { Count = wrongCodes.Count + 1 });
     }
@@ -35,6 +35,14 @@ class WrongCodeLimit
                 wrongCodesByAddress.TryRemove(address, out _);
             }
         }
+    }
+
+    // Cloudflare Tunnel runs on this computer, so every visitor seems to come from here.
+    // It puts the visitor's real address in this header. Nobody else can reach the server to fake it.
+    static string GetInternetAddress(HttpRequest request)
+    {
+        var cloudflareAddress = request.Headers["CF-Connecting-IP"].ToString();
+        return cloudflareAddress != "" ? cloudflareAddress : $"{request.HttpContext.Connection.RemoteIpAddress}";
     }
 
     record WrongCodes(int Count, DateTime EndsAt)

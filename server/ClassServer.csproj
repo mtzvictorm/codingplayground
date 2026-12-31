@@ -3,8 +3,11 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Names the folder, outside this project, where "dotnet user-secrets" keeps your Google key while you develop. -->
+    <UserSecretsId>codingplayground-class-server</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.16" />
     <PackageReference Include="Npgsql" Version="10.0.4" />
   </ItemGroup>
   <!-- The server reads its SQL files and the website's challenges while it runs, so they go next to the program. -->

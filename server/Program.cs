@@ -16,6 +16,15 @@ if (string.IsNullOrEmpty(builder.Configuration["urls"]))
     builder.WebHost.UseUrls(LocalAddress);
 }
 
+// The address Google sends a teacher back to holds a one-time sign-in code, so don't write every address in the log.
+builder.Logging.AddFilter("Microsoft.AspNetCore", LogLevel.Warning);
+
+var isTeacherSignInOn = TeacherSignIn.IsSet(builder.Configuration);
+if (isTeacherSignInOn)
+{
+    TeacherSignIn.AddGoogle(builder);
+}
+
 var app = builder.Build();
 
 // When a browser asks for /status, the server sends back this object as JSON.
@@ -48,6 +57,16 @@ try
     }
 
     ProgressEndpoints.Map(app, new ProgressTable(database), studentCodes);
+    if (isTeacherSignInOn)
+    {
+        TeacherSignIn.CheckSettings(app.Configuration);
+        TeacherEndpoints.Map(app, new TeacherTable(database), new InviteCode(app.Configuration["TeacherInviteCode"]));
+    }
+    else
+    {
+        Console.WriteLine("Teacher sign-in is off, because no Google key is set.");
+    }
+
     await app.RunAsync();
     return 0;
 }

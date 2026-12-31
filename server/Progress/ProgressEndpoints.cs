@@ -31,8 +31,7 @@ static partial class ProgressEndpoints
         // Checks the student code first, and runs the action only if the code belongs to a seat.
         async Task<IResult> WithValidCode(HttpRequest request, Func<byte[], Task<IResult>> action)
         {
-            var address = GetInternetAddress(request);
-            if (wrongCodeLimit.MustWait(address))
+            if (wrongCodeLimit.MustWait(request))
             {
                 return Refuse(StatusCodes.Status429TooManyRequests, "Too many wrong codes. Wait 10 minutes and try again.");
             }
@@ -40,7 +39,7 @@ static partial class ProgressEndpoints
             var codeHash = studentCodes.Hash(request.Headers[CodeHeader].ToString());
             if (!await progressTable.HasSeat(codeHash))
             {
-                wrongCodeLimit.CountWrongCode(address);
+                wrongCodeLimit.CountWrongCode(request);
                 return Refuse(StatusCodes.Status401Unauthorized, "This code doesn't work. Check it, or ask your teacher for a new one.");
             }
 
@@ -74,14 +73,6 @@ static partial class ProgressEndpoints
             }
         }
         return null;
-    }
-
-    // Cloudflare Tunnel runs on this computer, so every visitor seems to come from here.
-    // It puts the visitor's real address in this header. Nobody else can reach the server to fake it.
-    static string GetInternetAddress(HttpRequest request)
-    {
-        var cloudflareAddress = request.Headers["CF-Connecting-IP"].ToString();
-        return cloudflareAddress != "" ? cloudflareAddress : $"{request.HttpContext.Connection.RemoteIpAddress}";
     }
 
     static IResult Refuse(int statusCode, string message) => Results.Json(new { message }, statusCode: statusCode);
