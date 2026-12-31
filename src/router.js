@@ -1,7 +1,9 @@
 import { updateHeaderLevel } from "./components/headerLevel.js";
 import { showAboutPage } from "./pages/aboutPage.js";
 import { showHomePage } from "./pages/homePage.js";
+import { showClassPage } from "./pages/classPage.js";
 import { isCodeRunning, showChallengePage } from "./pages/challengePage.js";
+import { showSeatPage } from "./pages/seatPage.js";
 import { showTeacherPage } from "./pages/teacherPage.js";
 import { findChallenge } from "./services/challenges.js";
 import { hasClassServer } from "./services/classServer.js";
@@ -11,6 +13,8 @@ import { checkForUpdate } from "./services/siteUpdate.js";
 const SITE_NAME = "Coding Playground";
 const ABOUT_ADDRESS = "#/about";
 const TEACHER_ADDRESS = "#/teacher";
+const CLASS_ADDRESS = /^#\/teacher\/class\/(\d+)$/;
+const SEAT_ADDRESS = /^#\/teacher\/class\/(\d+)\/seat\/(\d+)$/;
 const CHALLENGE_ADDRESS = /^#\/challenge\/([\w-]+)$/;
 
 const pageContainer = document.getElementById("app");
@@ -43,8 +47,9 @@ export function findPage(address) {
     return { name: "about", title: `About | ${SITE_NAME}` };
   }
 
-  if (address === TEACHER_ADDRESS && hasClassServer) {
-    return { name: "teacher", title: `Your classes | ${SITE_NAME}` };
+  const teacherPage = hasClassServer ? findTeacherPage(address) : null;
+  if (teacherPage) {
+    return teacherPage;
   }
 
   const challengeId = address.match(CHALLENGE_ADDRESS)?.[1];
@@ -56,6 +61,24 @@ export function findPage(address) {
   return { name: "home", title: SITE_NAME };
 }
 
+function findTeacherPage(address) {
+  if (address === TEACHER_ADDRESS) {
+    return { name: "teacher", title: `Your classes | ${SITE_NAME}`, isForTeachers: true };
+  }
+
+  const classId = address.match(CLASS_ADDRESS)?.[1];
+  if (classId) {
+    return { name: "class", title: `Class | ${SITE_NAME}`, isForTeachers: true, classId };
+  }
+
+  const seat = address.match(SEAT_ADDRESS);
+  if (seat) {
+    const [, seatClassId, seatNumber] = seat;
+    return { name: "seat", title: `Seat ${seatNumber} | ${SITE_NAME}`, isForTeachers: true, classId: seatClassId, seatNumber };
+  }
+  return null;
+}
+
 function showCurrentPage() {
   closeCurrentPage?.();
   closeCurrentPage = undefined;
@@ -64,7 +87,7 @@ function showCurrentPage() {
   currentPageName = page.name;
   document.title = page.title;
   footer.hidden = page.name === "challenge"; // no donation link next to the challenges
-  headerLevel.hidden = page.name === "teacher"; // levels are for students
+  headerLevel.hidden = page.isForTeachers === true; // levels are for students
   updateHeaderLevel();
 
   if (page.name === "challenge") {
@@ -73,6 +96,10 @@ function showCurrentPage() {
     showAboutPage(pageContainer);
   } else if (page.name === "teacher") {
     showTeacherPage(pageContainer);
+  } else if (page.name === "class") {
+    showClassPage(pageContainer, page.classId);
+  } else if (page.name === "seat") {
+    showSeatPage(pageContainer, page.classId, page.seatNumber);
   } else {
     showHomePage(pageContainer);
   }

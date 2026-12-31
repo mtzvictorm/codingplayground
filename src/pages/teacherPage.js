@@ -1,4 +1,5 @@
 import { formatDate } from "../components/formatDate.js";
+import { openTeacherPage, showLoadError, showStep } from "../components/pageStep.js";
 import { createStudentCodes } from "../components/studentCodes.js";
 import { createField, createForm } from "../components/teacherForm.js";
 import { createElement } from "../createElement.js";
@@ -10,10 +11,7 @@ const USUAL_SEATS = 30;
 
 /** Shows what the teacher needs next: sign in, enter the invite code, or see their classes. */
 export function showTeacherPage(container) {
-  // Later answers change only this element, so they can't replace another page the teacher has moved on to.
-  const page = createElement("div", { className: "home" }, createElement("p", { textContent: "Loading your classes…" }));
-  container.replaceChildren(page);
-  showNextStep(page);
+  showNextStep(openTeacherPage(container));
 }
 
 async function showNextStep(page) {
@@ -27,14 +25,13 @@ async function showNextStep(page) {
       showClasses(page, await getClasses());
     }
   } catch (error) {
-    console.error(error);
-    showError(page, error.message);
+    showLoadError(page, error, () => showNextStep(page));
   }
 }
 
 function showSignIn(page) {
   showStep(page,
-    createElement("h1", { textContent: "See how your class is doing", tabIndex: -1 }),
+    createElement("h1", { textContent: "See how your class is doing" }),
     createElement("p", {
       textContent: "Create a class, give each student a code, and see which challenges they have solved. Students can also practice without a class.",
     }),
@@ -52,7 +49,7 @@ function showInviteForm(page) {
   const inviteField = createField("Invite code", { name: "inviteCode", required: true, autocomplete: "off" });
 
   showStep(page,
-    createElement("h1", { textContent: "Enter your invite code", tabIndex: -1 }),
+    createElement("h1", { textContent: "Enter your invite code" }),
     createElement("p", { textContent: "You need this code only once, before you create your first class." }),
     createForm([inviteField], "Continue", async (formData) => {
       await sendInviteCode(formData.get("inviteCode"));
@@ -68,7 +65,7 @@ function showClasses(page, classes) {
     : createElement("ul", { className: "list class-list" }, ...classes.map(createClassItem));
 
   showStep(page,
-    createElement("h1", { textContent: "Your classes", tabIndex: -1 }),
+    createElement("h1", { textContent: "Your classes" }),
     classList,
     createElement("h2", { textContent: "Create a class" }),
     createNewClassForm(page),
@@ -76,11 +73,13 @@ function showClasses(page, classes) {
   );
 }
 
-function createClassItem({ name, seatCount, deleteOn }) {
+function createClassItem({ classId, name, seatCount, deleteOn }) {
   const seats = seatCount === 1 ? "1 seat" : `${seatCount} seats`;
   return createElement("li", {},
-    createElement("strong", { textContent: name }),
-    createElement("span", { className: "mute", textContent: `${seats}, will be deleted on ${formatDate(deleteOn)}` }),
+    createElement("a", { href: `#/teacher/class/${classId}` },
+      createElement("strong", { textContent: name }),
+      createElement("span", { className: "mute", textContent: `${seats}, will be deleted on ${formatDate(deleteOn)}` }),
+    ),
   );
 }
 
@@ -105,27 +104,8 @@ function createSignOut(page) {
       await signOut();
       await showNextStep(page);
     } catch (error) {
-      console.error(error);
-      showError(page, error.message);
+      showLoadError(page, error, () => showNextStep(page));
     }
   });
   return createElement("p", {}, button);
-}
-
-function showError(page, message) {
-  const retryButton = createElement("button", { textContent: "Try again" });
-  retryButton.addEventListener("click", () => showNextStep(page));
-
-  showStep(page,
-    createElement("h1", { textContent: "Your classes couldn't load", tabIndex: -1 }),
-    createElement("p", { textContent: message }),
-    retryButton,
-  );
-}
-
-// Moving the focus to the heading tells screen readers that the page changed.
-function showStep(page, ...content) {
-  page.replaceChildren(...content);
-  page.querySelector("h1").focus({ preventScroll: true });
-  window.scrollTo(0, 0);
 }

@@ -385,19 +385,34 @@ input {
   border: 1px solid var(--mute);
   border-radius: 6px;
 }
-.class-list li {
-  display: flex;
+.class-list a {
   flex-wrap: wrap;
-  justify-content: space-between;
   gap: 4px 12px;
-  padding: 10px 14px;
   overflow-wrap: anywhere;
 }
 .class-list span {
-  white-space: normal;
+  font-size: 14px;
 }
-h1:focus {
-  outline: none; /* the page moves the focus here for screen readers, and nobody can type in a heading */
+.wide-table {
+  overflow-x: auto;
+}
+.wide-table th,
+.wide-table td {
+  white-space: nowrap;
+}
+.out-of {
+  display: block;
+  font-weight: 400;
+}
+.confirm {
+  margin: 12px 0;
+}
+.new-code {
+  font-size: 20px;
+  white-space: nowrap;
+}
+[tabindex="-1"]:focus {
+  outline: none; /* the page moves the focus to this text for screen readers, and there is nothing to press */
 }
 @media print {
   header,
