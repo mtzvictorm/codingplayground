@@ -69,7 +69,7 @@ Teachers sign in with Google. This needs a free key from Google. Without it, the
    dotnet user-secrets --project server set "TeacherInviteCode" "YOUR-INVITE-CODE"
    ```
    They are saved in your Windows user folder, outside this project, so they can't end up on GitHub.
-5. **Try it.** Run `npm run server` and open http://localhost:5080/teacher/sign-in. After you sign in, you should see `"isSignedIn":true`. There is no teacher page yet, so you see plain text.
+5. **Try it.** Run `npm run server`. In a second PowerShell window, run `npm start`, and open http://localhost:8080/#/teacher. Only you can see this page, because the published site has no class server yet.
 
 ## Change it
 - Pages: `src/pages/`, one file per page. `src/router.js` picks the page for each address, and the text for parents and teachers is in `index.html`.
@@ -83,7 +83,7 @@ Teachers sign in with Google. This needs a free key from Google. Without it, the
 - Level rules: `src/services/progress.js`
 - Logo: replace the files in `public/logo/`, keeping the same names. The night theme makes the lettering light by itself.
 - C# compiler: `runner/`. This needs the .NET 10 SDK; run `npm run build:csharp`. It writes `public/csharp/`.
-- Class server: `server/`. This needs the .NET 10 SDK. It is the start of an optional class dashboard, and the website doesn't use it yet.
+- Class server: `server/`. This needs the .NET 10 SDK. It is the start of an optional class dashboard, and the published website doesn't use it yet. The teacher page is `src/pages/teacherPage.js`, and `src/services/classServer.js` sends its requests.
   - The tables are in `server/Database/migrations/`. To change them, add a new numbered file, because each file runs only once.
   - `server/Progress/` checks student codes and answers the browser. The SQL for it is in `server/Database/`.
   - `server/Teachers/` signs teachers in, checks the invite code, and creates, changes and deletes classes.

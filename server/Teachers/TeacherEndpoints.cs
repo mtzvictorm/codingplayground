@@ -13,7 +13,7 @@ static class TeacherEndpoints
         var wrongCodeLimit = new WrongCodeLimit();
 
         app.MapGet("/teacher/sign-in", () => Results.Challenge(
-            new AuthenticationProperties { RedirectUri = TeacherSignIn.AfterSignInPath },
+            new AuthenticationProperties { RedirectUri = TeacherSignIn.GetTeacherPage(app.Configuration) },
             [GoogleDefaults.AuthenticationScheme]));
 
         app.MapGet("/teacher", async (ClaimsPrincipal user) => Results.Ok(new

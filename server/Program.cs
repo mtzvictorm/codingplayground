@@ -25,7 +25,16 @@ if (isTeacherSignInOn)
     TeacherSignIn.AddGoogle(builder);
 }
 
+builder.Services.AddCors();
+
 var app = builder.Build();
+
+// Browsers let a page read answers from another address only if that address allows it. Only the website is allowed.
+var websiteAddress = app.Configuration["WebsiteAddress"];
+if (!string.IsNullOrEmpty(websiteAddress))
+{
+    app.UseCors(policy => policy.WithOrigins(websiteAddress).AllowCredentials().AllowAnyHeader().AllowAnyMethod());
+}
 
 // When a browser asks for /status, the server sends back this object as JSON.
 app.MapGet("/status", () => new { message = "I'm running" });
